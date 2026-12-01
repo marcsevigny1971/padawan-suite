@@ -1,5 +1,16 @@
 # Journal des versions — Padawan Suite
 
+## v1.8.0 — 2026.12.01 — 🛰 Coureurs d'étoiles, 🎮 mode Jeu immersif et 🎲 de vrais moteurs d'aventure
+- Padawan v41.7 → v43.1.
+- 🎮 **Mode Jeu immersif** (v41.9) : au lancement d'une partie, Padawan passe en plein écran sans distraction — grande image avec fondu, visionneuse (`V`), galerie, 💾 enregistrer l'image, récit lisible à côté, gros choix 1-4, action libre, stats repliables (`I`). **Échap** = ⏸ retour à Padawan (sauvegarde + pause), ▶ Reprendre la partie. Ambiances sonores synthétisées (`M`), animations d'attente propres à chaque jeu, images environ 10 fois plus rapides, dolphin3:8b gardé chargé pendant la partie. Les images de jeu s'affichent entières, sans zoom ni rognage (v42.0).
+- 🛰 **Nouveau jeu : Coureurs d'étoiles — la Traite du Fleuve galactique** (v42.0) : commerce interstellaire façon BBS des années 90, à la québécoise. 36 secteurs, comptoirs (Minerai du Bouclier, Denrées de la Beauce, Quincaillerie) aux prix qui bougent, Quai-Étoile, planètes à coloniser, Carcajous et Grippe-Sous, palmarès des fortunes. Moteur déterministe `padawan_coureurs.py` : Padawan tient les comptes, le modèle raconte seulement. Thème terminal ANSI avec connexion modem.
+- 🕵 **Polar — Montréal 1947 refait** (v41.8) : vraie enquête tenue par Padawan (coupable tiré au sort et caché, indices cohérents avec la solution, fausses pistes), 5 profils de détective aux dés, épreuves 2d6, interrogatoires avec mémoire des témoins, 📁 dossier (`F7`), plan de Montréal 1947 avec brouillard (`F9`), accusation finale à 4 dénouements, 📖 dossier d'enquête HTML, thème film noir.
+- 🎲 **Moteur d'aventure `padawan_aventure.py`** (v43.0) : dans **Fallout** et **Donjon BBS**, Padawan lance les dés et tient la feuille (vie, jauges, inventaire, XP et niveaux), la quête est en 5 chapitres avec boss, rencontres, butin et écussons ; le modèle raconte seulement. Tous les jeux : narration forcée au « tu », écussons.
+- ✍️ **Français soigné** (v43.1) : passé simple ramené au présent, « vous » du narrateur ramené au « tu », verbes inventés corrigés dans les choix (lexique de verbes d'après Grammalecte / LibreOffice, MPL 2.0).
+- 🩺 **Images plus fiables** (v43.0) : un plantage de ComfyUI est détecté en quelques secondes et le moteur est relancé ; premier chargement avec la mémoire vidéo libérée (PC de 8 Go).
+- 📦 **Archiveur** : les vidéos YouTube se téléchargent de nouveau — yt-dlp exige maintenant un moteur JavaScript, et l'Archiveur détecte `deno` tout seul (PATH, winget, `~/.deno`).
+- Tableau de bord 1.8.0 (suite 1.8.0, 2026.12.01). Le setup contient maintenant `padawan_aventure.py` et `padawan_coureurs.py`. ComfyUI et les modèles d'images ne sont toujours pas inclus.
+
 ## v1.7.0 — 2026.11.24 — 🎮 Jeux illustrés, 🚀 Galaxie 42 et 📜 La Légende s'écrit
 - Padawan v41.2 → v41.7.
 - 🖼 Fallout (v41.3–v41.4) : image couleur générée à chaque action (ComfyUI + SD-Turbo local, 1 étape, images périmées annulées, gros plan quand on examine un objet), défaut « Générées · à chaque action » avec repli automatique sur la banque sans moteur, menu 🖼 (mode + fréquence), fiche d'apparence du héros, F8 = redessiner. « Autre action » libre, choix qui défilent, fenêtre de jeu maximisée.

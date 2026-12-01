@@ -15,19 +15,28 @@ Ce paquet installe toute la famille Padawan sur un PC Windows 10 ou 11 :
 
 Aucun droit administrateur n'est nécessaire.
 
-NOUVEAU DANS LA VERSION 1.7.0 (24 novembre 2026)
+NOUVEAU DANS LA VERSION 1.8.0 (1er décembre 2026)
 -----------------------------------------------
-Padawan v41.7 : les jeux deviennent illustrés et bien plus vivants.
-  - Fallout : une image en COULEUR générée à chaque action (ComfyUI +
-    SD-Turbo sur ton PC), menu Images (Générées / Banque / Fixes / NON, à chaque
-    action ou au changement de scène), « Autre action » libre, choix qui
-    défilent, fenêtre de jeu maximisée.
-  - Nouveau jeu Galaxie 42 : aventure spatiale humoristique, ordinateur de
-    bord, missions des starbases, carte stellaire (F9).
-  - Nouveau jeu La Légende s'écrit : aventure médiévale-fantastique, feuille
-    d'aventure tirée aux dés, combats aux dés, carte des royaumes (F9),
-    quêtes d'auberge, compagnons, et la Chronique (ta partie en livre HTML).
-  - Correctif : les jeux manquants réapparaissent dans le menu Jouer.
+Padawan v43.1 : les jeux deviennent de vrais jeux, et tout se joue en plein écran.
+  - Mode Jeu immersif : en lançant une partie, Padawan passe en plein écran
+    sans distraction (grande image avec fondu, récit lisible à côté, gros
+    choix 1 à 4, action libre). Échap = pause + sauvegarde, puis « Reprendre ».
+    Ambiances sonores (M) et images de jeu entières, sans zoom ni rognage.
+  - Nouveau jeu Coureurs d'étoiles - la Traite du Fleuve galactique :
+    commerce interstellaire façon BBS des années 90, à la québécoise (36
+    secteurs, comptoirs, Quai-Étoile, planètes à coloniser, palmarès des
+    fortunes). Padawan tient les comptes, le modèle raconte seulement.
+  - Polar - Montréal 1947 refait : vraie enquête (coupable tiré au sort et
+    caché, indices cohérents, fausses pistes), interrogatoires, dossier (F7),
+    plan de la ville (F9) et dossier d'enquête en HTML.
+  - Fallout et Donjon : Padawan lance les dés et tient la feuille (vie,
+    jauges, inventaire, niveaux), quête en 5 chapitres avec boss et écussons.
+  - Français soigné : narration au « tu », passé simple ramené au présent,
+    verbes inventés corrigés dans les choix.
+  - Images plus fiables : si ComfyUI plante, Padawan le voit en quelques
+    secondes et le relance ; premier chargement plus doux pour les PC de 8 Go.
+  - Archiveur : les vidéos YouTube se téléchargent de nouveau (moteur
+    JavaScript deno détecté automatiquement s'il est installé).
   Les images générées demandent ComfyUI installé sur ton PC (non inclus).
   Sans ComfyUI, les jeux utilisent leur banque d'images incluse.
 

@@ -121,6 +121,9 @@ def archive_with_ytdlp(
             "progress_hooks": [_hook],
             "http_headers": {"User-Agent": USER_AGENT},
         }
+        _deno = find_deno()  # v1.8 : YouTube exige un moteur JavaScript (deno)
+        if _deno:
+            opts["js_runtimes"] = {"deno": {"path": _deno}}
         if quality != "audio":
             opts["format_sort"] = list(FORMAT_SORT_COMPAT)
         if has_ff:

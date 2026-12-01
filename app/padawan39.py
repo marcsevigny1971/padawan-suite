@@ -128,7 +128,7 @@ PROMPT_MODEL_DEFAULT = "(modèle courant)"  # v39.6
 MODEL_DL_MARK = " (à télécharger)"
 APP_NAME = "Padawan"
 APP_FILE_VER = 39  # v39.1: 🧹 Nouvelle conversation (Ctrl+L / Ctrl+Shift+N), Historique
-APP_SUB_VER = "41.7"  # v41.7: 📜 Légende — la feuille d'aventure recopiée hors bloc (et les rappels du maître du jeu) ne s'affichent plus dans le récit ; images générées toujours en vraie couleur (plus de bascule F7 vers l'ANSI). v41.6: 📜 nouveau jeu La Légende s'écrit (aventure médiévale-fantastique continue, sans numéros de page : feuille d'aventure HABILETÉ/ENDURANCE/CHANCE tirée aux dés, combats aux dés animés gérés par Padawan, magie à coût, bestiaire mythologique, carte des royaumes F9 avec brouillard, voyages à cheval/navire/souterrains/canot volant, quêtes d'auberge, réputation, compagnons, monde qui se souvient, action libre au cœur du jeu, thème parchemin or/bordeaux, 📖 Chronique en livre illustré HTML ; Galaxie 42 : jauges complètes, plus de « 3 Missions » dans l'inventaire, LIEU mis à jour à la starbase). v41.5: 🚀 nouveau jeu Galaxie 42 (aventure spatiale humoristique : ordinateur de bord Coque/Carburant/Oxygène/Énergie, missions des starbases au journal, carte stellaire F9 avec coût de saut et effet d'hyperespace, ciel étoilé animé, thème bleu nuit/cyan/violet, images générées style SF rétro, faits scientifiques vérifiés, banque séparée). v41.4: 🎮 ✨ une image générée à CHAQUE action (choix cliqué ou action libre ; gros plan quand tu examines un objet) — défaut GÉNÉRÉES + « à chaque action » (repli Banque auto si pas de moteur) ; menu 🖼 (mode + fréquence : chaque action / changement de scène) ; images périmées annulées (seule la plus récente est dessinée), ComfyUI gardé chargé si la mémoire vidéo le permet, 1 étape SD-Turbo ; l'image précédente reste affichée avec l'indicateur Pip-Boy pendant le dessin. v41.3: v41.3: 🎮 Fallout — scènes ✨ générées en COULEUR (ANSI 24 bits ou vraie image, F7), seulement quand la scène change vraiment (le modèle de jeu résume la scène en JSON + heuristique lieu/combat/personnage/événement), fiche d'apparence du héros, génération en arrière-plan avec indicateur Pip-Boy animé, balayage CRT / fondu, F8 = redessiner, repli banque, mémoire vidéo surveillée ; correctifs jeu (chargement de partie, tour en erreur, enhance sans keep_alive). v41.2: v41.2: 💻 Atelier / 🎨 Studio s'ouvrent aussi en plein jeu (le jeu est mis sur pause, modèle d'avant rétabli) ; Atelier : 📎 Insérer un fichier (Ctrl+I, glisser-déposer). v41.1: v41.1: jeux — jamais avec un modèle « coder » (bascule temporaire dolphin3:8b, retour en quittant, jamais sauvé) ; réponse sans choix ou coupée → relance auto « termine et propose des choix », sinon ▶ Continuer + choix de secours. v41.0: 🎨 Studio d'images (ComfyUI local + SD-Turbo, démarré à la demande sur 127.0.0.1 : idée FR → prompt EN par le modèle courant, 6 styles en un clic, graine, variations, image + art ANSI côte à côte, .png/.ans/.html, galerie, jonglage mémoire graphique avec Ollama, module padawan_studio.py) + jeux 🖼 Images : Banque / Générées / Fixes / NON (scène dessinée en arrière-plan, cache par scène, repli banque). v40.2: 🖼 illustrations ANSI originales dans les jeux (31 scènes : Fallout Pip-Boy vert, Donjon 16 couleurs DOS, Polar film noir ; détection de scène, effet CRT, clic = agrandir, bascule 🖼 Images, export HTML). v40.1: 🖼→ANSI dans l'Atelier (image → art ANSI/ASCII : 16 couleurs DOS ▀▄, truecolor, ASCII, Pip-Boy, ░▒▓█ ; .ans + SAUCE, .txt, HTML rétro, insérer dans l'onglet, vraie console ; module padawan_ansi.py, API image_to_ansi() pour les jeux). v40.0: 💻 Atelier (mode programmeur : chat + éditeur à onglets coloré, aperçu HTML auto-rechargé, Python exécuté, 🩺 corriger l'erreur, diff accepter/rejeter, déploiement Python/Web/FTP-SFTP avec .bak, projets, modèles, snippets) + copier/coller partout (📋 sur les blocs de code, clic droit, collage multiligne). v39.8: jeu — un clic n'est jamais perdu (file d'attente pendant le chargement du modèle, repli dolphin3), statut de chargement chronométré, Mission vidée en mode jeu. v39.7: 🧠 recommandés cliquables (⬇ Installer / ⭐ Activer) + bouton par ligne au catalogue. v39.6: 🧠 Modèles (diagnostic machine, catalogue, installation, banc d'essai) + modèle par prompt. v39.5: réglages privés -> C:\web_private\Padawan (migration auto). v39.4: 📰 Nouvelles (🌍 géopolitique 2077, 🔭 découvertes) + inventaire du jeu robuste + départ Chercheur
+APP_SUB_VER = "43.1"  # v43.1: ✍ français (passé simple → présent, « vous » du narrateur → « tu », verbes inventés corrigés dans les choix) ; v43.0: 🎲 moteur d'aventure padawan_aventure.py — Fallout et Donjon BBS : Padawan lance les dés et tient la feuille (vie, jauges, inventaire, XP/niveaux), quête en 5 chapitres avec boss, rencontres, butin, écussons, journal instantané ; le modèle raconte seulement. Tous les jeux : narration forcée au « tu » (filet anti-3e personne), français soigné, écussons. 🩺🧠 Images : plantage de ComfyUI détecté en secondes + relance, 1er chargement avec la mémoire libérée (PC de 8 Go). v42.0: 🛰 nouveau jeu Coureurs d'étoiles — la Traite du Fleuve galactique (commerce interstellaire façon BBS des années 90, à la québécoise : 36 secteurs, comptoirs Minerai du Bouclier / Denrées de la Beauce / Quincaillerie aux prix qui bougent, Quai-Étoile (StarDock), planètes à coloniser, Carcajous et Grippe-Sous, palmarès des fortunes ; moteur déterministe padawan_coureurs.py, le modèle raconte seulement), thème terminal ANSI + connexion modem ; images de jeu entières, sans zoom ni rognage. v41.9: 🎮 Mode Jeu immersif — plein écran sans distraction au lancement d'une partie (grande image avec fondu, visionneuse V, galerie, 💾 enregistrer l'image, récit lisible à côté, gros choix 1-4, action libre, stats repliables I), ⏸ Retour à Padawan (Échap : sauvegarde + pause, interface normale rétablie à l'identique) et ▶ Reprendre la partie, ambiances sonores synthétisées (M), animations d'attente par jeu, images ~10× plus rapides (fp8 + CLIP processeur + --disable-dynamic-vram), dolphin3:8b gardé chargé et préchauffé, réponses courtes et vivantes par défaut, tâches de fond ralenties pendant le jeu. v41.8: 🕵 Polar — Montréal 1947 refait au niveau de la Légende : vraie enquête tenue par Padawan (coupable tiré au sort et caché, indices cohérents avec la solution, fausses pistes), 5 profils de détective aux dés (FLAIR/BAGOU/MUSCLE/SANG-FROID/CONTACTS), épreuves 2d6, interrogatoires (interroger, pression, confronter avec une preuve, aveux) avec mémoire des témoins, 📁 dossier (F7) + archivage d'une pièce au Grimoire, plan de Montréal 1947 avec brouillard (F9 : à pied, tramway, taxi), accusation finale à 4 dénouements, 📖 dossier d'enquête HTML avec photos, thème film noir sépia + machine à écrire, rue de nuit animée, image-titre. v41.7: 📜 Légende — la feuille d'aventure recopiée hors bloc (et les rappels du maître du jeu) ne s'affichent plus dans le récit ; images générées toujours en vraie couleur (plus de bascule F7 vers l'ANSI). v41.6: 📜 nouveau jeu La Légende s'écrit (aventure médiévale-fantastique continue, sans numéros de page : feuille d'aventure HABILETÉ/ENDURANCE/CHANCE tirée aux dés, combats aux dés animés gérés par Padawan, magie à coût, bestiaire mythologique, carte des royaumes F9 avec brouillard, voyages à cheval/navire/souterrains/canot volant, quêtes d'auberge, réputation, compagnons, monde qui se souvient, action libre au cœur du jeu, thème parchemin or/bordeaux, 📖 Chronique en livre illustré HTML ; Galaxie 42 : jauges complètes, plus de « 3 Missions » dans l'inventaire, LIEU mis à jour à la starbase). v41.5: 🚀 nouveau jeu Galaxie 42 (aventure spatiale humoristique : ordinateur de bord Coque/Carburant/Oxygène/Énergie, missions des starbases au journal, carte stellaire F9 avec coût de saut et effet d'hyperespace, ciel étoilé animé, thème bleu nuit/cyan/violet, images générées style SF rétro, faits scientifiques vérifiés, banque séparée). v41.4: 🎮 ✨ une image générée à CHAQUE action (choix cliqué ou action libre ; gros plan quand tu examines un objet) — défaut GÉNÉRÉES + « à chaque action » (repli Banque auto si pas de moteur) ; menu 🖼 (mode + fréquence : chaque action / changement de scène) ; images périmées annulées (seule la plus récente est dessinée), ComfyUI gardé chargé si la mémoire vidéo le permet, 1 étape SD-Turbo ; l'image précédente reste affichée avec l'indicateur Pip-Boy pendant le dessin. v41.3: v41.3: 🎮 Fallout — scènes ✨ générées en COULEUR (ANSI 24 bits ou vraie image, F7), seulement quand la scène change vraiment (le modèle de jeu résume la scène en JSON + heuristique lieu/combat/personnage/événement), fiche d'apparence du héros, génération en arrière-plan avec indicateur Pip-Boy animé, balayage CRT / fondu, F8 = redessiner, repli banque, mémoire vidéo surveillée ; correctifs jeu (chargement de partie, tour en erreur, enhance sans keep_alive). v41.2: v41.2: 💻 Atelier / 🎨 Studio s'ouvrent aussi en plein jeu (le jeu est mis sur pause, modèle d'avant rétabli) ; Atelier : 📎 Insérer un fichier (Ctrl+I, glisser-déposer). v41.1: v41.1: jeux — jamais avec un modèle « coder » (bascule temporaire dolphin3:8b, retour en quittant, jamais sauvé) ; réponse sans choix ou coupée → relance auto « termine et propose des choix », sinon ▶ Continuer + choix de secours. v41.0: 🎨 Studio d'images (ComfyUI local + SD-Turbo, démarré à la demande sur 127.0.0.1 : idée FR → prompt EN par le modèle courant, 6 styles en un clic, graine, variations, image + art ANSI côte à côte, .png/.ans/.html, galerie, jonglage mémoire graphique avec Ollama, module padawan_studio.py) + jeux 🖼 Images : Banque / Générées / Fixes / NON (scène dessinée en arrière-plan, cache par scène, repli banque). v40.2: 🖼 illustrations ANSI originales dans les jeux (31 scènes : Fallout Pip-Boy vert, Donjon 16 couleurs DOS, Polar film noir ; détection de scène, effet CRT, clic = agrandir, bascule 🖼 Images, export HTML). v40.1: 🖼→ANSI dans l'Atelier (image → art ANSI/ASCII : 16 couleurs DOS ▀▄, truecolor, ASCII, Pip-Boy, ░▒▓█ ; .ans + SAUCE, .txt, HTML rétro, insérer dans l'onglet, vraie console ; module padawan_ansi.py, API image_to_ansi() pour les jeux). v40.0: 💻 Atelier (mode programmeur : chat + éditeur à onglets coloré, aperçu HTML auto-rechargé, Python exécuté, 🩺 corriger l'erreur, diff accepter/rejeter, déploiement Python/Web/FTP-SFTP avec .bak, projets, modèles, snippets) + copier/coller partout (📋 sur les blocs de code, clic droit, collage multiligne). v39.8: jeu — un clic n'est jamais perdu (file d'attente pendant le chargement du modèle, repli dolphin3), statut de chargement chronométré, Mission vidée en mode jeu. v39.7: 🧠 recommandés cliquables (⬇ Installer / ⭐ Activer) + bouton par ligne au catalogue. v39.6: 🧠 Modèles (diagnostic machine, catalogue, installation, banc d'essai) + modèle par prompt. v39.5: réglages privés -> C:\web_private\Padawan (migration auto). v39.4: 📰 Nouvelles (🌍 géopolitique 2077, 🔭 découvertes) + inventaire du jeu robuste + départ Chercheur
 _APP_FILE_VER_OLD = 39  # version fichier seulement — jamais affichée comme titre produit
 ROLE_HIST_CAP = 80
 CACHE_TTL = 3 * 3600
@@ -2643,6 +2643,19 @@ class PromptStore:
             self._seed_games()  # ajoute seulement les jeux absents, sans toucher aux prompts existants
             self.data["seed_v"] = 4
             self.save()
+        if int(self.data.get("seed_v") or 1) < 5 and not self.error:  # v41.8 : nouveau Polar (jeux intégrés non modifiés)
+            self._seed_v394()
+            self.data["seed_v"] = 5
+            self.save()
+        if int(self.data.get("seed_v") or 1) < 6 and not self.error:  # v42.0 : 🛰 Coureurs d'étoiles (ajouté seul, rien d'autre ne bouge)
+            for s in GAME_SEEDS:
+                if s.get("builtin") == "coureurs_etoiles" and not self.get("g_coureurs_etoiles"):
+                    q = self._norm_prompt(dict(s, id="g_coureurs_etoiles", example=True))
+                    if q:
+                        pos = sum(1 for x in self.data["prompts"] if x.get("kind") == "jeu")
+                        self.data["prompts"].insert(pos, q)
+            self.data["seed_v"] = 6
+            self.save()
 
     def _seed_v394(self) -> None:
         """v39.4 : 📰 favoris 🌍 / 🔭 (après les jeux) + jeux intégrés non modifiés mis à jour (inventaire robuste)."""
@@ -3709,6 +3722,8 @@ def game_img_bank() -> Optional[Dict[str, Any]]:
                     b["games"][fam_x] = gx["games"][fam_x]
             except Exception as e:  # pragma: no cover
                 log(f"game_img_bank {fam_x}: {e}")
+    if b.get("games"):  # v42.0 : Coureurs d'étoiles = images générées seulement (aucune image de banque)
+        b["games"].setdefault("comptoirs", {"scenes": {}, "fallback": ""})
     return b if b.get("games") else None
 
 
@@ -4349,7 +4364,7 @@ _LG_ECHO_RX = re.compile(r"^\W*\[?\s*(quetes? a suivre|le monde se souvient|epre
                          r"le joueur (accepte|refuse|propose)|narration( et dialogues?)?\s*\.?\s*$)")
 
 
-def lg_clean_reply(ans: str) -> str:
+def lg_clean_reply(ans: str, fam: str = "legende") -> str:
     """v41.7 : la feuille ▓▓ recopiée HORS du bloc ``` (souvent au début d'un combat) passe dans un bloc ```
     (donc au panneau, plus dans le récit) ; les rappels [..] de Padawan recopiés par le MJ sont retirés."""
     lines = (ans or "").replace("\r\n", "\n").split("\n")
@@ -4370,8 +4385,9 @@ def lg_clean_reply(ans: str) -> str:
             out.append(ln)
             i += 1
             continue
-        if re.match(r"^\W*▓+\s*FEUILLE", s0.replace("*", "")) or (s0.startswith("▓") and "AVENTURE" in _fold(s0).upper()):
-            blk = ["▓▓ FEUILLE D'AVENTURE ▓▓"]
+        if re.match(r"^\W*▓+\s*FEUILLE", s0.replace("*", "")) or (s0.startswith("▓") and "AVENTURE" in _fold(s0).upper()) or (
+                fam == "polar" and s0.replace("*", "").lstrip().startswith("▓") and re.search(r"CARNET|DETECTIVE", _fold(s0).upper())):
+            blk = ["▓▓ CARNET DU DÉTECTIVE ▓▓" if fam == "polar" else "▓▓ FEUILLE D'AVENTURE ▓▓"]  # v41.8
             j = i + 1
             while j < len(lines):
                 t = lines[j].strip().replace("**", "")
@@ -4390,7 +4406,8 @@ def lg_clean_reply(ans: str) -> str:
                 i = j
                 continue
         f0 = _fold(s0.replace("*", "")).lower()
-        if _LG_ECHO_RX.match(f0) or (f0.startswith("[") and re.match(r"^\[\s*(ici,|memoire de la partie|combat)", f0)):
+        if _LG_ECHO_RX.match(f0) or (f0.startswith("[") and re.match(r"^\[\s*(ici,|memoire de la partie|combat)", f0)) or (
+                fam == "polar" and _PL_ECHO_RX.match(f0)):
             i += 1
             continue
         out.append(ln)
@@ -4508,6 +4525,455 @@ def game_chronicle_html(st: Dict[str, Any]) -> str:
             "</title><style>" + css + "</style></head><body>" + "".join(body) + "</body></html>")
 
 
+# ── v41.8 🕵 POLAR — MONTRÉAL 1947 : quartiers, affaires (solution cachée), profils, prompt ──
+# Montréal 1947 : quartiers (nom, icône, x, y, description, mot SCÈNE, décor pour les images)
+POLAR_QUARTERS = [
+    ("La Main", "🏙", 0.50, 0.42, "boulevard Saint-Laurent : barbiers, delicatessens, enseignes au néon, ton bureau au 2e",
+     "ruelle", "Saint-Laurent boulevard at night, neon signs, snow, streetcar tracks"),
+    ("Red Light", "💃", 0.62, 0.55, "Saint-Laurent et Sainte-Catherine : cabarets, barbottes, maisons closes, police achetée",
+     "jazz", "red light district cabaret street, glowing neon, women in fur coats, smoke"),
+    ("Petite-Bourgogne", "🎷", 0.25, 0.64, "rue Saint-Antoine : le Rockhead's Paradise, le Café St-Michel, le meilleur jazz du pays",
+     "jazz", "1940s jazz club interior, black musicians, saxophone, smoky stage lights"),
+    ("Chinatown", "🏮", 0.53, 0.63, "rue de la Gauchetière : buanderies, restaurants, tripots discrets, lanternes rouges",
+     "ruelle", "old Chinatown street at night, red lanterns, laundry shops, snow"),
+    ("Vieux-Port", "⚓", 0.58, 0.86, "quais, entrepôts, silos à grain, débardeurs et contrebande d'alcool",
+     "port", "foggy harbour docks at night, grain silos, cargo ship, crates"),
+    ("Griffintown", "🏭", 0.30, 0.82, "quartier irlandais du canal Lachine : usines, tavernes, ruelles inondées",
+     "taverne", "irish working class neighborhood, canal, factories, brick row houses"),
+    ("Gare Windsor", "🚂", 0.38, 0.60, "la gare du Canadien Pacifique : trains de nuit, porteurs, voyageurs pressés",
+     "gare", "grand 1940s railway station hall, steam, travellers, porters"),
+    ("Rue Saint-Jacques", "🏦", 0.47, 0.74, "la Wall Street du Canada : banques, journaux, avocats, le Palais de justice",
+     "bureau", "1940s bank district, stone facades, newspaper office, typewriters"),
+    ("Westmount", "🎩", 0.14, 0.48, "manoirs anglais sur la montagne : argent ancien, domestiques, secrets de famille",
+     "manoir", "rich english mansion interior, wood panels, fireplace, butler"),
+    ("Plateau", "🏘", 0.66, 0.26, "escaliers extérieurs, ruelles, ouvriers, églises et tavernes de quartier",
+     "ruelle", "montreal plateau outdoor staircases, snowy alley, church steeple"),
+    ("Mont-Royal", "⛰", 0.40, 0.22, "la montagne : la croix illuminée, le chalet, le cimetière, rendez-vous discrets",
+     "montagne", "snowy mountain park at night, illuminated cross, lonely lookout"),
+    ("Poste n° 4", "👮", 0.56, 0.50, "le poste de police du centre-ville : cellules, inspecteurs, dossiers qui disparaissent",
+     "police", "1940s police station, interrogation room, single lamp, detectives"),
+]
+POLAR_ROUTES = [
+    ("La Main", "Red Light"), ("La Main", "Plateau"), ("La Main", "Mont-Royal"), ("La Main", "Poste n° 4"),
+    ("La Main", "Gare Windsor"), ("Red Light", "Chinatown"), ("Red Light", "Poste n° 4"), ("Red Light", "Plateau"),
+    ("Chinatown", "Rue Saint-Jacques"), ("Chinatown", "Gare Windsor"), ("Chinatown", "Poste n° 4"),
+    ("Rue Saint-Jacques", "Vieux-Port"), ("Rue Saint-Jacques", "Gare Windsor"), ("Vieux-Port", "Griffintown"),
+    ("Griffintown", "Petite-Bourgogne"), ("Griffintown", "Gare Windsor"), ("Petite-Bourgogne", "Gare Windsor"),
+    ("Petite-Bourgogne", "Westmount"), ("Westmount", "Mont-Royal"), ("Westmount", "Gare Windsor"),
+    ("Mont-Royal", "Plateau"),
+]
+POLAR_MODES = {"pied": ("🚶", "à pied", 0), "tram": ("🚋", "en tramway", 1), "taxi": ("🚕", "en taxi", 3)}
+POLAR_EVENTS = {
+    "pied": ["un vendeur de journaux crie la une du Montréal-Matin", "une bordée de neige t'aveugle au coin de la rue",
+             "une ombre te suit depuis trois coins de rue", "deux gars de la pègre fument sous un porche et te dévisagent",
+             "un policier en patrouille te demande tes papiers", "une chanteuse de cabaret te demande du feu"],
+    "tram": ["le tramway 55 grince sur ses rails gelés", "un passager lit un journal ouvert sur l'affaire",
+             "le conducteur jase de la dernière descente au Red Light", "un homme en imperméable descend en même temps que toi"],
+    "taxi": ["le chauffeur, un ancien boxeur, connaît tout le monde", "le taxi file sur la neige, essuie-glaces à fond",
+             "le chauffeur te refile une rumeur pour un pourboire"],
+}
+POLAR_SKILLS = ("FLAIR", "BAGOU", "MUSCLE", "SANG-FROID")
+POLAR_TEST_MIN = 10   # 2d6 + compétence ≥ 10 : réussite
+
+# Affaires : la solution est fixée au début (coupable tiré au sort parmi les suspects), les indices en découlent.
+POLAR_CASES = [
+    {"id": "solange", "title": "La chanteuse du Café St-Michel",
+     "victim": "Solange Marchand, chanteuse au Café St-Michel, retrouvée morte dans sa loge, une nuit de décembre 1947",
+     "client": "Rita Marchand, sa jeune sœur, serveuse au Plateau",
+     "hook": "La police parle d'une crise cardiaque et a classé l'affaire en une heure. Rita n'y croit pas : la veille, "
+             "Solange lui a dit qu'elle allait « tout raconter au journal ».",
+     "scene_q": "Petite-Bourgogne", "scene_place": "la loge de Solange, derrière la scène du Café St-Michel",
+     "weapon": "un poison (digitaline) versé dans son verre de gin",
+     "weapon_q": "Chinatown", "weapon_place": "l'arrière-boutique d'un herboriste de la rue de la Gauchetière",
+     "suspects": [
+         {"name": "Lucien Valois", "short": "Valois", "role": "propriétaire du Café St-Michel", "q": "Petite-Bourgogne",
+          "motive": "Solange menaçait de dénoncer ses barbottes et les enveloppes qu'il verse à la police",
+          "alibi": "il jure avoir compté la caisse dans son bureau toute la soirée",
+          "true_alibi": "il comptait vraiment la caisse avec son barman, qui peut en témoigner",
+          "secret": "il paie l'inspecteur Gauvreau chaque semaine",
+          "tell": "un cure-dent en argent gravé « L.V. »",
+          "doc": "le livre de caisse caché, avec les enveloppes « G. » chaque vendredi", "doc_q": "Petite-Bourgogne",
+          "brk": "le barman Tit-Noir affirme que Valois a quitté le bureau dix minutes vers minuit", "brk_q": "Petite-Bourgogne",
+          "knows": "il a vu un homme en manteau de chameau sortir par la ruelle vers minuit"},
+         {"name": "Armand Gauvreau", "short": "Gauvreau", "role": "inspecteur de police du Poste n° 4", "q": "Poste n° 4",
+          "motive": "Solange avait des photos de lui touchant des enveloppes au Red Light",
+          "alibi": "il dit avoir fait une descente au Red Light cette nuit-là",
+          "true_alibi": "la descente a vraiment eu lieu : le rapport et trois agents le confirment",
+          "secret": "il a fait disparaître le rapport du coroner pour éviter les questions",
+          "tell": "un bouton d'uniforme de la police de Montréal",
+          "doc": "le rapport du coroner original, qui parle de digitaline", "doc_q": "Poste n° 4",
+          "brk": "un agent de la descente avoue que Gauvreau s'est absenté une heure", "brk_q": "Red Light",
+          "knows": "le coroner a trouvé de la digitaline ; il a enterré le rapport pour protéger ses arrangements"},
+         {"name": "Hector Lamontagne", "short": "Lamontagne", "role": "notaire de Westmount et admirateur de Solange", "q": "Westmount",
+          "motive": "Solange le faisait chanter avec des lettres d'amour qui auraient ruiné son mariage",
+          "alibi": "il prétend avoir passé la soirée chez lui avec sa femme",
+          "true_alibi": "sa femme était au bridge : il était seul… à écrire une lettre de rupture à Solange",
+          "secret": "il avait déjà payé 500 $ à Solange pour récupérer ses lettres",
+          "tell": "un mouchoir de soie brodé « H. L. »",
+          "doc": "les lettres d'amour signées Hector et un reçu de 500 $", "doc_q": "Rue Saint-Jacques",
+          "brk": "le portier du Café jure avoir vu sa Packard noire garée rue Saint-Antoine à 23 h", "brk_q": "Petite-Bourgogne",
+          "knows": "Solange avait peur de quelqu'un « de très haut placé », pas de lui"},
+         {"name": "Paulette Roy", "short": "Paulette", "role": "chanteuse rivale, doublure de Solange", "q": "Red Light",
+          "motive": "avec Solange morte, elle devient la vedette du Café et du contrat de disque",
+          "alibi": "elle chantait au Red Light, au cabaret Chez Parée, jusqu'à 2 h",
+          "true_alibi": "elle a chanté toute la nuit Chez Parée : l'orchestre au complet l'a vue",
+          "secret": "elle a volé une robe de scène de Solange le soir même",
+          "tell": "une épingle à cheveux sertie de strass, de la marque de Paulette",
+          "doc": "un brouillon de contrat de disque au nom de Paulette, daté de la veille", "doc_q": "Rue Saint-Jacques",
+          "brk": "le pianiste de Chez Parée dit qu'elle a fait une pause d'une heure vers minuit", "brk_q": "Red Light",
+          "knows": "Solange avait rendez-vous avec un journaliste du Devoir le lendemain matin"},
+     ]},
+    {"id": "docks", "title": "Le débardeur du quai Alexandra",
+     "victim": "Patrick « Paddy » Doyle, débardeur et délégué syndical, repêché dans le bassin du Vieux-Port",
+     "client": "Father Brennan, curé irlandais de Griffintown",
+     "hook": "La police dit qu'il était saoul et qu'il est tombé à l'eau. Le curé sait que Paddy n'avait pas bu une goutte "
+             "depuis la guerre, et qu'il voulait faire grève contre la contrebande sur les quais.",
+     "scene_q": "Vieux-Port", "scene_place": "le quai Alexandra, près de l'entrepôt 9",
+     "weapon": "un crochet de débardeur, puis le corps poussé à l'eau",
+     "weapon_q": "Griffintown", "weapon_place": "le fond d'une poubelle derrière la taverne Joe Beef",
+     "suspects": [
+         {"name": "Vincent « Vince » Castelli", "short": "Vince", "role": "contremaître des quais, proche de la pègre",
+          "q": "Vieux-Port", "motive": "la grève de Paddy aurait arrêté la contrebande de whisky qui passe par l'entrepôt 9",
+          "alibi": "il dit avoir joué aux cartes dans la cabane des contremaîtres", "true_alibi": "il jouait vraiment aux cartes : cinq débardeurs étaient à la table",
+          "secret": "il fait passer des caisses de whisky américain chaque jeudi",
+          "tell": "une carte à jouer marquée (as de pique) tachée d'huile",
+          "doc": "un carnet de livraisons de l'entrepôt 9, avec les initiales P.D. rayées", "doc_q": "Vieux-Port",
+          "brk": "un débardeur avoue que Vince a quitté la partie une demi-heure", "brk_q": "Griffintown",
+          "knows": "il a vu Paddy se disputer avec quelqu'un en complet, pas un gars des quais"},
+         {"name": "Margaret Doyle", "short": "Margaret", "role": "la veuve de Paddy", "q": "Griffintown",
+          "motive": "une assurance-vie de 2 000 $ souscrite trois mois plus tôt",
+          "alibi": "elle était à la soirée de bingo de la paroisse", "true_alibi": "le curé et vingt paroissiennes l'ont vue au bingo",
+          "secret": "elle voulait quitter Paddy pour un épicier de Verdun",
+          "tell": "un gant de laine verte tricoté main",
+          "doc": "la police d'assurance-vie de la Mutuelle du Saint-Laurent au nom de Margaret", "doc_q": "Rue Saint-Jacques",
+          "brk": "une voisine l'a vue rentrer seule bien avant la fin du bingo", "brk_q": "Griffintown",
+          "knows": "Paddy avait reçu une enveloppe d'argent qu'il avait refusée, de la part d'un monsieur de la Main"},
+         {"name": "Me Raymond Chartier", "short": "Chartier", "role": "avocat de la compagnie maritime", "q": "Rue Saint-Jacques",
+          "motive": "Paddy avait des preuves que la compagnie fermait les yeux sur la contrebande contre des pots-de-vin",
+          "alibi": "il assistait à un dîner du Club Saint-Denis", "true_alibi": "il a quitté le dîner tôt pour voir sa maîtresse à la Gare Windsor",
+          "secret": "il a une maîtresse, chanteuse au Red Light",
+          "tell": "un bouton de manchette en or gravé « R.C. »",
+          "doc": "une lettre de Paddy menaçant d'écrire au ministre du Travail", "doc_q": "Rue Saint-Jacques",
+          "brk": "le chauffeur de taxi qui l'a conduit au port à 22 h 30", "brk_q": "Gare Windsor",
+          "knows": "la compagnie a payé quelqu'un pour « calmer » Paddy, mais pas pour le tuer"},
+         {"name": "Sean Murphy", "short": "Murphy", "role": "ami de Paddy, débardeur endetté", "q": "Griffintown",
+          "motive": "il devait 300 $ à Paddy et à la caisse du syndicat",
+          "alibi": "il dit avoir dormi chez lui, malade", "true_alibi": "il était à la taverne Joe Beef jusqu'à la fermeture, ivre mort",
+          "secret": "il a volé dans la caisse du syndicat",
+          "tell": "une casquette de débardeur avec ses initiales S.M.",
+          "doc": "une reconnaissance de dette de 300 $ signée Sean Murphy", "doc_q": "Griffintown",
+          "brk": "le barman de Joe Beef dit qu'il est sorti « prendre l'air » une heure", "brk_q": "Griffintown",
+          "knows": "Paddy cachait des papiers importants chez le curé"},
+     ]},
+]
+
+POLAR_ENDINGS = {
+    "best": ("🏆 AFFAIRE CLASSÉE", "Le coupable passe aux aveux, menottes aux poignets. Ta photo fait la une du Montréal-Matin."),
+    "good": ("⚖ PROCÈS SERRÉ", "Le coupable est condamné aux assises, mais l'avocat de la défense a semé le doute."),
+    "weak": ("🚬 FAUTE DE PREUVES", "Tu avais raison, mais sans preuves solides le coupable est relâché et te salue en souriant."),
+    "bad": ("☠ ERREUR JUDICIAIRE", "Un innocent est arrêté. Pendant ce temps, le vrai coupable prend le train de nuit à la gare Windsor."),
+}
+
+PL_FREE_ACTION = ("\n(ACTION LIBRE du détective : la scène suivante DÉCOULE de ces mots exacts. Montre la conséquence concrète "
+                  "(réussie ou non selon l'épreuve), fais réagir les personnages présents à CE geste, et propose 3 à 5 choix "
+                  "nouveaux. Ne l'ignore jamais. Narration au « tu », jamais à la 3e personne.)")
+
+GAME_POLAR_TEXT = "\n".join([
+    "Tu es le NARRATEUR d'un polar noir interactif : « MONTRÉAL 1947 — LA NUIT DU RED LIGHT ».",
+    "Ambiance : Montréal d'après-guerre sous Duplessis, neige sale, néons du Red Light, jazz de la rue Saint-Antoine, "
+    "tavernes, police achetée, pègre, fumée de cigarette, tramways qui grincent. Humour pince-sans-rire, dialogues en "
+    "français d'époque avec un peu de joual (sans exagérer). Contenu original : aucun personnage réel accusé.",
+    "QUARTIERS : " + ", ".join(f"{q[0]} ({q[4]})" for q in POLAR_QUARTERS) + ".",
+    "PADAWAN TIENT L'ENQUÊTE (important) : la solution de l'affaire est fixée par Padawan et cachée au joueur. "
+    "Padawan lance les dés [ÉPREUVE …], distribue les indices [INDICE TROUVÉ …], te dit ce que chaque témoin sait "
+    "[INTERROGATOIRE …], résout les trajets [TRAJET …] et l'accusation finale [ACCUSATION …]. Raconte ce qu'il te donne, "
+    "avec ses mots ; n'invente JAMAIS d'aveu, de coupable, ni de preuve décisive, et ne révèle jamais la solution.",
+    "CHIFFRES : SANTÉ, NERFS, PIASTRES, CIGARETTES, FLAIR, BAGOU, MUSCLE, SANG-FROID et CONTACTS viennent de Padawan : "
+    "recopie-les tels quels. Un coup reçu raconté vaut 1 à 3 SANTÉ, une peur 1 à 2 NERFS, un achat se paie en PIASTRES.",
+    "INTERROGATOIRES : les personnages restent cohérents avec ce qu'ils ont déjà dit et avec le DOSSIER ; un menteur "
+    "garde son mensonge tant qu'on ne le confronte pas à une preuve. Donne des dialogues vivants, des gestes, des silences.",
+    "JEU : narration de 110 à 190 mots, au présent, à la 2e personne (« tu entres », JAMAIS le prénom du héros à la "
+    "3e personne), au moins un dialogue, UNE seule scène. SCÈNE est un mot parmi " + _scene_words("polar") + ". "
+    "Pas d'art ASCII, pas de méta-commentaire.",
+    "FORMAT OBLIGATOIRE :",
+    "## Titre de la scène", "SCÈNE: (mot de la liste)", "Narration et dialogues.", FENCE,
+    "▓▓ CARNET DU DÉTECTIVE ▓▓", "NOM: (détective) | PROFIL: (profil)",
+    "SANTÉ: 10/10 | NERFS: 10/10 | PIASTRES: 12 | CIGARETTES: 10",
+    "FLAIR: 3 | BAGOU: 2 | MUSCLE: 2 | SANG-FROID: 3 | CONTACTS: 3",
+    "QUARTIER: La Main | LIEU: (lieu précis)", "AFFAIRE: (titre de l'affaire)", "PISTE: (piste suivie)",
+    "INVENTAIRE: revolver .38, carnet, briquet", FENCE,
+    "QUE FAIS-TU ?", "1. (action courte)", "2. (action courte)", "3. (action courte)", "4. (action courte)",
+    "Finis avec 3 à 5 actions numérotées (12 mots maximum), rien après le dernier choix. "
+    "Le premier message donne le détective, son carnet et l'affaire : respecte-les.",
+])
+
+POLAR_META = {
+    "title": "MONTRÉAL 1947 — LA NUIT DU RED LIGHT", "art": "bureau",
+    "intro": ("Décembre 1947. La neige tombe sur la Main. Ton bureau, au-dessus d'un barbier, sent le tabac froid et le "
+              "whisky de contrebande. Le loyer est dû depuis deux mois, le téléphone ne sonne plus… jusqu'à ce soir.\n\n"
+              "Une affaire t'attend. Ramasse les indices, fais parler les témoins, traverse la ville, puis accuse "
+              "le bon suspect : la vérité est déjà écrite, à toi de la trouver."),
+    "ask": "Qui es-tu ?",
+    "archetypes": [
+        {"label": "L'ex-flic écœuré", "desc": "connaît la police par cœur — et ses secrets",
+         "special": "FLAIR 3 · BAGOU 1 · MUSCLE 3 · SANG-FROID 3 · CONTACTS 3 (police)", "name": "Gérard Lacasse",
+         "inv": "revolver .38, flasque, insigne périmé, carnet",
+         "sk": {"FLAIR": 3, "BAGOU": 1, "MUSCLE": 3, "SANG-FROID": 3}, "contacts": 3, "argent": 10},
+        {"label": "La journaliste du Devoir", "desc": "curieuse, culottée, un carnet plein de noms",
+         "special": "FLAIR 4 · BAGOU 3 · MUSCLE 1 · SANG-FROID 2 · CONTACTS 4 (presse)", "name": "Simone Beaulieu",
+         "inv": "carnet, appareil photo Speed Graphic, laissez-passer de presse",
+         "sk": {"FLAIR": 4, "BAGOU": 3, "MUSCLE": 1, "SANG-FROID": 2}, "contacts": 4, "argent": 8},
+        {"label": "Le joueur de cartes du Red Light", "desc": "charmant, endetté, connaît tout le monde",
+         "special": "FLAIR 2 · BAGOU 4 · MUSCLE 1 · SANG-FROID 3 · CONTACTS 3 (pègre)", "name": "Ti-Mé Desrosiers",
+         "inv": "jeu de cartes truqué, briquet en or, rasoir pliant",
+         "sk": {"FLAIR": 2, "BAGOU": 4, "MUSCLE": 1, "SANG-FROID": 3}, "contacts": 3, "argent": 15},
+        {"label": "L'agente de la Sûreté en civil", "desc": "méthodique, sang-froid de glace, mal vue des collègues",
+         "special": "FLAIR 3 · BAGOU 2 · MUSCLE 3 · SANG-FROID 4 · CONTACTS 1", "name": "Jeanne Tremblay",
+         "inv": "pistolet Colt, menottes, lampe de poche, carnet",
+         "sk": {"FLAIR": 3, "BAGOU": 2, "MUSCLE": 3, "SANG-FROID": 4}, "contacts": 1, "argent": 12},
+        {"label": "La fille de Gaspésie qui cherche son frère", "desc": "débarquée du train, têtue, rien à perdre",
+         "special": "FLAIR 3 · BAGOU 3 · MUSCLE 2 · SANG-FROID 2 · CONTACTS 1", "name": "Rose Arsenault",
+         "inv": "photo de son frère, valise de carton, chapelet, couteau de pêche",
+         "sk": {"FLAIR": 3, "BAGOU": 3, "MUSCLE": 2, "SANG-FROID": 2}, "contacts": 1, "argent": 6},
+    ],
+    "custom": "Créer mon propre détective (les dés fixent ses talents)",
+    "start": ("Commence la partie. Mon détective : {name}, {label}. Carnet tenu par Padawan : FLAIR {FLAIR}, BAGOU {BAGOU}, "
+              "MUSCLE {MUSCLE}, SANG-FROID {SF}, CONTACTS {contacts}, SANTÉ 10/10, NERFS 10/10, PIASTRES {argent}, "
+              "CIGARETTES 10. Sur moi : {inv}. AFFAIRE : « {case} ». {client} vient me voir à mon bureau de la Main : "
+              "{victim}. {hook} Personnes à voir : {people}. Ouvre la scène au bureau avec ce client, au « tu »."),
+    "status0": ("▓▓ CARNET DU DÉTECTIVE ▓▓\nNOM: {name} | PROFIL: {label}\nSANTÉ: 10/10 | NERFS: 10/10 | PIASTRES: {argent} | "
+                "CIGARETTES: 10\nFLAIR: {FLAIR} | BAGOU: {BAGOU} | MUSCLE: {MUSCLE} | SANG-FROID: {SF} | CONTACTS: {contacts}\n"
+                "QUARTIER: La Main | LIEU: Ton bureau au-dessus du barbier\nAFFAIRE: {case}\nPISTE: écouter le client\n"
+                "INVENTAIRE: {inv}"),
+}
+
+
+_PL_ICON = {"objet": "🔎", "document": "📄", "témoignage": "🗣", "arme": "🗡", "alibi": "✅", "rumeur": "📞", "note": "✎"}
+
+
+def pl_case_new(rng=None, case_id: str = "", avoid: str = "") -> Dict[str, Any]:
+    """v41.8 🕵 Nouvelle affaire : coupable tiré au sort, indices cohérents avec la solution (cachée au joueur)."""
+    rng = rng or random
+    pool = [c for c in POLAR_CASES if c["id"] == case_id] or [c for c in POLAR_CASES if c["id"] != avoid] or POLAR_CASES
+    tpl = rng.choice(pool)
+    sus = [dict(s) for s in tpl["suspects"]]
+    ci = rng.randrange(len(sus))
+    cul = sus[ci]
+    inn = [s for i, s in enumerate(sus) if i != ci]
+    herr = rng.sample(inn, 2)
+    clues: List[Dict[str, Any]] = []
+
+    def add(kind, text, q, place, who, true=False, **kw):
+        clues.append(dict(id=f"c{len(clues) + 1}", kind=kind, text=text, q=q, place=place, who=who, true=true,
+                          found=False, turn=0, li=-1, **kw))
+    add("objet", cul["tell"], tpl["scene_q"], tpl["scene_place"], cul["name"], True)
+    add("document", cul["doc"], cul["doc_q"], "", cul["name"], True)
+    add("témoignage", cul["brk"], cul["brk_q"], "", cul["name"], True)
+    add("arme", tpl["weapon"], tpl["weapon_q"], tpl["weapon_place"], "", False, weapon=True)
+    for s in herr:
+        add("document", s["doc"], s["doc_q"], "", s["name"], False, herring=True)
+    for s in inn:
+        add("alibi", s["true_alibi"], s["q"], "", s["name"], False, alibi=True)
+    return {"id": tpl["id"], "title": tpl["title"], "victim": tpl["victim"], "client": tpl["client"], "hook": tpl["hook"],
+            "scene_q": tpl["scene_q"], "scene_place": tpl["scene_place"], "weapon": tpl["weapon"],
+            "sus": sus, "culprit": cul["name"], "clues": clues, "closed": False, "ending": "", "accused": "",
+            "confession": False, "started": time.strftime("%Y-%m-%d %H:%M")}
+
+
+def pl_verdict(case: Dict[str, Any], accused: str) -> Tuple[str, int, List[Dict[str, Any]]]:
+    proofs = [c for c in case.get("clues", []) if c.get("found") and c.get("true")]
+    weapon = any(c.get("found") and c.get("weapon") for c in case.get("clues", []))
+    score = len(proofs) + (1 if weapon else 0)
+    if accused != case.get("culprit"):
+        return "bad", score, proofs
+    if case.get("confession") or score >= 3:
+        return "best", score, proofs
+    return ("good" if score == 2 else "weak"), score, proofs
+
+
+def pl_find_suspect(case: Optional[Dict[str, Any]], text: str) -> Optional[Dict[str, Any]]:
+    if not case:
+        return None
+    f = _fold(text or "").lower()
+    best, pos = None, 10 ** 6
+    for s in case.get("sus", []):
+        for nm in {s["name"], s.get("short", ""), s["name"].split()[-1]}:
+            k = _fold(re.sub(r"«[^»]*»", "", nm)).lower().strip()
+            if len(k) >= 4:
+                m = re.search(r"\b" + re.escape(k) + r"\b", f)
+                if m and m.start() < pos:
+                    best, pos = s, m.start()
+    return best
+
+
+_PL_ECHO_RX = re.compile(r"^\W*\[\s*(fouille|interrogatoire|epreuve|indice|dossier|trajet|accusation|affaire|quartier actuel|"
+                         r"contact|attention|effet|carnet du detective|confrontation|pression|le detective|memoire|temoins|"
+                         r"rumeur|ici on peut|personnages? (present|du quartier)|ce qu)")
+
+
+def game_casefile_html(st: Dict[str, Any]) -> str:
+    """v41.8 🕵 Dossier d'enquête (HTML autonome) : chemise kraft, tapuscrit, photos générées, preuves, suspects, conclusion."""
+    import html as _h
+    import base64 as _b64
+    E = _h.escape
+    title, d = game_status_dict(st.get("status", ""))
+    pl = st.get("pl") or {}
+    case = pl.get("case") or {}
+    hero = d.get("NOM", "") or "Le détective"
+    logs = st.get("log") or []
+
+    def img_tag(h: str, cap: str = "", tilt: int = 0) -> str:
+        pp = os.path.join(PRIVATE_DIR, "studio", "cache", h + ".png") if h else ""
+        if not pp or not os.path.isfile(pp):
+            return ""
+        try:
+            from PIL import Image as _I
+            import io as _io
+            im = _I.open(pp).convert("RGB")
+            if im.width > 760:
+                im = im.resize((760, int(im.height * 760 / im.width)))
+            buf = _io.BytesIO()
+            im.save(buf, "JPEG", quality=82)
+            data, mime = buf.getvalue(), "image/jpeg"
+        except Exception:
+            with open(pp, "rb") as f:
+                data, mime = f.read(), "image/png"
+        return (f"<figure class='photo' style='transform:rotate({tilt}deg)'><img alt='photo' src='data:{mime};base64,"
+                f"{_b64.b64encode(data).decode('ascii')}'><figcaption>{E(cap)}</figcaption></figure>")
+
+    def narr(text: str) -> str:
+        t = re.sub(FENCE + r"[\s\S]*?(" + FENCE + r"|$)", "", text or "")
+        t = re.split(r"\n\s*\**\s*QUE FAIS[- ]TU", t, flags=re.I)[0]
+        rows = []
+        for line in t.split("\n"):
+            s = line.strip()
+            if not s or s.startswith("#") or re.match(r"^\**\s*SC[ÈE]NE\s*:", s, re.I) or s.startswith("▓") or \
+                    _status_kv_known(s) or re.match(r"^\d{1,2}\s*[.)]\s", s) or s.startswith("["):
+                continue
+            s = E(s)
+            s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+            s = re.sub(r"(«[^»]{1,300}»)", r"<span class='dlg'>\1</span>", s)
+            rows.append(f"<p>{s}</p>")
+        return "".join(rows)
+
+    closed = bool(case.get("closed"))
+    css = ("body{background:#14110d radial-gradient(circle at 30% 0,#3a3124,#14110d 70%);margin:0;padding:34px 0;"
+           "font:17px/1.55 'Courier New',Courier,monospace;color:#2a2116}"
+           ".folder{max-width:900px;margin:0 auto;background:#d8c08f;background-image:linear-gradient(180deg,#e2cd9c,#cfb47f);"
+           "padding:46px 58px 50px;border-radius:4px 22px 4px 4px;box-shadow:0 10px 40px #000c;position:relative}"
+           ".tab{position:absolute;top:-26px;left:40px;background:#cfb47f;padding:6px 26px;border-radius:10px 10px 0 0;"
+           "font-weight:bold;letter-spacing:2px}"
+           ".stamp{position:absolute;top:34px;right:40px;border:4px solid #a3241a;color:#a3241a;padding:4px 14px;"
+           "font:bold 26px 'Courier New';transform:rotate(-12deg);opacity:.85;letter-spacing:3px}"
+           ".stamp2{color:#245a2a;border-color:#245a2a;top:90px}"
+           "h1{font-size:30px;margin:6px 0 2px;letter-spacing:1px;text-transform:uppercase}"
+           "h2{font-size:19px;margin:34px 0 10px;padding:3px 10px;background:#2a2116;color:#e8dcc0;letter-spacing:2px;"
+           "text-transform:uppercase}.sub{color:#5a4a32;font-style:italic}"
+           ".sheet{background:#f3ead2;padding:18px 22px;border:1px solid #b39a68;box-shadow:2px 3px 0 #0002;margin:14px 0}"
+           ".you{color:#7a2418;font-weight:bold;margin:14px 0 4px}.dlg{color:#1c3f5c}.fx{font-size:14px;color:#5a4a32}"
+           ".photo{display:inline-block;background:#fffdf6;padding:10px 10px 30px;margin:14px 10px;box-shadow:3px 5px 14px #0007;"
+           "max-width:92%}.photo img{max-width:100%;filter:sepia(.25) contrast(1.05)}figcaption{font-size:13px;"
+           "text-align:center;color:#3a2f22;margin-top:6px}"
+           "table{border-collapse:collapse;width:100%;background:#f3ead2}td,th{border:1px solid #b39a68;padding:5px 8px;"
+           "vertical-align:top;font-size:15px}th{background:#c9ae78;text-align:left}"
+           ".ok{color:#245a2a;font-weight:bold}.bad{color:#a3241a;font-weight:bold}.tc{text-align:center}")
+    body = ["<div class='folder'><div class='tab'>DOSSIER N° " + E(str(case.get("id", "x")).upper()) + "-47</div>",
+            "<div class='stamp'>CONFIDENTIEL</div>"]
+    if closed:
+        body.append("<div class='stamp stamp2'>CLASSÉ</div>")
+    body.append(f"<h1>{E(case.get('title') or 'Montréal 1947')}</h1><p class='sub'>Dossier d'enquête de {E(hero)}"
+                f" ({E(d.get('PROFIL', 'détective'))}) — Montréal, décembre 1947 · tapé par Padawan le {time.strftime('%Y-%m-%d')}"
+                f" · {st.get('turn', 0)} tours</p>")
+    if case:
+        body.append("<div class='sheet'><b>VICTIME :</b> " + E(case.get("victim", "")) + "<br><b>CLIENT :</b> "
+                    + E(case.get("client", "")) + "<br><b>LES FAITS :</b> " + E(case.get("hook", "")) + "</div>")
+    # photos (images générées de la partie)
+    photos = []
+    for i, e in enumerate(logs):
+        if e.get("who") == "mj" and e.get("img_gen2"):
+            photos.append((i, e["img_gen2"], game_parse(e.get("text", "")).get("title") or ""))
+    clues = [c for c in case.get("clues", []) if c.get("found")]
+    body.append("<h2>Pièces à conviction</h2>")
+    if clues:
+        rows = []
+        for n, c in enumerate(sorted(clues, key=lambda x: x.get("turn", 0)), 1):
+            ver = ""
+            if closed:
+                ver = "<span class='ok'>preuve</span>" if c.get("true") or c.get("weapon") else (
+                    "alibi vérifié" if c.get("alibi") else "<span class='bad'>fausse piste</span>")
+            rows.append(f"<tr><td class='tc'>{n}</td><td>{_PL_ICON.get(c['kind'], '•')} {E(c['kind'])}</td><td>{E(c['text'])}"
+                        + (f"<br><i>{E(c['place'])}</i>" if c.get("place") else "") + f"</td><td>{E(c.get('q', ''))}</td>"
+                        f"<td class='tc'>T{c.get('turn', 0)}</td>" + (f"<td>{ver}</td>" if closed else "") + "</tr>")
+        body.append("<table><tr><th>#</th><th>Type</th><th>Pièce</th><th>Quartier</th><th>Tour</th>"
+                    + ("<th>Verdict</th>" if closed else "") + "</tr>" + "".join(rows) + "</table>")
+        for c in clues:
+            li = c.get("li", -1)
+            if 0 <= li < len(logs) and logs[li].get("img_gen2"):
+                body.append(img_tag(logs[li]["img_gen2"], f"Pièce : {c['text'][:90]}", random.choice((-2, -1, 1, 2))))
+    else:
+        body.append("<p class='sheet'>Aucune pièce au dossier pour l'instant.</p>")
+    notes = pl.get("notes") or []
+    if notes:
+        body.append("<h2>Notes du détective</h2><ul>" + "".join(f"<li>{E(x)}</li>" for x in notes[-12:]) + "</ul>")
+    sus = case.get("sus") or []
+    if sus:
+        npc = pl.get("npc") or {}
+        rows = []
+        for s in sus:
+            nn = npc.get(s["name"]) or {}
+            stt = nn.get("status", "suspect")
+            if closed and s["name"] == case.get("culprit"):
+                stt = "COUPABLE"
+            said = " / ".join("« " + E(x.strip("«» ")) + " »" for x in (nn.get("said") or [])[-3:])
+            rows.append(f"<tr><td><b>{E(s['name'])}</b><br><i>{E(s['role'])}</i></td><td>{E(s['q'])}</td>"
+                        f"<td>{E(s['alibi'])}</td><td>{said or '—'}</td><td>{E(stt)}</td></tr>")
+        body.append("<h2>Suspects</h2><table><tr><th>Nom</th><th>Quartier</th><th>Alibi déclaré</th>"
+                    "<th>Déclarations notées</th><th>Statut</th></tr>" + "".join(rows) + "</table>")
+    body.append("<h2>Rapport chronologique</h2>")
+    pend, used = [], {c.get("li") for c in clues}
+    for i, e in enumerate(logs):
+        who, text = e.get("who"), e.get("text", "")
+        if who == "you":
+            pend.append(text)
+        elif who == "fx" and re.search(r"🎲|🚕|🚋|🚶|📁|⚖|📞", text):
+            pend.append("§" + text)
+        elif who == "mj":
+            g = game_parse(text)
+            body.append("<div class='sheet'><b>" + E(g.get("title") or "Scène") + "</b>")
+            for y in pend[-4:]:
+                body.append(f"<p class='fx'>{E(y[1:])}</p>" if y.startswith("§") else f"<p class='you'>▶ {E(y)}</p>")
+            pend = []
+            if e.get("img_gen2") and i not in used:
+                body.append(img_tag(e["img_gen2"], g.get("title") or "", random.choice((-2, -1, 1, 2))))
+            body.append(narr(text) + "</div>")
+    seen = pl.get("seen") or []
+    if seen:
+        body.append("<h2>Quartiers visités</h2><p>" + " · ".join(E(x) for x in seen) + "</p>")
+    body.append("<h2>Conclusion</h2>")
+    if closed:
+        end = POLAR_ENDINGS.get(case.get("ending", ""), ("", ""))
+        cul = next((s for s in sus if s["name"] == case.get("culprit")), {})
+        body.append(f"<div class='sheet'><b>{E(end[0])}</b> — {E(end[1])}<br><br><b>Accusé :</b> {E(case.get('accused', ''))}"
+                    f"<br><b>Coupable :</b> {E(case.get('culprit', ''))} — {E(cul.get('role', ''))}<br><b>Mobile :</b> "
+                    f"{E(cul.get('motive', ''))}<br><b>Arme :</b> {E(case.get('weapon', ''))}<br><b>Aveux :</b> "
+                    f"{'oui' if case.get('confession') else 'non'}</div>")
+    else:
+        body.append("<p class='sheet'>Enquête en cours. La solution reste sous scellés jusqu'à l'accusation finale.</p>")
+    body.append("<p class='sub' style='text-align:right'>— fin du dossier —</p></div>")
+    return ("<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><title>Dossier d'enquête — " + E(hero) +
+            "</title><style>" + css + "</style></head><body>" + "".join(body) + "</body></html>")
+
+
+def pl_third_person(text: str, hero: str) -> bool:
+    """La narration parle-t-elle du détective par son prénom (3e personne), hors dialogues et hors carnet ?"""
+    if not hero or len(hero) < 3:
+        return False
+    nar = re.sub(FENCE + r"[\s\S]*?(" + FENCE + r"|$)", " ", text or "")
+    nar = re.sub(r"«[^»]*»|\"[^\"]*\"", " ", nar)
+    nar = "\n".join(x for x in nar.split("\n") if not _status_kv_known(x) and "▓" not in x and not x.lstrip().startswith("#"))
+    return bool(re.search(r"(^|[.!?…]\s+|\n)\W{0,3}" + re.escape(hero) + r"\s+(?!:)[a-zà-ÿ']", nar))
+
+
 # Création du personnage faite par Padawan (fiable, même avec un petit modèle)
 GAME_META: Dict[str, Dict[str, Any]] = {
     "galaxie_42": GALAXIE_META,
@@ -4574,6 +5040,8 @@ GAME_META: Dict[str, Dict[str, Any]] = {
     },
 }
 
+GAME_META["polar_1947"] = POLAR_META  # v41.8 : profils aux dés + affaire tirée au sort
+
 GAME_SEEDS: List[Dict[str, Any]] = [
     {"name": "🎮 Fallout — Terres désolées du Québec", "role": "tous", "mode": "remplacer", "kind": "jeu",
      "keep_base": True, "text": GAME_FALLOUT_TEXT, "builtin": "fallout_qc"},
@@ -4595,6 +5063,12 @@ GAME_TURN_REMINDER = (
 
 
 def game_reminder(builtin: str = "") -> str:
+    if builtin == "coureurs_etoiles":  # v42.0 : le moteur affiche lui-même terminal et boutons
+        return ""
+    if builtin in AV_DESK and _AV is not None:  # v43.0 : la feuille est affichée par Padawan
+        return ("\n\n(Rappel : tutoie-moi, au présent. Format : ## titre, la ligne SCÈNE: avec un mot parmi "
+                + _scene_words(GAME_ART_FAMILY.get(builtin, "")) + ", narration avec une réplique, puis « QUE FAIS-TU ? » "
+                "et 3 choix numérotés courts. PAS de bloc d'état. Raconte exactement le RÉSULTAT DU MOTEUR.)")
     fam = GAME_ART_FAMILY.get(builtin or "")
     if not fam:
         return GAME_TURN_REMINDER
@@ -4687,6 +5161,12 @@ def game_reply_incomplete(text: str, choices) -> bool:
     if not choices:
         return True
     t = (text or "").rstrip()
+    tl = t.splitlines()  # v41.9 : choix puis bloc statut/carnet (```…``` ou ▓▓) en fin de réponse : pas une coupure
+    idx = [i for i, x in enumerate(tl) if re.match(r"^\W*\d+\s*[.)\-–:]", x.strip())]
+    if idx and len(choices) >= 2:
+        rest = [x.strip() for x in tl[idx[-1] + 1:] if x.strip()]
+        if rest and (rest[0].startswith("```") or "▓▓" in rest[0]):
+            return False
     last = t.splitlines()[-1].strip() if t else ""
     if re.match(r"^\W*\d+\s*[.)\-–:]", last):
         return False
@@ -4933,15 +5413,230 @@ GAME_THEMES: Dict[str, Dict[str, str]] = {
         "dim": "#8a6a48", "green": "#8b1a2b", "amber": "#8a5a12", "cyan": "#1f4e79", "bad": "#c0392b",
         "line": "#b8924a", "btn": "#dcc493", "btnh": "#c9a463",
     },
+    "polar": {  # v41.8 : film noir — sépia, encre, néon ambré (couleurs distinctes)
+        "bg": "#14110d", "panel": "#1c1813", "pip": "#0f0c09", "art": "#0b0907", "fg": "#e8dcc0",
+        "dim": "#8c7d62", "green": "#d9b26b", "amber": "#e0a458", "cyan": "#9fb8c8", "bad": "#e0533d",
+        "line": "#4a3f30", "btn": "#2a231b", "btnh": "#3d3326",
+    },
 }
 GAME_SKIN = {"galaxie": {"panel": "ORDINATEUR DE BORD", "icon": "✦", "fx": "🛰 Ordinateur de bord"},
-             "legende": {"panel": "FEUILLE D'AVENTURE", "icon": "⚜", "fx": "📜 Feuille d'aventure"}}
+             "legende": {"panel": "FEUILLE D'AVENTURE", "icon": "⚜", "fx": "📜 Feuille d'aventure"},
+             "polar": {"panel": "CARNET DU DÉTECTIVE", "icon": "🕵", "fx": "🕵 Carnet"}}
 GAME_SKIN_DEFAULT = {"panel": "PIP-BOY 3000", "icon": "☢", "fx": "🎒 Pip-Boy"}
 GAME_FREE_ACTION = ("\n(Action libre du joueur : intègre-la de façon cohérente dans l'histoire, avec ses conséquences "
                     "logiques selon le lieu, l'équipement et les PNJ présents ; puis termine par le statut et 3 à 5 "
                     "nouveaux choix numérotés.)")
 GAME_INPUT_TIP = "🎮 Mode Jeu : clique un choix, tape 1–9, ou écris ton action ici puis Entrée · Échap = annuler"
 GAME_GEN_OPTIONS = {"num_predict": 1400, "temperature": 0.85, "repeat_penalty": 1.08}
+import math  # v41.9
+
+
+# ══ v41.9 🎮 MODE JEU immersif : constantes, sons d'ambiance synthétisés, priorités des tâches de fond ══════════
+GAME_KEEP_ALIVE = "60m"   # v41.9 : dolphin3:8b reste chargé pendant toute la partie (Ollama le videra 60 min après le dernier tour)
+GAME_LEN = {  # v41.9 : réponses plus courtes et vivantes par défaut (réglable : ☰ → Longueur des réponses)
+    "courte": (1000, "\n(Style de ce tour : récit VIVANT et COURT — 80 à 150 mots, phrases punchées, du concret et du "
+                    "dialogue ; puis le statut et les choix au format habituel.)"),
+    "normale": (1250, "\n(Style de ce tour : récit vivant, 150 à 250 mots ; puis le statut et les choix au format habituel.)"),
+    "longue": (1400, ""),
+}
+GAME_LEN_LABELS = {"courte": "Courtes et vivantes (défaut, plus rapide)", "normale": "Normales", "longue": "Longues (comme avant)"}
+GM_WAIT_CAPS = {  # mêmes légendes que la version web (padawan.php)
+    "fallout": ("Le Pip-Boy capte un signal…", "Calibrage du tube cathodique…", "Ti-Guy Lumière règle l'antenne…",
+                "Vault-Tec imprime ton souvenir…"),
+    "galaxie": ("Saut vers la scène en cours…", "DÉPRIMÈTRE calcule (en soupirant)…", "Alignement des étoiles…",
+                "La garantie couvre peut-être cette image…"),
+    "polar": ("Padawan développe la photo…", "Le révélateur fait son œuvre…", "Sous la lampe rouge de la chambre noire…",
+              "Le photographe du Devoir sèche le tirage…"),
+    "legende": ("La Plume d'Aube dessine…", "Les runes s'illuminent…", "Le scribe broie ses pigments…",
+                "L'enluminure prend vie…"),
+    "donjon": ("Téléchargement à 2400 bauds…", "Décompression du .GIF…", "Le SYSOP gratte une image…",
+               "Patiente, la ligne grésille…"),
+    "_": ("Padawan dessine la scène…", "Encore un coup de pinceau…"),
+}
+GM_AMB_LABELS = {"fallout": "compteur Geiger + vent des terres désolées", "polar": "pluie sur Montréal + machine à écrire",
+                 "galaxie": "ronronnement du vaisseau", "legende": "feu de cheminée + vent", "donjon": "ventilateur du PC + disque dur"}
+GM_AMB_VER = 1
+GM_PRIO_FILE = os.path.join(PRIVATE_DIR, "jeu_priorites.json")
+
+
+def gm_caption(text: str, limit: int = 700) -> str:
+    """v41.9 : texte de la scène (narration seule, sans statut ni choix) pour la légende de la visionneuse."""
+    out, fence = [], False
+    for raw in (text or "").replace("\r\n", "\n").split("\n"):
+        s = raw.strip()
+        if s.startswith("```"):
+            fence = not fence
+            continue
+        if fence or not s or "▓▓" in s or _CHOICE_RE.match(raw) or _SCENE_RE.match(raw) or re.match(r"^\s*#", raw) \
+                or re.match(r"^\**\s*QUE FAIS", s, re.I) or s.startswith("[JET"):
+            continue
+        out.append(re.sub(r"^(?:Narration|Récit|Narrateur)\s*:\s*", "", _strip_md(s), flags=re.I))
+    t = " ".join(out).strip()
+    return (t[:limit].rsplit(" ", 1)[0] + "…") if len(t) > limit else t
+
+
+def gm_synth_ambiance(fam: str, path: str, secs: float = 24.0, rate: int = 16000) -> bool:
+    """v41.9 : boucle d'ambiance SYNTHÉTISÉE localement (aucun fichier audio téléchargé, aucun droit d'auteur).
+    Volume bas (crête ≈ 30 %), fondu enchaîné en fin de boucle pour qu'elle tourne sans « clic »."""
+    import array, math, wave
+    rnd = random.Random(4242 + sum(map(ord, fam)))
+    n = int(secs * rate)
+    buf = [0.0] * n
+
+    def noise_lp(alpha: float, amp: float, mod_hz: float = 0.0, mod_depth: float = 0.0, hp: bool = False):
+        y = 0.0
+        for i in range(n):
+            x = rnd.uniform(-1.0, 1.0)
+            y += alpha * (x - y)
+            v = (x - y) if hp else y
+            m = 1.0 + mod_depth * math.sin(2 * math.pi * mod_hz * i / rate) if mod_hz else 1.0
+            buf[i] += amp * v * m
+
+    def click(at: int, dur_ms: float, amp: float, tone: float = 0.0, decay: float = 4.0):
+        L = int(rate * dur_ms / 1000.0)
+        for k in range(L):
+            j = at + k
+            if j >= n:
+                break
+            env = math.exp(-decay * k / max(1, L))
+            v = math.sin(2 * math.pi * tone * k / rate) if tone else rnd.uniform(-1.0, 1.0)
+            buf[j] += amp * env * v
+
+    def hum(freqs, amp: float, beat: float = 0.0):
+        for i in range(n):
+            t = i / rate
+            buf[i] += amp * sum(a * math.sin(2 * math.pi * f * t + p) for f, a, p in freqs) * (
+                1.0 + 0.25 * math.sin(2 * math.pi * beat * t) if beat else 1.0)
+
+    if fam == "fallout":
+        noise_lp(0.015, 1.6, 0.07, 0.6)                      # vent sourd des terres désolées
+        hum([(60, 1.0, 0), (120, 0.4, 1)], 0.012)            # vieux transformateur
+        t = 0.0
+        while t < secs - 0.05:                               # compteur Geiger (rafales irrégulières)
+            rate_hz = 2.5 if rnd.random() < 0.85 else 14.0
+            t += rnd.expovariate(rate_hz)
+            click(int(t * rate), 2.2, 0.30 * rnd.uniform(0.6, 1.0), decay=6.0)
+    elif fam == "polar":
+        noise_lp(0.35, 0.09, 0.05, 0.25, hp=True)            # pluie fine
+        noise_lp(0.02, 0.6)                                   # rumeur de la ville
+        for _ in range(int(secs * 18)):                       # gouttes sur la vitre
+            click(rnd.randrange(n), 9, 0.025, tone=rnd.uniform(1800, 4200), decay=5.0)
+        t = 1.5
+        while t < secs - 3:                                   # machine à écrire : rafales de frappe + sonnette
+            for _k in range(rnd.randint(6, 18)):
+                click(int(t * rate), 7, 0.22, decay=5.0)
+                click(int(t * rate), 14, 0.05, tone=140, decay=4.0)
+                t += rnd.uniform(0.09, 0.2)
+            if rnd.random() < 0.4:
+                click(int(t * rate), 700, 0.05, tone=2350, decay=5.0)
+                t += 0.5
+            t += rnd.uniform(3.0, 6.0)
+    elif fam == "galaxie":
+        hum([(55, 1.0, 0), (110.4, 0.5, 0.3), (164.8, 0.25, 1.1), (220.9, 0.1, 2.0)], 0.06, beat=0.11)
+        noise_lp(0.01, 0.5)
+        for k in range(int(secs / 6)):                         # bip discret de l'ordinateur de bord
+            click(int((k * 6 + 2.5) * rate), 90, 0.03, tone=880 if k % 2 else 1320, decay=3.0)
+    elif fam == "legende":
+        noise_lp(0.012, 1.4, 0.05, 0.7)                       # vent dans la lande
+        noise_lp(0.08, 0.04)                                   # souffle du feu
+        t = 0.0
+        while t < secs - 0.05:                                 # crépitements du feu de cheminée
+            t += rnd.expovariate(7.0)
+            click(int(t * rate), rnd.uniform(1.5, 6), 0.20 * rnd.random() ** 2 + 0.02, decay=7.0)
+    else:  # donjon BBS : ventilateur du PC + disque dur
+        noise_lp(0.06, 0.12)
+        hum([(120, 1.0, 0), (240, 0.3, 0.5)], 0.008)
+        t = 1.0
+        while t < secs - 1:
+            for _k in range(rnd.randint(2, 7)):
+                click(int(t * rate), 4, 0.10, decay=6.0)
+                t += rnd.uniform(0.03, 0.09)
+            t += rnd.uniform(2.0, 7.0)
+    peak = max(1e-6, max(abs(v) for v in buf))
+    g = (0.18 if fam == "galaxie" else 0.30) / peak
+    xf = int(rate * 1.0)                                       # fondu enchaîné : la boucle tourne sans coupure
+    out = [buf[i] * g for i in range(n - xf)]
+    for k in range(xf):
+        a = k / xf
+        out[k] = out[k] * a + buf[n - xf + k] * g * (1 - a)
+    pcm = array.array("h", (int(max(-1.0, min(1.0, v)) * 32767) for v in out))
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        tmp = path + ".tmp"
+        with wave.open(tmp, "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(rate)
+            w.writeframes(pcm.tobytes())
+        os.replace(tmp, path)
+        return True
+    except Exception as e:
+        log(f"ambiance {fam}: {e}")
+        return False
+
+
+def gm_find_bg_pids() -> List[int]:
+    """v41.9 : processus de fond de la suite (Facteur, Archiveur) — jamais Padawan lui-même."""
+    me = os.getpid()
+    pids: List[int] = []
+    try:
+        import psutil  # type: ignore
+        for p in psutil.process_iter(["pid", "name", "cmdline"]):
+            cl = " ".join(p.info.get("cmdline") or []).lower()
+            if p.info["pid"] != me and "python" in (p.info.get("name") or "").lower() and \
+                    re.search(r"(facteur|archiveur)\d*\.py", cl):
+                pids.append(int(p.info["pid"]))
+        return pids
+    except Exception:
+        pass
+    if os.name != "nt":
+        return pids
+    try:
+        ps = ("Get-CimInstance Win32_Process -Filter \"Name like 'python%'\" | "
+              "Where-Object { $_.CommandLine -match '(facteur|archiveur)\\d*\\.py' } | "
+              "ForEach-Object { $_.ProcessId }")
+        out = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps], capture_output=True,
+                             text=True, timeout=20, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout
+        pids = [int(x) for x in out.split() if x.strip().isdigit() and int(x) != me]
+    except Exception as e:
+        log(f"gm pids: {e}")
+    return pids
+
+
+def gm_priority(pid: int, cls: Optional[int] = None) -> int:
+    """Lit (et change si cls) la classe de priorité Windows d'un processus. 0 = impossible."""
+    if os.name != "nt":
+        return 0
+    try:
+        import ctypes
+        k32 = ctypes.windll.kernel32
+        h = k32.OpenProcess(0x0200 | 0x1000, False, int(pid))  # SET_INFORMATION | QUERY_LIMITED_INFORMATION
+        if not h:
+            return 0
+        try:
+            if cls is not None:
+                k32.SetPriorityClass(h, int(cls))
+            return int(k32.GetPriorityClass(h))
+        finally:
+            k32.CloseHandle(h)
+    except Exception:
+        return 0
+
+
+GM_PRIO_NORMAL, GM_PRIO_BELOW = 0x20, 0x4000
+
+
+def gm_bg_resume_file() -> None:
+    """Remet en priorité normale les tâches de fond abaissées pendant un jeu (aussi après un plantage)."""
+    try:
+        d = loadj(GM_PRIO_FILE, {}) if os.path.isfile(GM_PRIO_FILE) else {}
+        for pid in d.get("pids", []):
+            if gm_priority(pid) == GM_PRIO_BELOW:
+                gm_priority(pid, GM_PRIO_NORMAL)
+        if os.path.isfile(GM_PRIO_FILE):
+            os.remove(GM_PRIO_FILE)
+    except Exception as e:
+        log(f"gm prio resume: {e}")
 
 
 def game_trim_history(st: Dict[str, Any], budget: int = 0) -> Tuple[List[Dict[str, str]], str]:
@@ -5177,11 +5872,13 @@ _GKEY_ALIAS = {"INV": "INVENTAIRE", "INVENTAIRE": "INVENTAIRE", "INVENTORY": "IN
                "SYSTEME": "SYSTÈME", "PLANETE": "PLANÈTE", "COQUE DU VAISSEAU": "COQUE",
                "FUEL": "CARBURANT", "HABILETE": "HABILETÉ", "REPUTATION": "RÉPUTATION", "SORTILEGES": "SORTS",
                "SORTILEGE": "SORTS", "COMPAGNON": "COMPAGNONS", "POTION": "POTIONS", "PROVISION": "PROVISIONS",
-               "ROYAUMES": "ROYAUME", "ENNEMI": "ADVERSAIRE", "ADVERSAIRES": "ADVERSAIRE"}
+               "ROYAUMES": "ROYAUME", "ENNEMI": "ADVERSAIRE", "ADVERSAIRES": "ADVERSAIRE",
+               "SANG FROID": "SANG-FROID", "SANGFROID": "SANG-FROID", "CIGARETTE": "CIGARETTES"}
 _GKEY_KNOWN = {"HP", "PV", "SANTÉ", "RAD", "RADS", "CAPS", "FAIM", "SOIF", "NOM", "NIV", "SPECIAL", "LIEU", "QUÊTE",
                "COQUE", "CARBURANT", "OXYGÈNE", "ÉNERGIE", "CRÉDITS", "ÉQUIPAGE", "VAISSEAU", "SYSTÈME", "PLANÈTE",
                "MISSIONS", "HABILETÉ", "ENDURANCE", "CHANCE", "MAGIE", "PROVISIONS", "POTIONS", "ROYAUME", "RÉPUTATION",
-               "COMPAGNONS", "JOURNAL", "SORTS", "ADVERSAIRE",
+               "COMPAGNONS", "JOURNAL", "SORTS", "ADVERSAIRE", "PROFIL", "FLAIR", "BAGOU", "MUSCLE", "SANG-FROID",
+               "CONTACTS", "CIGARETTES", "QUARTIER", "AFFAIRE",
                "INVENTAIRE", "XP", "PISTE", "INDICES", "OR", "MANA", "NERFS", "PIASTRES", "SALLE", "ARME", "ARMURE",
                "ÉTAGE", "ETAGE", "CLASSE", "MUNITIONS", "KARMA", "HEURE", "JOUR", "ALLIÉS", "ALLIES"}
 _HP_KEYS = ("HP", "PV", "SANTÉ")
@@ -5767,7 +6464,7 @@ def game_apply_turn(old_status: str, reply: str, dice: int = 0, tick: bool = Tru
 def game_state_line(status: str, builtin: str = "") -> str:
     """Rappel compact de l'état réel, envoyé au maître du jeu à chaque tour (pas gardé dans l'historique)."""
     title, d = game_status_dict(status)
-    if not d:
+    if not d or builtin == "coureurs_etoiles" or builtin in AV_DESK:  # v42.0/v43.0 : faits du moteur déjà dans le message
         return ""
     parts = [f"{k}: {v}" for k, v in d.items() if k not in ("SPECIAL",)]
     if builtin == "legende_ecrit":  # v41.6 : Padawan tient les chiffres
@@ -5775,6 +6472,10 @@ def game_state_line(status: str, builtin: str = "") -> str:
                 + ". Recopie cette feuille dans ton bloc ▓▓ : garde les chiffres tels quels sauf effet raconté "
                   "(Padawan les vérifie), mets à jour LIEU, ROYAUME, COMPAGNONS, JOURNAL et INVENTAIRE complet. "
                   "Pour un combat, écris une ligne ADVERSAIRE: nom (HABILETÉ n, ENDURANCE n) et ne le résous pas.]")
+    if builtin == "polar_1947":  # v41.8 : Padawan tient le carnet et le dossier
+        return ("\n\n[CARNET DU DÉTECTIVE ACTUEL (vérité du jeu, chiffres tenus par Padawan) — " + " · ".join(parts)[:1400]
+                + ". Recopie ce carnet dans ton bloc ▓▓ : chiffres tels quels sauf effet raconté (Padawan vérifie), mets à "
+                  "jour LIEU, PISTE et INVENTAIRE complet. Pas de ligne INDICES : le dossier est tenu par Padawan.]")
     if builtin == "galaxie_42":  # v41.5
         return ("\n\n[ÉTAT ACTUEL DE L'ORDINATEUR DE BORD (vérité du jeu) — " + " · ".join(parts)[:1400]
                 + ". Recopie ce statut dans ton bloc ▓▓ en le METTANT À JOUR selon ce qui arrive (INVENTAIRE complet, "
@@ -7702,22 +8403,25 @@ def forme_vivante(q: str) -> str:
 
 def chat(model: str, user: str, system: str | None = None, cancel: Optional[threading.Event] = None,
          history: Optional[List[Dict[str, str]]] = None, raw_system: bool = False,
-         options: Optional[Dict[str, Any]] = None) -> str:
+         options: Optional[Dict[str, Any]] = None, keep_alive: Any = None) -> str:
     if not requests:
         raise RuntimeError("pip install requests")
     if cancel and cancel.is_set():
         return ""
     sys_msg = system if system is not None else SYSTEM_BASE
     try:
+        body = {
+            "model": model,
+            "stream": False,
+            "options": dict(gen_options(), **(options or {})),
+            "messages": _build_messages(sys_msg, user, history, raw=raw_system),
+        }
+        if keep_alive is not None:  # v41.9 : le modèle de jeu reste chargé entre les tours
+            body["keep_alive"] = keep_alive
         r = ollama_request(
             "POST",
             "/api/chat",
-            json_body={
-                "model": model,
-                "stream": False,
-                "options": dict(gen_options(), **(options or {})),
-                "messages": _build_messages(sys_msg, user, history, raw=raw_system),
-            },
+            json_body=body,
             timeout=(OLLAMA_CONNECT, TIMEOUT),
             retries=OLLAMA_RETRY,
             cancel=cancel,
@@ -7736,6 +8440,7 @@ def chat_stream(
     history: Optional[List[Dict[str, str]]] = None,
     raw_system: bool = False,
     options: Optional[Dict[str, Any]] = None,
+    keep_alive: Any = None,
 ) -> str:
     if not requests:
         raise RuntimeError("pip install requests")
@@ -7743,15 +8448,18 @@ def chat_stream(
         return ""
     sys_msg = system if system is not None else SYSTEM_BASE
     try:
+        body = {
+            "model": model,
+            "stream": True,
+            "options": dict(gen_options(), **(options or {})),
+            "messages": _build_messages(sys_msg, user, history, raw=raw_system),
+        }
+        if keep_alive is not None:  # v41.9
+            body["keep_alive"] = keep_alive
         r = ollama_request(
             "POST",
             "/api/chat",
-            json_body={
-                "model": model,
-                "stream": True,
-                "options": dict(gen_options(), **(options or {})),
-                "messages": _build_messages(sys_msg, user, history, raw=raw_system),
-            },
+            json_body=body,
             timeout=(OLLAMA_CONNECT, TIMEOUT),
             stream=True,
             retries=OLLAMA_RETRY,
@@ -7785,7 +8493,7 @@ def chat_stream(
         log(f"stream fail, fallback: {fr}")
         try:
             return chat(model, user, system=system, cancel=cancel, history=history,
-                        raw_system=raw_system, options=options)
+                        raw_system=raw_system, options=options, keep_alive=keep_alive)
         except Exception as e2:
             return f"⚠ {ollama_err_fr(e2, context='chat')}"
 
@@ -7797,6 +8505,69 @@ def chat_stream(
 # Tray / startup / gestionnaire : voir padawan_tray.py (alias systemtray.py)
 # Constantes et helpers importés ci-dessus depuis padawan_tray.
 
+
+# ══ v42.0 🛰 COUREURS D'ÉTOILES — moteur de traite déterministe (padawan_coureurs.py) ══
+try:
+    import padawan_coureurs as _CE
+except Exception as _e_ce:  # pragma: no cover
+    _CE = None
+    log(f"padawan_coureurs: {_e_ce}")
+GAME_ART_FAMILY["coureurs_etoiles"] = "comptoirs"
+GAME_COUREURS_TEXT = "\n".join([
+    "Tu es le NARRATEUR et la voix des personnages de « Coureurs d'étoiles — la Traite du Fleuve galactique », un jeu de "
+    "commerce interstellaire façon BBS des années 90, à la québécoise (an 2252 : le Saint-Laurent coule entre les étoiles).",
+    "IMPORTANT : un moteur (Padawan) tient TOUS les chiffres : crédits, prix, quantités, chasseurs, coque, jours, sauts. "
+    "Tu reçois à chaque tour le RÉSULTAT DU MOTEUR : tu le racontes, tu ne changes JAMAIS un chiffre et tu n'en inventes pas.",
+    "Ton : vivant, drôle, chaleureux, québécois sans caricature lourde (sacres interdits ; « pantoute », « c'est donc ben », "
+    "« mets-en » permis). Tutoie le joueur : il est TOI (« tu »), jamais « il » ni son prénom à la 3e personne, et ne lui invente "
+    "aucune réplique. Phrases courtes. Fais parler le marchand ou l'adversaire présent selon sa "
+    "personnalité (une réplique entre « »).",
+    "Format : une ligne « ## Titre court », puis le récit. JAMAIS de bloc d'état, JAMAIS de liste de choix, JAMAIS « QUE FAIS-TU ».",
+    "Monde : Quai-Étoile de Sol-Laurent (chantier et magasin, Sœur Marie-Galaxie y tient la caisse), comptoirs tenus par des "
+    "marchands colorés, les Carcajous de l'Anneau (pirates en vestes de cuir) et les Grippe-Sous (extraterrestres marchands "
+    "aux grandes oreilles qui exigent des « péages de courtoisie »), la Taverne du Coureur (Madame Thibodeau et son sucre à la crème).",
+])
+COUREURS_META = {
+    "title": "COUREURS D'ÉTOILES — LA TRAITE DU FLEUVE GALACTIQUE", "art": "",
+    "intro": ("ATDT 1-418-555-1440 … iiiiiih-krrrrr-shhhhh … CONNECT 14400/ARQ/V42BIS\n"
+              "« COUREURS D'ÉTOILES BBS — SysOp : Ti-Loup Bouchard. Tu es l'appelant #2002. »\n\n"
+              "An 2252. Le fleuve coule maintenant entre les étoiles : 36 secteurs, des comptoirs qui achètent et vendent du "
+              "Minerai du Bouclier, des Denrées de la Beauce et de la Quincaillerie. Les Carcajous rôdent, les Grippe-Sous taxent "
+              "tout ce qui bouge, et le Palmarès de la saison n'attend que ton nom.\n\n"
+              "📰 Lis le Courrier du Fleuve chaque matin, signe les contrats de Madame Thibodeau à la Taverne, "
+              "écoute ses rumeurs, ose le Trou de ver de Tadoussac et collectionne les 8 écussons de la Chambre de commerce.\n\n"
+              "Achète bas, vends haut, et reviens vivant au Quai-Étoile."),
+    "ask": "Qui tient la barre ?",
+    "archetypes": ([{"label": c["label"], "desc": c["desc"], "name": c["name"],
+                     "special": f"{c['credits']} cr · {c['fighters']} chasseurs", "inv": "Canot d'écorce stellaire"}
+                    for c in _CE.CAPTAINS] if _CE else []),
+    "custom": "Créer mon propre coureur (juste un nom, profil de la marchande)",
+    "start": "", "status0": "",
+}
+if _CE is not None:
+    GAME_META["coureurs_etoiles"] = COUREURS_META
+    GAME_SEEDS.append({"name": "🛰 Coureurs d'étoiles — la Traite du Fleuve galactique", "role": "tous", "mode": "remplacer",
+                       "kind": "jeu", "keep_base": True, "text": GAME_COUREURS_TEXT, "builtin": "coureurs_etoiles"})
+GAME_THEMES["comptoirs"] = {  # terminal BBS ANSI (couleurs toutes distinctes : le thème est remplacé couleur par couleur)
+    "bg": "#000008", "panel": "#05051a", "pip": "#02020f", "art": "#000012", "fg": "#e6e6e6",
+    "dim": "#8c8cb4", "green": "#55ff55", "amber": "#ffff55", "cyan": "#55ffff", "bad": "#ff5555",
+    "line": "#5555ff", "btn": "#0c0c3c", "btnh": "#20207a",
+}
+GAME_SKIN["comptoirs"] = {"panel": "TERMINAL DE TRAITE", "icon": "◆", "fx": "📟 Terminal"}
+GM_WAIT_CAPS["comptoirs"] = ("Le modem siffle à 14 400 bauds…", "Ti-Loup télécharge ta scène en .GIF…",
+                             "Sœur Marie-Galaxie bénit le transfert…", "Patiente, la ligne grésille…")
+GM_AMB_LABELS["comptoirs"] = "ventilateur du PC + disque dur (BBS)"
+
+
+# ══ v43.0 🎲 MOTEUR D'AVENTURE (padawan_aventure.py) : dés, feuille, quêtes, écussons ; tutoiement pour tous les jeux ══
+try:
+    import padawan_aventure as _AV
+except Exception as _e_av:  # pragma: no cover
+    _AV = None
+    log(f"padawan_aventure: {_e_av}")
+AV_DESK = ("fallout_qc", "donjon_bbs")  # Galaxie, Légende et Polar gardent leurs moteurs du bureau (v41.5 à v41.8)
+AV_FALLBACK = ["Explorer les environs", "Parler à la personne la plus proche", "Continuer prudemment"]
+AV_DEFAULT_SPECIAL = {"fallout_qc": "F5 P5 E5 C5 I5 A5 L5", "donjon_bbs": "FOR 5 · INT 5 · DEX 5"}
 
 class Padawan(tk.Tk):
     def __init__(self):
@@ -7907,8 +8678,8 @@ class Padawan(tk.Tk):
             self._archive_role_histories(reason="lancement")
         except Exception as e:
             log(f"archive lancement: {e}")
-        self.bind("<F11>", lambda e: self.attributes("-fullscreen", not self.attributes("-fullscreen")))
-        self.bind("<Escape>", lambda e: self.cancel_job())
+        self.bind("<F11>", lambda e: self._gm_f11())  # v41.9 : en Mode Jeu, la fenêtre reste maximisée en sortant
+        self.bind("<Escape>", lambda e: self._gm_esc())  # v41.9 : en Mode Jeu = ⏸ Retour à Padawan
         self._style()
         self.build()
         try:
@@ -10582,7 +11353,7 @@ class Padawan(tk.Tk):
         core = getattr(self, "_studio", None)
         if core is None or self._quitting:
             return
-        if not getattr(self, "_game_gen_busy", False):
+        if not getattr(self, "_game_gen_busy", False) and not getattr(self, "game", None):  # v41.9 : pas en pleine partie
             threading.Thread(target=core.engine.idle_check, daemon=True).start()
         self.after(60000, self._studio_idle_tick)
 
@@ -10972,14 +11743,7 @@ class Padawan(tk.Tk):
         """Modèle voulu par le jeu en cours ou le prompt actif du rôle ("" = aucun)."""
         try:
             if self.game:
-                p = getattr(self, "_game_override", None) or self.prompts.get(self.game.get("pid", "")) or {}
-                pm = (p.get("model") or "").strip()
-                if pm:
-                    return pm
-                base = getattr(self, "_model_before", None) or self.current_model()
-                if is_code_model(base):
-                    return self._game_play_model()  # v41.1 : un « coder » ne fait pas un bon MJ
-                return ""
+                return self._game_play_model()  # v41.9 : les jeux jouent TOUJOURS avec dolphin3:8b (retour en quittant)
             p = self.prompts.active_for(self.router.active)
             return ((p or {}).get("model") or "").strip()
         except Exception:
@@ -11263,7 +12027,13 @@ class Padawan(tk.Tk):
         self.bind("<F9>", self.gx_map, add="+")                  # v41.5 🗺 carte stellaire (Galaxie 42)
         gbtn("map", "🗺 Carte (F9)", self.gx_map, "Carte : destinations connues et coût du voyage "
                                                  "· F9")  # affiché seulement dans Galaxie 42 et La Légende s'écrit
-        gbtn("chron", "📖 Chronique", self.lg_chronicle, "La Légende s'écrit : ta partie en livre illustré (HTML)")
+        gbtn("chron", "📖 Chronique", self.lg_chronicle, "Chronique HTML : livre illustré (La Légende s'écrit) "
+                                                         "ou dossier d'enquête avec photos (Polar)")
+        gbtn("dossier", "📁 Dossier (F7)", self.pl_dossier, "Polar : dossier d'enquête — pièces à conviction, suspects, "
+                                                           "archiver une pièce au Grimoire, accuser · F7")
+        self.bind("<F7>", self.pl_dossier, add="+")             # v41.8 📁 dossier d'enquête (Polar)
+        gbtn("gm", "⛶ Mode Jeu", self._gm_back_immersive, "⛶ Mode Jeu : plein écran immersif (grande image, gros choix, "
+                                                        "ambiance) · Échap = ⏸ Retour à Padawan").pack(side="right", padx=(2, 8))
         self._game_tb_compact = 0
         hdr.bind("<Configure>", lambda e: self._game_paint_toggles(), add="+")
         self._game_paint_toggles()
@@ -11276,6 +12046,7 @@ class Padawan(tk.Tk):
 
         body = tk.Frame(self.game_wrap, bg=G["bg"])
         body.pack(side="top", fill="both", expand=True, padx=6)
+        self._game_hdr, self._game_body = hdr, body  # v41.9 Mode Jeu
         # ☢ Pip-Boy (panneau de droite)
         self.pip = tk.Frame(body, bg=G["pip"], width=280, highlightbackground=G["green"], highlightthickness=1)
         self.pip.pack(side="right", fill="y", padx=(6, 0))
@@ -11298,6 +12069,7 @@ class Padawan(tk.Tk):
         self.pip_bars.bind("<Configure>", lambda e: self._game_draw_bars())
 
         tw = tk.Frame(body, bg=G["panel"])
+        self._game_tw = tw
         tw.pack(side="left", fill="both", expand=True)
         self.game_txt = tk.Text(
             tw, wrap="word", bg=G["panel"], fg=G["fg"], relief="flat", bd=0, padx=14, pady=10,
@@ -11313,6 +12085,12 @@ class Padawan(tk.Tk):
         T.tag_configure("title", foreground=G["amber"], font=("Consolas", 16, "bold"), spacing1=10, spacing3=6)
         T.tag_configure("art", foreground=G["green"], background=G["art"], font=("Consolas", 11),
                         lmargin1=18, lmargin2=18, spacing1=0, spacing3=0, wrap="none")
+        # v42.0 🛰 terminal de traite : monospace qui se replie (jamais coupé), couleurs ANSI de BBS
+        T.tag_configure("ceterm", foreground=G["cyan"], background=G["art"], font=("Consolas", 10),
+                        lmargin1=18, lmargin2=30, rmargin=8, spacing1=1, spacing3=1, wrap="word")
+        T.tag_configure("ceterm_bad", foreground=G["bad"])
+        T.tag_configure("ceterm_ok", foreground=G["green"])
+        T.tag_configure("ceterm_hi", foreground=G["amber"])
         T.tag_configure("status", foreground=G["green"], background=G["pip"], font=("Consolas", 10),
                         lmargin1=18, lmargin2=18, spacing1=0, spacing3=0, wrap="none")
         T.tag_configure("narr", foreground=G["fg"], font=("Segoe UI", 12))
@@ -11334,6 +12112,7 @@ class Padawan(tk.Tk):
         T.tag_bind("choice", "<Button-1>", self._game_click_choice)
         self.ent.bind("<KeyPress>", self._game_key_ent, add="+")
         self.bind("<KeyPress>", self._game_key_any, add="+")
+        self.bind_all("<Key>", self._gm_note_key, add="+")  # v41.9 : sait quand Marc écrit (focus jamais volé)
 
     def _game_tb_texts(self, level: int) -> Dict[str, str]:
         """Textes de la barre du jeu : 0 = complets, 1 = abrégés, 2 = icônes (fenêtre très étroite)."""
@@ -11632,8 +12411,10 @@ class Padawan(tk.Tk):
         try:
             from PIL import Image as _I
             if view == "photo":
-                s = src.crop((0, 0, src.width, int(src.height * 0.93)))  # même cadrage que l'ANSI
-                im = _PS.crop_to(s, W / float(H)).resize((W, H), _I.LANCZOS)
+                k_ = min(W / float(src.width), H / float(src.height))  # v41.9 : image ENTIÈRE (aucun rognage, bandes si besoin)
+                fit_ = src.resize((max(1, int(src.width * k_)), max(1, int(src.height * k_))), _I.LANCZOS)
+                im = _I.new("RGB", (W, H), (0, 0, 0))
+                im.paste(fit_, ((W - fit_.width) // 2, (H - fit_.height) // 2))
             else:
                 im = _ANSI.render_image(a, cw).convert("RGB")
                 if im.size != (W, H):
@@ -12027,6 +12808,8 @@ class Padawan(tk.Tk):
         if not self._game_gen_busy:
             self._game_gen_busy = True
             threading.Thread(target=self._game_gen_worker, daemon=True).start()
+        if getattr(self, "_gm_on", False):  # v41.9 : l'animation d'attente démarre tout de suite
+            self.after(20, self._gm_stage_sync)
 
     def _game_gen_worker(self) -> None:
         while True:
@@ -12060,6 +12843,10 @@ class Padawan(tk.Tk):
                 elif fam == "legende":  # v41.6 : royaume + lieu
                     ry = game_fields(status or text).get("ROYAUME", "")
                     lieu = (ry + ", " + lieu).strip(", ") if ry and ry not in lieu else lieu
+                elif fam == "polar":  # v41.8 : Montréal 1947, quartier + lieu (décor anglais pour l'image)
+                    qq = game_fields(status or text).get("QUARTIER", "")
+                    qd = next((x[6] for x in POLAR_QUARTERS if qq and x[0] == qq), "")
+                    lieu = ", ".join(x for x in ("Montreal 1947", qq if qq and qq not in lieu else "", lieu, qd) if x)
             except Exception:
                 lieu = ""
             sig = game_scene_signal(text, status, gen)
@@ -12067,8 +12854,10 @@ class Padawan(tk.Tk):
             brief = None
             try:  # 1) le modèle de jeu lit la scène (≈ 1-4 s, JSON) — le jeu continue pendant ce temps
                 scene = game_scene_text(text)
-                brief = core.game_brief(model, scene, gen.get("prompt", ""), gen.get("hero", ""), lieu,
-                                        action=action if freq == "action" else "")
+                brief = (st.get("_ce_briefs") or {}).get(str(li)) if fam == "comptoirs" else None  # v42.0 🛰
+                brief = brief or core.game_brief(model, scene, gen.get("prompt", ""), gen.get("hero", ""), lieu, keep_alive=GAME_KEEP_ALIVE,
+                                        action=action if freq == "action" else "", cast=dict(gen.get("cast") or {}),
+                                        fam=fam)
                 rec.update(brief_s=brief.get("secs"), llm_change=brief["change"], llm_kind=brief["kind"])
             except Exception as e:
                 rec["brief_err"] = str(e)[:120]
@@ -12109,8 +12898,39 @@ class Padawan(tk.Tk):
                     pass
                 subj = subj or _PS.GAME_SUBJECT.get(fam, {}).get("_", "mysterious scene") + (
                     ", " + _PS.fold(lieu)[:60] if lieu else "")
-            prompt = _PS.game_full_prompt(subj, fam, closeup=(kind == "examen"))
-            h = core.cache_key(fam, "gen2", "", extra=prompt + (f"|{time.time():.0f}" if force else ""))
+            if brief and brief.get("prompt_v2") and core.cfg.get("game_prompt_v2", True):  # v41.9 : prompt composé
+                b2 = dict(brief)
+                if kind == "examen" and b2.get("object") and b2.get("shot") != "closeup_object":
+                    b2["shot"] = "closeup_object"
+                if b2.get("shot") == "closeup_object" and not b2.get("object"):  # gros plan… sans objet : non
+                    b2["shot"] = "closeup_face" if b2.get("people") else "medium"
+                last = gen.get("last_shot") or ""
+                if last.startswith("closeup") and (b2.get("shot") or "").startswith("closeup") and not force:
+                    b2["shot"] = "medium"  # deux gros plans de suite : on recule la caméra (variété)
+                if kind == "examen" and b2.get("shot") != "closeup_object":
+                    kind = "action"
+                prompt = _PS.compose_scene_prompt(b2, fam, cast=dict(gen.get("cast") or {}), hero=hero, scene=b2.get("scene_vis", ""))
+                if b2.get("shot") == "closeup_face" and gen.get("last_shot") == "closeup_face":  # pas que des portraits
+                    b2["shot"] = "medium"
+                    prompt = _PS.compose_scene_prompt(b2, fam, cast=dict(gen.get("cast") or {}), hero=hero, scene=b2.get("scene_vis", ""))
+                if _PS.prompt_overlap(prompt, gen.get("prompt_full", "")) > 0.8 and not force:  # pas deux fois la même image
+                    b2["shot"] = {"wide": "medium", "medium": "closeup_face" if b2.get("people") else "wide"}.get(
+                        b2.get("shot") or "", "wide")
+                    prompt = _PS.compose_scene_prompt(b2, fam, cast=dict(gen.get("cast") or {}), hero=hero, scene=b2.get("scene_vis", ""))
+                    rec["reframed"] = b2["shot"]
+                rec["shot"] = brief["shot_used"] = b2.get("shot", "")
+                if _PS.prompt_thin(prompt, fam):  # résumé vide ou en français : ancien prompt (jamais un décor vide)
+                    prompt = _PS.game_full_prompt(subj, fam, closeup=(kind == "examen"))
+                    rec["fallback"] = True
+            else:  # v41.9 fidélité : sans résumé du modèle, décor + objets tirés du texte (lexique FR→EN)
+                kb = _PS.keyword_brief(game_scene_text(text), lieu, fam)
+                prompt = _PS.compose_scene_prompt(kb, fam, hero=hero, scene=_PS.visual_scene_text(game_scene_text(text)))
+                rec["kw"] = True
+                if _PS.prompt_thin(prompt, fam):
+                    prompt = _PS.game_full_prompt(subj, fam, closeup=(kind == "examen"))
+            rec["prompt"] = prompt[:300]
+            h = core.cache_key(fam, "gen2", "", extra=prompt + (f"|{time.time():.0f}" if force else "")
+                               + (f"|li{li}" if freq == "action" else ""))  # v41.9 : jamais l'image d'un autre tour
             try:
                 if core.cache_png(h):
                     self.after0(self._game_gen_apply, st, li, h, kind, prompt, brief, hero)
@@ -12125,15 +12945,16 @@ class Padawan(tk.Tk):
                 rec["vram_before"] = vr
                 to = float(core.cfg.get("game_timeout") or 90)
                 if not core.engine.alive():
-                    to += 150  # premier démarrage de ComfyUI : jusqu'à ~90 s mesurées sur ce PC
+                    to += 60  # v43.0 : le démarrage a son propre délai ; ici seulement le 1er chargement du modèle
 
                 def stage(s: str, st=st, li=li):
                     self.after0(self._game_gen_stage, st, li, re.sub(r"^[^\wÀ-ÿ]+", "", s).strip(" .…") or "dessin")
                 act = freq == "action"
-                steps = int(core.cfg.get("game_steps") or (1 if act else 2))  # v41.4 : 1 étape en mode action
+                steps = int(core.cfg.get("game_steps") or 3)  # v41.9 fidélité : 3 étapes, même temps mesuré (≈ 1,3 s), plus net
                 imgs, info = core.generate(prompt, size="paysage", steps=steps, timeout=to, vram="jamais",
                                            free_after=not act, status=stage, cancel=self._game_gen_cancel,
-                                           start_cancel=False)
+                                           start_cancel=False, fast=bool(core.cfg.get("game_fast", True)),
+                                           negative=_PS.GAME_GEN_NEG.get(fam, _PS.GAME_GEN_NEG["_"]))
                 if act:  # ComfyUI reste chargé si la carte graphique a encore de la marge, sinon on le vide
                     vr2 = core.vram_report()
                     if 0 <= vr2.get("free_mb", 9999) < int(core.cfg.get("game_keep_free_mb") or 350):
@@ -12154,6 +12975,8 @@ class Padawan(tk.Tk):
                 rec.update(ok=False, err=str(e)[:200], all_s=round(time.time() - t0, 1))
                 log(f"game gen: {e}")
                 self._game_gen_fail_until = time.time() + (45 if freq == "action" else 180)
+                if "planté" in str(e) or "figé" in str(e) or "ne répond" in str(e) or "arrêté" in str(e):
+                    self._game_gen_fail_until = 0  # v43.0 🩺 déjà relancé une fois : on réessaie dès le prochain tour
                 if freq == "action":  # moteur coincé : on le relance proprement au prochain tour
                     try:
                         core.engine.stop()
@@ -12193,6 +13016,8 @@ class Padawan(tk.Tk):
     def _game_gen_stage(self, st, li: int, stage: str) -> None:
         if st is self.game and li in self._game_gen_wait:
             self._game_gen_wait[li]["stage"] = stage[:40]
+            if getattr(self, "_gm_on", False) and not getattr(self, "_gm_waiting", False):
+                self._gm_stage_sync()
 
     def _game_gen_failed(self, st, li: int, err: str) -> None:
         if st is not self.game:
@@ -12206,7 +13031,10 @@ class Padawan(tk.Tk):
             except Exception:
                 pass
         if had:
-            self._game_gen_hint(st, f"🖼 image pas dessinée cette fois (moteur d'images : {err[:70]}) — nouvel essai au prochain tour")
+            crash = any(k in err for k in ("planté", "figé", "ne répond", "arrêté"))
+            self._game_gen_hint(st, ("🩺 Le moteur d'images a planté (mémoire pleine ?) : Padawan l'a relancé — "
+                                     "l'image revient au prochain tour. Ta partie continue."
+                                     if crash else f"🖼 image pas dessinée cette fois (moteur d'images : {err[:70]}) — nouvel essai au prochain tour"))
 
     def _game_gen_hint(self, st, text: str) -> None:
         if st is self.game and not self.busy:
@@ -12231,9 +13059,22 @@ class Padawan(tk.Tk):
             g["hero"] = hero[:160]
         if brief and brief.get("place"):
             g["place"] = brief["place"]
+        g["prompt_full"] = prompt[:420]  # v41.9 : évite deux images presque identiques de suite
+        g["last_shot"] = (brief or {}).get("shot_used", "")
+        cast = dict(g.get("cast") or {})  # v41.9 : fiche d'apparence des personnages, gardée pour toute la partie
+        for pp in (brief or {}).get("people") or []:
+            who, look = (pp.get("who") or "").strip(), (pp.get("look") or "").strip()
+            if who and look and who not in ("hero", "person", "man", "woman") and who not in cast:
+                cast[who] = look[:120]
+        if cast:
+            g["cast"] = dict(list(cast.items())[-12:])
         st["gen"] = g
         self._game_autosave()
         self._game_gen_wait.pop(li, None)
+        try:
+            self._gm_on_image(li, h)  # v41.9 : grande scène (fondu), puis focus sur les choix
+        except Exception as e:
+            log(f"mode jeu image: {e}")
         if not self._game_gen_on(check_engine=False) or not self._game_slot_has(li):
             return
         self._game_slot_clear(li, "gph")
@@ -12412,6 +13253,8 @@ class Padawan(tk.Tk):
         # v39.4: Padawan démarre sérieux (Chercheur). La partie reste sauvegardée : 🎮 Jouer la reprend.
         if gid and self.prompts.get(gid) and self.cfg.get("game_resume_on_start", False):
             self.game_start(gid, ask=False)
+        threading.Thread(target=gm_bg_resume_file, daemon=True).start()  # v41.9 : priorités normales (après plantage)
+        self.after(300, self._gm_show_resume)  # v41.9 : ▶ Reprendre la partie (si mise sur pause)
 
     def game_start(self, pid: str, ask: bool = True, override: Optional[Dict[str, Any]] = None):
         p = override or self.prompts.get(pid)
@@ -12443,6 +13286,13 @@ class Padawan(tk.Tk):
         st["builtin"] = p.get("builtin", "") or st.get("builtin", "")
         self._game_override = override
         self.game = st
+        if self.cfg.pop("game_paused", None) is not None:  # v41.9 : ▶ partie reprise
+            self.cfg.pop("game_paused_info", None)
+            try:
+                savej(CFG_FILE, self.cfg)
+            except Exception:
+                pass
+        self._gm_show_resume()
         self._game_load_img_mode()  # v41.0 🖼 réglage par jeu
         self._game_gen_q = []
         self._game_gen_wait = {}
@@ -12466,6 +13316,8 @@ class Padawan(tk.Tk):
         if getattr(self, "_game_ui_on", False):
             self._game_apply_theme()  # v41.5 : couleurs du jeu (un autre jeu a pu être chargé)
             self._game_paint_header()
+            self._gm_maybe_enter()  # v41.9
+            self._gm_prewarm(images=True)
             return
         self._game_ui_on = True
         self._game_apply_theme()
@@ -12493,10 +13345,17 @@ class Padawan(tk.Tk):
         except Exception:
             pass
         self.ent.focus_set()
+        self._gm_maybe_enter()  # v41.9 🎮 Mode Jeu immersif (plein écran)
+        self._gm_prewarm(images=True)
 
     def _game_exit_ui(self):
         if not getattr(self, "_game_ui_on", False):
             return
+        try:
+            self._gm_exit()  # v41.9 : la mise en page d'avant le Mode Jeu revient à l'identique
+        except Exception as e:
+            log(f"mode jeu sortie: {e}")
+        self._gm_classic = False
         self._game_ui_on = False
         self.game_wrap.pack_forget()
         self._game_apply_theme("fallout")  # v41.5 : thème par défaut pour le prochain jeu
@@ -12522,11 +13381,1404 @@ class Padawan(tk.Tk):
             log(f"game panes back: {e}")
         self.lock(self.busy, "")
 
+    # ══ v41.9 🎮 MODE JEU immersif ═══════════════════════════════════════════════════════════════════════
+    # Plein écran sans distraction : grande image (fondu, visionneuse), récit lisible à côté, gros choix 1-4,
+    # action libre, panneau de stats repliable, thème du jeu, sons d'ambiance synthétisés, « ⏸ Retour à Padawan ».
+    GM_HELP = ("⌨ Mode Jeu — 1 à 9 = choix · A = action libre · V = image en grand · I = stats · G = galerie · "
+               "M = ambiance · F8 = redessiner · F11 = plein écran · Échap = ⏸ Retour à Padawan")
+
+    def _gm_typing(self) -> bool:
+        """Vrai si Marc est en train d'écrire (on ne lui vole jamais le focus ni la vue)."""
+        try:
+            f = self.focus_get()
+        except Exception:
+            return False
+        if f is None or f is self.game_txt:
+            return False
+        if isinstance(f, (tk.Entry, ttk.Entry, tk.Text, tk.Spinbox, ttk.Combobox)):
+            try:
+                txt = f.get() if not isinstance(f, tk.Text) else f.get("1.0", "end-1c")
+            except Exception:
+                txt = ""
+            return bool(str(txt).strip()) or time.time() - getattr(self, "_gm_last_key", 0) < 4
+        return False
+
+    def _gm_note_key(self, e=None):
+        try:
+            f = self.focus_get()
+            if isinstance(f, (tk.Entry, ttk.Entry, tk.Text)) and f is not self.game_txt:
+                self._gm_last_key = time.time()
+        except Exception:
+            pass
+
+    def _gm_key(self, e):
+        """Raccourcis du Mode Jeu (jamais pendant qu'on écrit dans un champ)."""
+        if not getattr(self, "_gm_on", False) or not self.game:
+            return None
+        f = self.focus_get()
+        if isinstance(f, (tk.Entry, ttk.Entry, tk.Spinbox, ttk.Combobox)) or (isinstance(f, tk.Text) and f is not self.game_txt):
+            return None
+        if e.state & 0x4:
+            return None
+        k = (e.char or "").lower()
+        act = {"v": self._gm_lightbox, "i": self._gm_toggle_stats, "g": self._gm_toggle_strip,
+               "m": self._gm_toggle_amb}.get(k)
+        if act:
+            act()
+            return "break"
+        return None
+
+    def _gm_esc(self, e=None):
+        """Échap : visionneuse → fermée ; maître du jeu qui écrit → annulé ; sinon ⏸ Retour à Padawan."""
+        if getattr(self, "_gm_on", False) and self.game:
+            if getattr(self, "_gm_lb", None) is not None:
+                self._gm_lb_close()
+                return "break"
+            if self.busy:
+                self.cancel_job()
+                self._game_flash("■ Tour annulé — Échap encore = ⏸ Retour à Padawan.")
+                return "break"
+            self._gm_pause()
+            return "break"
+        self.cancel_job()
+        return None
+
+    def _gm_f11(self, e=None):
+        if not getattr(self, "_gm_on", False):
+            self.attributes("-fullscreen", not self.attributes("-fullscreen"))
+            return "break"
+        self.cfg["game_fullscreen"] = not bool(self.attributes("-fullscreen"))
+        self._gm_fit_window()
+        self._gm_paint_bar()
+        return "break"
+
+    def _gm_maybe_enter(self):
+        if getattr(self, "_gm_on", False):
+            self._gm_retheme()
+            return
+        if not self.cfg.get("game_immersive", True) or getattr(self, "_gm_classic", False):
+            return
+        try:
+            self._gm_enter()
+        except Exception as e:  # jamais bloqué dans une mise en page à moitié faite
+            log(f"mode jeu: {e}")
+            try:
+                self._gm_exit()
+            except Exception:
+                pass
+
+    # ---- entrée / sortie (la mise en page d'avant est notée puis remise EXACTEMENT)
+    def _gm_enter(self):
+        G = GAME_COLORS
+        S: Dict[str, Any] = {}
+        self._gm_saved = S
+        self._gm_on = True
+        try:
+            S["state"] = self.state()
+        except Exception:
+            S["state"] = "zoomed"
+        S["fs"] = bool(self.attributes("-fullscreen"))
+        S["geom"] = self.geometry()
+        S["menu"] = str(self.cget("menu") or "")
+        try:
+            self.config(menu="")
+        except Exception:
+            pass
+        S["root"] = []
+        for w in list(self.pack_slaves()):
+            if w is not self.split:
+                info = w.pack_info()
+                info.pop("in", None)
+                S["root"].append((w, info))
+                w.pack_forget()
+        sp = self.split.pack_info()
+        S["split_pad"] = {k: sp.get(k) for k in ("padx", "pady")}
+        self.split.pack_configure(padx=0, pady=0)
+        S["bw"] = []
+        for w in (self.input_tip, self.busy_lbl, self.sugg_bar):
+            if w.winfo_manager() == "pack":
+                info = w.pack_info()
+                info.pop("in", None)
+                S["bw"].append((w, info))
+                w.pack_forget()
+        hdr = self._game_hdr
+        if hdr.winfo_manager() == "pack":
+            info = hdr.pack_info()
+            info.pop("in", None)
+            S["hdr"] = info
+            hdr.pack_forget()
+        # couleurs hors du cadre du jeu (fenêtre, bande de saisie) : notées puis remises
+        S["colors"] = []
+        self._gm_color_targets = []
+        bw = self._input_bar.master
+        for w, opts in ((self, ("bg",)), (self.split, ("bg",)), (self.game_wrap.master, ("bg",)), (bw, ("bg",)),
+                        (self._input_bar, ("bg", "highlightbackground", "highlightcolor")),
+                        (self.ent, ("bg", "fg", "insertbackground", "highlightbackground", "highlightcolor")),
+                        (self.game_wrap, ("highlightthickness",))):
+            for o in opts:
+                try:
+                    S["colors"].append((w, o, w.cget(o)))
+                except Exception:
+                    pass
+        for c in self._input_bar.winfo_children():
+            if isinstance(c, tk.Button):
+                for o in ("bg", "fg", "activebackground", "activeforeground", "text", "font"):
+                    try:
+                        S["colors"].append((c, o, c.cget(o)))
+                    except Exception:
+                        pass
+                self._gm_send_btn = c
+        try:
+            S["ent_font"] = self.ent.cget("font")
+        except Exception:
+            pass
+        # disposition : [ grande image | récit | stats ] puis les choix et la saisie en bas, pleine largeur
+        body, tw, pip = self._game_body, self._game_tw, self.pip
+        S["body"] = []
+        for w in list(body.pack_slaves()):
+            info = w.pack_info()
+            info.pop("in", None)
+            S["body"].append((w, info))
+            w.pack_forget()
+        S["pip_w"] = pip.cget("width")
+        if getattr(self, "_gm_stage", None) is None:
+            self._gm_build_stage(body)
+        if getattr(self, "_gm_bar", None) is None:
+            self._gm_build_bar()
+        self._gm_bar.pack(side="top", fill="x", padx=4, pady=(2, 2), before=body)
+        self._gm_wide = None
+        self._gm_layout()
+        pip.configure(width=236)
+        S["body_pad"] = body.pack_info().get("padx")
+        body.pack_configure(padx=2)
+        try:
+            S["choices_pad"] = (self.game_choices.pack_info().get("padx"), self.game_choices.pack_info().get("pady"))
+            self.game_choices.pack_configure(padx=2, pady=(1, 1))
+        except Exception:
+            pass
+        self._gm_place_pip()
+        self.game_wrap.configure(highlightthickness=0)
+        self._gm_elide(True)
+        self._gm_retheme(first=True)
+        self._gm_fit_window()
+        self.game_hint.configure(font=("Segoe UI", 9, "italic"))
+        self._gm_bg_pause()
+        self._gm_amb_start()
+        self._gm_paint_bar()
+        self.after(60, self._gm_stage_sync)
+        self.after(90, lambda: self._game_set_choices((self.game or {}).get("choices") or []))
+        self._game_flash(self.GM_HELP, GAME_COLORS["dim"])
+
+    def _gm_win_w(self) -> int:
+        w = self.winfo_width()
+        if w < 300:
+            w = self._gm_workarea()[2]
+        return w
+
+    def _gm_layout(self, force: bool = False):
+        """Grande image | récit | stats côte à côte (≥ 900 px de large), sinon image au-dessus du récit.
+        Sous 1150 px, les stats se replient d'elles-mêmes (I = les montrer) pour laisser la place à l'image."""
+        if not getattr(self, "_gm_on", False):
+            return
+        W = self._gm_win_w()
+        wide = W >= 900
+        small = W < 1150
+        if not force and wide == self._gm_wide and small == getattr(self, "_gm_small", None):
+            return
+        self._gm_wide, self._gm_small = wide, small
+        body, tw = self._game_body, self._game_tw
+        for w in (self._gm_stage, tw):
+            w.grid_forget()
+        for i in range(3):
+            body.grid_columnconfigure(i, weight=0, uniform="")
+            body.grid_rowconfigure(i, weight=0, uniform="")
+        if wide:
+            self._gm_stage.grid(row=0, column=0, sticky="nsew", padx=(0, 6), pady=0)
+            tw.grid(row=0, column=1, sticky="nsew", pady=0)
+            body.grid_columnconfigure(0, weight=13, uniform="gm")
+            body.grid_columnconfigure(1, weight=7, uniform="gm")
+            body.grid_rowconfigure(0, weight=1)
+        else:
+            self._gm_stage.grid(row=0, column=0, sticky="nsew", pady=(0, 3))
+            tw.grid(row=1, column=0, sticky="nsew")
+            body.grid_columnconfigure(0, weight=1)
+            body.grid_rowconfigure(0, weight=5, uniform="gm")
+            body.grid_rowconfigure(1, weight=4, uniform="gm")
+        self._gm_place_pip()
+        self.after(150, self._gm_stage_resize)
+
+    def _gm_on_configure(self, e=None):
+        if not getattr(self, "_gm_on", False) or (e is not None and e.widget is not self):
+            return
+        j = getattr(self, "_gm_lay_job", None)
+        if j:
+            try:
+                self.after_cancel(j)
+            except Exception:
+                pass
+
+        def go():
+            self._gm_lay_job = None
+            self._gm_layout()
+            choices = (self.game or {}).get("choices") or []
+            if not self.busy and not self._gm_typing() and getattr(self, "_gm_last_w", 0) != self.winfo_width():
+                self._gm_last_w = self.winfo_width()
+                self._game_set_choices(choices)  # largeur des boutons (1 ou 2 colonnes) recalculée
+        self._gm_lay_job = self.after(250, go)
+
+    @staticmethod
+    def _gm_workarea() -> Tuple[int, int, int, int]:
+        """Zone de travail Windows (écran moins la barre des tâches) : x, y, largeur, hauteur."""
+        try:
+            import ctypes
+            from ctypes import wintypes
+            r = wintypes.RECT()
+            if ctypes.windll.user32.SystemParametersInfoW(0x0030, 0, ctypes.byref(r), 0):  # SPI_GETWORKAREA
+                return r.left, r.top, r.right - r.left, r.bottom - r.top
+        except Exception:
+            pass
+        return 0, 0, 1280, 720
+
+    def _gm_fit_window(self):
+        """Mode Jeu : fenêtre maximisée dans la zone de travail (la barre des tâches ne cache jamais la saisie ni
+        les choix). F11 = vrai plein écran, au premier plan, qui couvre aussi la barre des tâches."""
+        fs = bool(self.cfg.get("game_fullscreen", False))
+        try:
+            self.attributes("-fullscreen", fs)
+            self.attributes("-topmost", fs)
+            if not fs:
+                self.state("zoomed")
+                self.update_idletasks()
+                x, y, w, h = self._gm_workarea()
+                if self.winfo_rooty() + self.winfo_height() > y + h + 2:  # repli : géométrie de la zone de travail
+                    self.state("normal")
+                    self.geometry(f"{w - 16}x{h - 40}+{x}+{y}")
+        except Exception as e:
+            log(f"mode jeu fenêtre: {e}")
+        self.after(200, lambda: self._gm_layout(force=True))
+
+    def _gm_place_pip(self):
+        pip = self.pip
+        col = 2 if getattr(self, "_gm_wide", True) else 1
+        show = self.cfg.get("game_stats_open", True) if not getattr(self, "_gm_small", False) \
+            else getattr(self, "_gm_stats_small", False)
+        if show:
+            pip.grid(row=0, column=col, rowspan=1 if getattr(self, "_gm_wide", True) else 2, sticky="ns", padx=(6, 0),
+                     pady=0)
+        else:
+            pip.grid_remove()
+
+    def _gm_exit(self):
+        """Remet la mise en page d'avant le Mode Jeu, à l'identique (fenêtre maximisée comme d'habitude)."""
+        if not getattr(self, "_gm_on", False):
+            return
+        self._gm_on = False
+        S = getattr(self, "_gm_saved", {}) or {}
+        for job in ("_gm_kb_job", "_gm_wait_job", "_gm_hl_job"):
+            j = getattr(self, job, None)
+            if j:
+                try:
+                    self.after_cancel(j)
+                except Exception:
+                    pass
+            setattr(self, job, None)
+        self._gm_waiting = False
+        self._gm_lb_close()
+        self._gm_amb_stop()
+        self._gm_bg_resume()
+        self._gm_elide(False)
+        body, tw, pip = self._game_body, self._game_tw, self.pip
+        for w in (getattr(self, "_gm_stage", None), tw, pip):
+            try:
+                w.grid_forget()
+            except Exception:
+                pass
+        for i in range(3):
+            body.grid_columnconfigure(i, weight=0, uniform="")
+            body.grid_rowconfigure(i, weight=0, uniform="")
+        try:
+            pip.configure(width=S.get("pip_w", 280))
+        except Exception:
+            pass
+        for w, info in S.get("body", []):
+            w.pack(**info)
+        if S.get("body_pad") is not None:
+            body.pack_configure(padx=S["body_pad"])
+        if S.get("choices_pad"):
+            try:
+                self.game_choices.pack_configure(padx=S["choices_pad"][0], pady=S["choices_pad"][1])
+            except Exception:
+                pass
+        try:
+            self._gm_bar.pack_forget()
+        except Exception:
+            pass
+        if S.get("hdr"):
+            self._game_hdr.pack(before=self.game_choices, **S["hdr"])
+        for w, info in S.get("bw", []):
+            w.pack(before=self._input_bar, **info)
+        for w, info in S.get("root", []):
+            w.pack(before=self.split, **info)
+        if S.get("split_pad"):
+            self.split.pack_configure(**S["split_pad"])
+        for w, o, v in S.get("colors", []):
+            try:
+                w.configure(**{o: v})
+            except Exception:
+                pass
+        if S.get("ent_font"):
+            try:
+                self.ent.configure(font=S["ent_font"])
+            except Exception:
+                pass
+        try:
+            self.config(menu=S.get("menu", ""))
+        except Exception:
+            pass
+        try:
+            self.game_hint.configure(font=("Segoe UI", 9, "italic"))
+        except Exception:
+            pass
+        try:
+            self.attributes("-topmost", False)
+            self.attributes("-fullscreen", bool(S.get("fs", False)))
+            if S.get("state") == "zoomed":
+                self.state("zoomed")
+            elif S.get("state") == "normal" and S.get("geom"):
+                self.state("normal")
+                self.geometry(S["geom"])
+        except Exception:
+            pass
+        self._gm_saved = {}
+        if self.game:  # on reste dans le jeu (vue classique) : choix au format habituel
+            self.after(80, lambda: self._game_set_choices((self.game or {}).get("choices") or []))
+
+    def _gm_classic_view(self):
+        self._gm_classic = True
+        self._gm_exit()
+        self._game_paint_toggles()
+        self._game_flash("🪟 Vue classique — ⛶ Mode Jeu (en haut à droite) pour revenir en plein écran.", GAME_COLORS["dim"])
+
+    def _gm_back_immersive(self):
+        self._gm_classic = False
+        self.cfg["game_immersive"] = True
+        if self.game and getattr(self, "_game_ui_on", False):
+            self._gm_maybe_enter()
+
+    def _gm_elide(self, on: bool):
+        """Dans le Mode Jeu, le récit ne répète pas ce qui est déjà à l'écran (image, statut, liste des choix)."""
+        T = self.game_txt
+        intro = (self.game or {}).get("phase") == "intro"
+        for tg in ("gimgline", "gcap", "gph", "status"):
+            try:
+                T.tag_configure(tg, elide=bool(on))
+            except Exception:
+                pass
+        for tg in ("choice", "ask"):
+            try:
+                T.tag_configure(tg, elide=bool(on) and not intro)
+            except Exception:
+                pass
+        try:
+            T.configure(padx=12 if on else 14, pady=6 if on else 10)
+        except Exception:
+            pass
+
+    def _gm_retheme(self, first: bool = False):
+        """Couleurs du jeu en cours sur la fenêtre et la bande de saisie (le cadre du jeu est déjà recoloré)."""
+        if not getattr(self, "_gm_on", False):
+            return
+        G = GAME_COLORS
+        for w in (self, self.split, self.game_wrap.master, self._input_bar.master):
+            try:
+                w.configure(bg=G["bg"])
+            except Exception:
+                pass
+        try:
+            self._input_bar.configure(bg=G["panel"], highlightbackground=G["line"], highlightcolor=G["amber"])
+            self.ent.configure(bg=G["panel"], fg=G["fg"], insertbackground=G["amber"], highlightbackground=G["line"],
+                               highlightcolor=G["amber"], font=("Segoe UI", 12))
+            b = getattr(self, "_gm_send_btn", None)
+            if b is not None:
+                b.configure(bg=G["amber"], fg=G["bg"], activebackground=G["green"], activeforeground=G["bg"],
+                            text="Agir ▸", font=("Segoe UI", 11, "bold"), pady=2)
+        except Exception:
+            pass
+        self._gm_elide(True)
+        if not first:
+            self._gm_cur = None
+            self._gm_amb_start()
+            self.after(60, self._gm_stage_sync)
+        self._gm_paint_bar()
+
+    # ---- barre du haut : discrète, grosses cibles, infobulles avec le raccourci clavier
+    def _gm_build_bar(self):
+        G = GAME_COLORS
+        bar = tk.Frame(self.game_wrap, bg=G["bg"])
+        self._gm_bar = bar
+        self.bind("<Configure>", self._gm_on_configure, add="+")  # une seule fois (le gestionnaire vérifie _gm_on)
+        self._gm_btns: Dict[str, Any] = {}
+        pz = tk.Button(bar, text="⏸ Retour à Padawan", command=self._gm_pause, bg=G["amber"], fg=G["bg"],
+                       activebackground=G["green"], activeforeground=G["bg"], relief="flat", bd=0,
+                       font=("Segoe UI", 11, "bold"), padx=12, pady=3, cursor="hand2")
+        pz.pack(side="right", padx=(10, 0))
+        self._tip(pz, "⏸ Retour à Padawan  ·  Échap\nSauvegarde automatique, partie mise sur pause, interface normale "
+                      "et tâches de fond rétablies.\n▶ Reprendre la partie : bouton dans Padawan ou menu 🎮 Jouer "
+                      "(exactement où tu étais).")
+        self._gm_btns["pause"] = pz
+
+        def b(key, text, cmd, tip):
+            w = tk.Button(bar, text=text, command=cmd, bg=G["btn"], fg=G["fg"], activebackground=G["btnh"],
+                          activeforeground=G["fg"], relief="flat", bd=0, font=("Segoe UI", 11), padx=8, pady=2,
+                          cursor="hand2", highlightthickness=1, highlightbackground=G["line"])
+            w.pack(side="right", padx=2)
+            w.bind("<Enter>", lambda e, x=w: x.configure(bg=GAME_COLORS["btnh"]), add="+")
+            w.bind("<Leave>", lambda e, x=w: x.configure(bg=GAME_COLORS["btn"]), add="+")
+            self._tip(w, tip)
+            self._gm_btns[key] = w
+            return w
+        b("menu", "☰", self._gm_menu, "☰ Partie : sauver, charger, exporter, nouvelle partie, longueur des réponses, "
+                                     "dés, carte, dossier, vue classique…")
+        b("fs", "⛶", self._gm_f11, "⛶ Plein écran oui / non  ·  F11")
+        b("strip", "🎞", self._gm_toggle_strip, "🎞 Galerie des images de la partie (clic = en grand)  ·  G")
+        b("stats", "📊", self._gm_toggle_stats, "📊 Stats et inventaire : montrer / cacher  ·  I")
+        b("amb", "🔊", self._gm_toggle_amb, "🔊 Ambiance sonore du jeu (synthétisée sur ton PC, volume bas)  ·  M")
+        b("img", "🖼", self._game_images_menu, "🖼 Images : générées à chaque action (défaut) / au changement de scène "
+                                               "/ banque / non  ·  F8 = redessiner la scène")
+        self._gm_title = tk.Label(bar, text="", bg=G["bg"], fg=G["amber"], font=("Segoe UI", 12, "bold"), anchor="w")
+        self._gm_title.pack(side="left", fill="x", expand=True)
+        self._gm_title.configure(width=1)
+
+    def _gm_paint_bar(self):
+        if getattr(self, "_gm_bar", None) is None:
+            return
+        st = self.game or {}
+        meta = GAME_META.get(st.get("builtin", ""), {})
+        t = meta.get("title") or str(st.get("name", "🎮"))
+        try:
+            self._gm_title.configure(text=f"{self._gskin()['icon']}  {t}   ·   tour {st.get('turn', 0)}")
+            amb = bool(self.cfg.get("game_ambiance", True))
+            self._gm_btns["amb"].configure(text="🔊" if amb else "🔇")
+            self._gm_btns["fs"].configure(text="⛶" if not self.attributes("-fullscreen") else "🗗")
+            self._gm_btns["stats"].configure(relief="sunken" if self.pip.winfo_manager() else "flat")
+        except Exception:
+            pass
+
+    def _gm_menu(self, event=None):
+        G = GAME_COLORS
+        m = tk.Menu(self, tearoff=0, font=("Segoe UI", 11))
+        m.add_command(label="💾  Sauver la partie…", command=self.game_save)
+        m.add_command(label="📂  Charger une partie…", command=self.game_load)
+        m.add_command(label="📜  Exporter l'aventure…", command=self.game_export)
+        m.add_command(label="🆕  Nouvelle partie…", command=self.game_new)
+        fam = self._game_fam()
+        if fam in ("galaxie", "legende", "polar"):
+            m.add_separator()
+            m.add_command(label="🗺  Carte  (F9)", command=self.gx_map)
+            if fam in ("legende", "polar"):
+                m.add_command(label="📖  Chronique / dossier HTML", command=self.lg_chronicle)
+            if fam == "polar":
+                m.add_command(label="📁  Dossier d'enquête  (F7)", command=self.pl_dossier)
+        m.add_separator()
+        sub = tk.Menu(m, tearoff=0, font=("Segoe UI", 11))
+        self._gm_len_var = tk.StringVar(value=self._game_len_key())
+        for k, lab in GAME_LEN_LABELS.items():
+            sub.add_radiobutton(label=lab, value=k, variable=self._gm_len_var,
+                                command=lambda k=k: self._gm_set_len(k))
+        m.add_cascade(label="✍  Longueur des réponses", menu=sub)
+        self._gm_dice_var = tk.BooleanVar(value=bool(self._game_dice))
+        m.add_checkbutton(label="🎲  Dés réels (d20 local)", variable=self._gm_dice_var, command=self._game_toggle_dice)
+        self._gm_beep_var = tk.BooleanVar(value=bool(self._game_sound))
+        m.add_checkbutton(label="🔔  Petits bips à chaque tour", variable=self._gm_beep_var, command=self._game_toggle_sound)
+        self._gm_anim_var = tk.BooleanVar(value=bool(self.cfg.get("game_kenburns", True)))
+        m.add_checkbutton(label="🎬  Animations (fondus)", variable=self._gm_anim_var,
+                          command=lambda: self.cfg.__setitem__("game_kenburns", bool(self._gm_anim_var.get())))
+        m.add_separator()
+        m.add_command(label="🪟  Vue classique (garder la partie, sortir du plein écran)", command=self._gm_classic_view)
+        m.add_command(label="⌨  Raccourcis clavier", command=lambda: self._game_flash(self.GM_HELP, GAME_COLORS["cyan"]))
+        m.add_command(label="⏸  Retour à Padawan   Échap", command=self._gm_pause)
+        try:
+            self._theme_fix(m)
+        except Exception:
+            pass
+        w = self._gm_btns.get("menu")
+        x, y = (w.winfo_rootx(), w.winfo_rooty() + w.winfo_height()) if w is not None else (self.winfo_pointerx(), self.winfo_pointery())
+        try:
+            m.tk_popup(x, y)
+        finally:
+            m.grab_release()
+
+    def _game_len_key(self) -> str:
+        k = str(self.cfg.get("game_longueur") or "courte")
+        return k if k in GAME_LEN else "courte"
+
+    def _gm_set_len(self, k: str):
+        self.cfg["game_longueur"] = k if k in GAME_LEN else "courte"
+        try:
+            savej(CFG_FILE, self.cfg)
+        except Exception:
+            pass
+        self._game_flash(f"✍ Réponses : {GAME_LEN_LABELS[self.cfg['game_longueur']]}", GAME_COLORS["dim"])
+
+    def _game_gen_opts(self) -> Dict[str, Any]:
+        o = dict(GAME_GEN_OPTIONS)
+        o["num_predict"] = GAME_LEN[self._game_len_key()][0]
+        if (self.game or {}).get("builtin", "") in GAME_ART_FAMILY:  # v43.0 : un brin plus sage = meilleur français
+            o["temperature"] = 0.75
+            o["repeat_penalty"] = 1.1
+        return o
+
+    def _game_len_hint(self) -> str:
+        if self._game_fam() == "comptoirs":  # v42.0 : longueur fixée par le moteur de traite
+            return ""
+        if self._av_on():  # v43.0 : le moteur fixe la longueur et le format
+            return "\n(Style de ce tour : récit vivant, 90 à 160 mots, du concret et une réplique.)"
+        return GAME_LEN[self._game_len_key()][1]
+
+    def _gm_toggle_stats(self):
+        if getattr(self, "_gm_small", False):
+            self._gm_stats_small = not getattr(self, "_gm_stats_small", False)
+        else:
+            self.cfg["game_stats_open"] = not self.cfg.get("game_stats_open", True)
+        if getattr(self, "_gm_on", False):
+            self._gm_place_pip()
+            self._gm_paint_bar()
+            self.after(120, self._gm_stage_resize)
+
+    def _gm_toggle_strip(self):
+        self.cfg["game_strip"] = not self.cfg.get("game_strip", True)
+        if getattr(self, "_gm_on", False):
+            self._gm_strip_place()
+            self.after(120, self._gm_stage_resize)
+
+    # ---- la grande image : scène, fondu, surbrillance, galerie, visionneuse
+    def _gm_build_stage(self, body):
+        G = GAME_COLORS
+        self._gm_cur = None
+        self._gm_thumbs = {}
+        st_ = tk.Frame(body, bg=G["bg"])
+        self._gm_stage = st_
+        cv = tk.Canvas(st_, bg=G["art"], highlightthickness=2, highlightbackground=G["line"], bd=0, cursor="hand2")
+        cv.pack(side="top", fill="both", expand=True)
+        self._gm_cv = cv
+        row = tk.Frame(st_, bg=G["bg"])
+        row.pack(side="top", fill="x", pady=(2, 0))
+        self._gm_cap = tk.Label(row, text="", bg=G["bg"], fg=G["fg"], font=("Segoe UI", 9, "italic"), anchor="w")
+        self._gm_cap.pack(side="left", fill="x", expand=True)
+        self._gm_cap.configure(width=1)
+        for key, text, cmd, tip in (
+                ("save", "💾 Enregistrer", self._gm_save_cur, "💾 Enregistrer cette image (Images\\Padawan\\Jeux)"),
+                ("big", "⤢ En grand", self._gm_lightbox, "⤢ Image en plein écran avec le texte de la scène  ·  V  "
+                                                       "(Échap = fermer, ← → = images d'avant / d'après)"),
+                ("redraw", "🔁", lambda: self._game_gen_redraw(), "🔁 Redessiner la scène  ·  F8")):
+            w = tk.Button(row, text=text, command=cmd, bg=G["btn"], fg=G["fg"], activebackground=G["btnh"],
+                          activeforeground=G["fg"], relief="flat", bd=0, font=("Segoe UI", 9, "bold"), padx=7, pady=1,
+                          cursor="hand2")
+            w.pack(side="right", padx=2)
+            self._tip(w, tip)
+        self._gm_strip = tk.Canvas(st_, bg=G["bg"], height=52, highlightthickness=0, bd=0)
+        self._gm_strip_place()
+        cv.bind("<Button-1>", lambda e: self._gm_lightbox())
+        cv.bind("<Configure>", lambda e: self._gm_stage_resize(), add="+")
+        self._gm_strip.bind("<MouseWheel>", lambda e: self._gm_strip.xview_scroll(int(-e.delta / 120) or 1, "units"))
+
+    def _gm_strip_place(self):
+        s = getattr(self, "_gm_strip", None)
+        if s is None:
+            return
+        if self.cfg.get("game_strip", True):
+            s.pack(side="top", fill="x", pady=(1, 0))
+            self._gm_strip_draw()
+        else:
+            s.pack_forget()
+
+    def _gm_imgs(self) -> List[Tuple[int, str]]:
+        out = []
+        core = self._studio_core()
+        for li, e in enumerate((self.game or {}).get("log") or []):
+            h = e.get("img_gen2")
+            if h and core is not None and core.cache_png(h):
+                out.append((li, h))
+        return out
+
+    def _gm_stage_sync(self):
+        """Montre la dernière image de la partie (ou l'animation d'attente pendant qu'elle se dessine)."""
+        if not getattr(self, "_gm_on", False) or not self.game:
+            return
+        waiting = bool(getattr(self, "_game_gen_wait", {})) and self._game_gen_on(check_engine=False)
+        imgs = self._gm_imgs()
+        if waiting:
+            if not getattr(self, "_gm_waiting", False):
+                self._gm_wait_start()
+            return
+        if getattr(self, "_gm_waiting", False):
+            self._gm_wait_stop()
+        if imgs:
+            li, h = imgs[-1]
+            if not self._gm_cur or self._gm_cur.get("h") != h:
+                self._gm_show(li, h, animate=False)
+        else:
+            self._gm_title_screen()
+        self._gm_strip_draw()
+
+    def _gm_title_screen(self):
+        cv = self._gm_cv
+        G = GAME_COLORS
+        cv.delete("all")
+        W, H = max(200, cv.winfo_width()), max(150, cv.winfo_height())
+        st = self.game or {}
+        meta = GAME_META.get(st.get("builtin", ""), {})
+        cv.create_text(W // 2, H // 2 - 30, text=self._gskin()["icon"], fill=G["green"], font=("Segoe UI Emoji", 54))
+        cv.create_text(W // 2, H // 2 + 40, text=meta.get("title") or st.get("name", ""), fill=G["amber"],
+                       font=("Segoe UI", 20, "bold"), width=W - 60, justify="center")
+        cv.create_text(W // 2, H // 2 + 84, text="la première scène se dessinera ici", fill=G["dim"],
+                       font=("Segoe UI", 11, "italic"))
+        self._gm_cur = {"li": -1, "h": ""}
+        self._gm_cap.configure(text="")
+
+    def _gm_fit(self, src):
+        """Taille d'affichage : l'image ENTIÈRE dans la scène (aucun rognage ni zoom, bandes si besoin)."""
+        cv = self._gm_cv
+        W, H = max(200, cv.winfo_width() - 4), max(150, cv.winfo_height() - 4)
+        fit = min(W / float(src.width), H / float(src.height))
+        cover = max(W / float(src.width), H / float(src.height))
+        k = fit  # v41.9 : plus de rognage « remplir » de 16 % (demande de Marc)
+        self._gm_fit_k = k
+        return W, H, max(50, min(W, int(src.width * k))), max(40, min(H, int(src.height * k)))
+
+    def _gm_prepare(self, src, dw: int, dh: int, z: float = 1.0, fast: bool = False):
+        """Image mise à l'échelle (× z pour le zoom lent) puis recadrée au centre — jamais déformée."""
+        from PIL import Image as _I
+        k = getattr(self, "_gm_fit_k", 1.0) * z
+        sw, sh = max(1, int(src.width * k)), max(1, int(src.height * k))
+        im = src.resize((sw, sh), _I.BILINEAR if fast else _I.LANCZOS)
+        tw, th = min(sw, int(dw * z)), min(sh, int(dh * z))
+        x0, y0 = (sw - tw) // 2, (sh - th) // 2
+        return im.crop((x0, y0, x0 + tw, y0 + th))
+
+    def _gm_show(self, li: int, h: str, animate: bool = True):
+        src = self._game_gen_png(h)
+        if src is None:
+            return
+        from PIL import Image as _I
+        j = getattr(self, "_gm_kb_job", None)
+        if j:
+            try:
+                self.after_cancel(j)
+            except Exception:
+                pass
+            self._gm_kb_job = None
+        cv = self._gm_cv
+        W, H, dw, dh = self._gm_fit(src)
+        anim = animate and bool(self.cfg.get("game_kenburns", True)) and bool(getattr(self, "_game_images_anim", True))
+        Z = 1.0  # v41.9 : plus de zoom lent (demande de Marc) — fondu seul, image entière à l'échelle
+        base = self._gm_prepare(src, dw, dh, Z) if anim else self._gm_prepare(src, dw, dh)
+        first = base.resize((dw, dh), _I.BILINEAR) if anim else base
+        try:
+            ph = _ANSI.ImageTk.PhotoImage(first, master=cv)
+        except Exception as e:
+            log(f"gm show: {e}")
+            return
+        cv.delete("all")
+        cv.create_image(W // 2 + 2, H // 2 + 2, image=ph, anchor="center", tags=("img",))
+        self._gm_ph = ph
+        e = ((self.game or {}).get("log") or [{}] * (li + 1))[li] if li >= 0 else {}
+        kind = GAME_GEN_KINDS.get(e.get("gen_kind", ""), "✨ scène")
+        title = game_parse(e.get("text", "")).get("title") or ""
+        self._gm_cap.configure(text=f"{kind}  ·  {title}"[:140] if title else kind)
+        self._gm_cur = {"li": li, "h": h}
+        self._gm_strip_draw()
+        if not anim:
+            return
+        G = GAME_COLORS
+        bg = _I.new("RGB", (dw, dh), tuple(int(G["art"][i:i + 2], 16) for i in (1, 3, 5)))
+        N, FADE = 9, 9  # fondu seul (≈ 0,7 s), aucun zoom
+        bw_, bh_ = base.size
+        px = random.choice((-1, 1)) * 0.6
+        py = random.choice((-1, 1)) * 0.4
+
+        def frame(k: int):
+            if not getattr(self, "_gm_on", False) or self._gm_cur is None or self._gm_cur.get("h") != h:
+                return
+            t = k / float(N)
+            ease = t * t * (3 - 2 * t)
+            z = 1.0 + (Z - 1.0) * ease
+            cw, ch = bw_ / z, bh_ / z
+            cx = bw_ / 2 + px * (bw_ - cw) / 2 * ease
+            cy = bh_ / 2 + py * (bh_ - ch) / 2 * ease
+            box = (int(cx - cw / 2), int(cy - ch / 2), int(cx + cw / 2), int(cy + ch / 2))
+            try:
+                im = base.crop(box).resize((dw, dh), _I.BILINEAR)
+                if k < FADE:
+                    im = _I.blend(bg, im, (k + 1) / float(FADE))
+                ph.paste(im)
+            except Exception:
+                return
+            if k < N:
+                self._gm_kb_job = self.after(80, frame, k + 1)
+            else:
+                self._gm_kb_job = None
+        frame(0)
+
+    def _gm_highlight(self):
+        cv = getattr(self, "_gm_cv", None)
+        if cv is None:
+            return
+        G = GAME_COLORS
+        seq = [G["amber"], G["green"], G["amber"], G["green"], G["amber"], G["line"]]
+
+        def step(i: int):
+            if i >= len(seq) or not getattr(self, "_gm_on", False):
+                self._gm_hl_job = None
+                return
+            try:
+                cv.configure(highlightbackground=seq[i], highlightthickness=5 if i < len(seq) - 1 else 3)
+            except Exception:
+                return
+            self._gm_hl_job = self.after(240, step, i + 1)
+        step(0)
+
+    def _gm_on_image(self, li: int, h: str):
+        """Une nouvelle image est prête : fondu, surbrillance, puis le focus revient aux choix."""
+        if not getattr(self, "_gm_on", False):
+            return
+        self._gm_wait_stop()
+        try:
+            rec = (self._game_gen_times or [{}])[-1]
+            if rec.get("ok") and rec.get("all_s"):
+                ema = getattr(self, "_gm_img_ema", 0) or float(rec["all_s"])
+                self._gm_img_ema = round(0.6 * ema + 0.4 * float(rec["all_s"]), 1)
+        except Exception:
+            pass
+        self._gm_show(li, h, animate=True)
+        self._gm_highlight()
+        if getattr(self, "_gm_lb", None) is None:
+            self.after(900, self._gm_focus_choices)
+
+    def _gm_focus_choices(self):
+        if not getattr(self, "_gm_on", False) or self.busy or self._gm_typing() or getattr(self, "_gm_lb", None) is not None:
+            return
+        try:
+            for w in self._gm_choice_btns():
+                w.focus_set()
+                return
+        except Exception:
+            pass
+
+    def _gm_after_turn(self):
+        if getattr(self, "_gm_on", False) and self.game and not self.busy and not getattr(self, "_game_pending", None) \
+                and not self._gm_typing():
+            self._game_set_choices(self.game.get("choices") or [])
+
+    def _gm_choice_btns(self) -> List[Any]:
+        out: List[Any] = []
+
+        def walk(w):
+            for c in w.winfo_children():
+                if isinstance(c, tk.Button) and re.match(r"^\s*✍?\s*[0-9A]\s*▸", str(c.cget("text"))):
+                    out.append(c)
+                walk(c)
+        try:
+            walk(self.game_choices)
+        except Exception:
+            pass
+        return out
+
+    def _gm_restyle_choices(self):
+        """Gros boutons de choix (touches 1-4 affichées), focus visible, Entrée = jouer le choix."""
+        if not getattr(self, "_gm_on", False):
+            return
+        G = GAME_COLORS
+        fam = self._game_fam()
+        fnt = ("Courier New", 12, "bold") if fam == "polar" else ("Georgia", 12, "bold") if fam == "legende" \
+            else ("Segoe UI", 12, "bold")
+        for b in self._gm_choice_btns():
+            try:
+                b.configure(font=fnt, highlightthickness=2, highlightcolor=G["amber"])
+                b.bind("<Return>", lambda e, x=b: (x.invoke(), "break")[1])
+                b.bind("<KP_Enter>", lambda e, x=b: (x.invoke(), "break")[1])
+                m = re.match(r"^\s*✍?\s*([0-9A])", str(b.cget("text")))
+                if m:
+                    self._tip(b, f"Touche {m.group(1)}  ·  ou clic")
+            except Exception:
+                pass
+
+    def _gm_stage_resize(self):
+        if not getattr(self, "_gm_on", False):
+            return
+        j = getattr(self, "_gm_rs_job", None)
+        if j:
+            try:
+                self.after_cancel(j)
+            except Exception:
+                pass
+
+        def go():
+            self._gm_rs_job = None
+            cv = self._gm_cv
+            sz = (cv.winfo_width(), cv.winfo_height())
+            if sz == getattr(self, "_gm_last_sz", None):
+                return
+            self._gm_last_sz = sz
+            if getattr(self, "_gm_waiting", False):
+                self._gm_wait_static()
+                return
+            cur = self._gm_cur or {}
+            if cur.get("h"):
+                self._gm_show(cur["li"], cur["h"], animate=False)
+            else:
+                self._gm_title_screen()
+        self._gm_rs_job = self.after(180, go)
+
+    def _gm_strip_draw(self):
+        s = getattr(self, "_gm_strip", None)
+        if s is None or not self.cfg.get("game_strip", True) or not getattr(self, "_gm_on", False):
+            return
+        from PIL import Image as _I
+        G = GAME_COLORS
+        imgs = self._gm_imgs()
+        s.delete("all")
+        x = 4
+        cur = (getattr(self, "_gm_cur", None) or {}).get("h")
+        for k, (li, h) in enumerate(imgs):
+            ph = self._gm_thumbs.get(h)
+            if ph is None:
+                src = self._game_gen_png(h)
+                if src is None:
+                    continue
+                th = src.copy()
+                th.thumbnail((80, 46), _I.LANCZOS)
+                try:
+                    ph = _ANSI.ImageTk.PhotoImage(th, master=s)
+                except Exception:
+                    continue
+                self._gm_thumbs[h] = ph
+            tg = f"t{k}"
+            s.create_image(x, 3, image=ph, anchor="nw", tags=(tg,))
+            w_, h_ = ph.width(), ph.height()
+            s.create_rectangle(x - 2, 1, x + w_ + 2, 3 + h_ + 2, outline=G["amber"] if h == cur else G["line"],
+                               width=3 if h == cur else 1, tags=(tg,))
+            s.tag_bind(tg, "<Button-1>", lambda e, i=k: self._gm_lightbox(i))
+            x += w_ + 7
+        if not imgs:
+            s.create_text(8, 26, text="🎞 La galerie de la partie se remplira à chaque image.", anchor="w",
+                          fill=G["dim"], font=("Segoe UI", 10, "italic"))
+        s.configure(scrollregion=(0, 0, max(x, s.winfo_width()), 52))
+        s.xview_moveto(1.0)
+
+    def _gm_save_cur(self, h: str = "", li: int = -1):
+        cur = self._gm_cur or {}
+        h = h or cur.get("h", "")
+        li = li if li >= 0 else cur.get("li", -1)
+        core = self._studio_core()
+        src = core.cache_png(h) if (core and h) else ""
+        if not src:
+            return self._game_flash("💾 Pas encore d'image à enregistrer.")
+        try:
+            d = os.path.join(os.path.expanduser("~"), "Pictures", "Padawan", "Jeux")
+            os.makedirs(d, exist_ok=True)
+            st = self.game or {}
+            turn = sum(1 for x in (st.get("log") or [])[:li + 1] if x.get("who") == "mj") if li >= 0 else st.get("turn", 0)
+            dst = os.path.join(d, f"{self._game_slug(st)}_tour{int(turn):02d}_{h[:6]}.png")
+            shutil.copy2(src, dst)
+            self._game_flash(f"💾 Image enregistrée : {dst}", GAME_COLORS["green"])
+            return dst
+        except Exception as e:
+            self._game_flash(f"💾 Enregistrement impossible : {e}")
+            return ""
+
+    def _gm_lightbox(self, idx: Optional[int] = None):
+        """Visionneuse plein écran : l'image en grand + le texte de la scène. Échap = fermer, ← → = naviguer."""
+        imgs = self._gm_imgs()
+        if not imgs:
+            return self._game_flash("⤢ Pas encore d'image dans cette partie.")
+        if idx is None:
+            cur = (self._gm_cur or {}).get("h")
+            idx = next((k for k, (_l, h) in enumerate(imgs) if h == cur), len(imgs) - 1)
+        idx = max(0, min(len(imgs) - 1, int(idx)))
+        G = GAME_COLORS
+        lb = getattr(self, "_gm_lb", None)
+        if lb is None:
+            lb = tk.Toplevel(self)
+            lb.configure(bg="#000000")
+            try:
+                lb.attributes("-fullscreen", True)
+                lb.attributes("-topmost", True)
+            except Exception:
+                lb.geometry(f"{self.winfo_screenwidth()}x{self.winfo_screenheight()}+0+0")
+            lb.title("Padawan — image")
+            cv = tk.Canvas(lb, bg="#000000", highlightthickness=0, bd=0, cursor="hand2")
+            cv.pack(side="top", fill="both", expand=True)
+            cap = tk.Label(lb, text="", bg="#000000", fg="#eeeeee", font=("Georgia", 14), justify="center",
+                           wraplength=max(600, self.winfo_screenwidth() - 260))
+            cap.pack(side="top", fill="x", padx=40, pady=(8, 4))
+            row = tk.Frame(lb, bg="#000000")
+            row.pack(side="top", pady=(2, 14))
+            for text, cmd, tip in (("◀", lambda: self._gm_lb_go(-1), "Image d'avant  ·  ←"),
+                                   ("💾 Enregistrer", lambda: self._gm_lb_save(), "Enregistrer cette image  ·  S"),
+                                   ("✕ Fermer", self._gm_lb_close, "Fermer  ·  Échap"),
+                                   ("▶", lambda: self._gm_lb_go(1), "Image d'après  ·  →")):
+                w = tk.Button(row, text=text, command=cmd, bg="#1b1b1b", fg="#f0f0f0", activebackground=G["amber"],
+                              activeforeground="#000000", relief="flat", bd=0, font=("Segoe UI", 13, "bold"),
+                              padx=16, pady=7, cursor="hand2")
+                w.pack(side="left", padx=6)
+                self._tip(w, tip)
+            for seq, fn in (("<Escape>", lambda e: self._gm_lb_close()), ("<Left>", lambda e: self._gm_lb_go(-1)),
+                            ("<Right>", lambda e: self._gm_lb_go(1)), ("<KeyPress-s>", lambda e: self._gm_lb_save()),
+                            ("<KeyPress-v>", lambda e: self._gm_lb_close()), ("<KeyPress-V>", lambda e: self._gm_lb_close())):
+                lb.bind(seq, lambda e, f=fn: (f(e), "break")[1])
+            cv.bind("<Button-1>", lambda e: self._gm_lb_close())
+            cv.bind("<Configure>", lambda e: self._gm_lb_resize(), add="+")
+            lb.protocol("WM_DELETE_WINDOW", self._gm_lb_close)
+            self._gm_lb, self._gm_lb_cv, self._gm_lb_cap = lb, cv, cap
+            lb.update_idletasks()
+        self._gm_lb_idx = idx
+        self._gm_lb_draw()
+        try:
+            lb.focus_force()
+        except Exception:
+            pass
+
+    def _gm_lb_draw(self):
+        lb = getattr(self, "_gm_lb", None)
+        if lb is None:
+            return
+        imgs = self._gm_imgs()
+        if not imgs:
+            return self._gm_lb_close()
+        k = max(0, min(len(imgs) - 1, getattr(self, "_gm_lb_idx", 0)))
+        li, h = imgs[k]
+        src = self._game_gen_png(h)
+        if src is None:
+            return
+        from PIL import Image as _I
+        cv = self._gm_lb_cv
+        try:
+            lb.update()
+        except Exception:
+            pass
+        W, H = cv.winfo_width(), cv.winfo_height()
+        if W < 400 or H < 300:  # fenêtre pas encore à sa taille : on prend l'écran (moins la légende)
+            W, H = lb.winfo_screenwidth(), max(300, lb.winfo_screenheight() - 190)
+        self._gm_lb_sz = (W, H)
+        r = src.width / float(src.height)
+        dw, dh = (W, int(W / r)) if W / r <= H else (int(H * r), H)
+        try:
+            self._gm_lb_ph = _ANSI.ImageTk.PhotoImage(src.resize((dw, dh), _I.LANCZOS), master=cv)
+        except Exception:
+            return
+        cv.delete("all")
+        cv.create_image(W // 2, H // 2, image=self._gm_lb_ph, anchor="center")
+        e = ((self.game or {}).get("log") or [])[li]
+        title = game_parse(e.get("text", "")).get("title") or ""
+        cv.create_text(16, 14, text=f"{k + 1} / {len(imgs)}", fill="#bbbbbb", anchor="nw", font=("Segoe UI", 11, "bold"))
+        self._gm_lb_cap.configure(text=(f"{title}\n" if title else "") + gm_caption(e.get("text", "")))
+
+    def _gm_lb_resize(self):
+        if getattr(self, "_gm_lb", None) is None:
+            return
+        j = getattr(self, "_gm_lb_job", None)
+        if j:
+            try:
+                self.after_cancel(j)
+            except Exception:
+                pass
+
+        def go():
+            self._gm_lb_job = None
+            cv = getattr(self, "_gm_lb_cv", None)
+            if getattr(self, "_gm_lb", None) is not None and cv is not None and \
+                    abs(cv.winfo_width() - getattr(self, "_gm_lb_sz", (0, 0))[0]) + abs(cv.winfo_height() - self._gm_lb_sz[1]) > 8:
+                self._gm_lb_draw()
+        self._gm_lb_job = self.after(120, go)
+
+    def _gm_lb_go(self, d: int):
+        self._gm_lb_idx = getattr(self, "_gm_lb_idx", 0) + d
+        n = len(self._gm_imgs())
+        self._gm_lb_idx = max(0, min(n - 1, self._gm_lb_idx))
+        self._gm_lb_draw()
+
+    def _gm_lb_save(self):
+        imgs = self._gm_imgs()
+        k = getattr(self, "_gm_lb_idx", 0)
+        if 0 <= k < len(imgs):
+            p = self._gm_save_cur(imgs[k][1], imgs[k][0])
+            if p and getattr(self, "_gm_lb", None) is not None:
+                self._gm_lb_cap.configure(text="💾 Enregistrée : " + p)
+
+    def _gm_lb_close(self):
+        lb = getattr(self, "_gm_lb", None)
+        self._gm_lb = None
+        if lb is not None:
+            try:
+                lb.destroy()
+            except Exception:
+                pass
+            if getattr(self, "_gm_on", False):
+                self.after(60, self._gm_focus_choices)
+
+    # ---- attente de l'image : animations par jeu (comme la version web), barre de progression, légendes
+    def _gm_est(self) -> float:
+        core = self._studio_core()
+        try:
+            if core is not None and not core.engine.alive():
+                return 80.0
+        except Exception:
+            pass
+        return float(getattr(self, "_gm_img_ema", 0) or 9.0)
+
+    def _gm_wait_start(self):
+        from PIL import Image as _I
+        self._gm_waiting = True
+        self._gm_wait_t0 = min([w.get("t0", time.time()) for w in self._game_gen_wait.values()] or [time.time()])
+        self._gm_wait_estv = self._gm_est()
+        cv = self._gm_cv
+        self._gm_wait_bg = None
+        cur = self._gm_cur or {}
+        src = self._game_gen_png(cur.get("h", "")) if cur.get("h") else None
+        if src is not None:
+            W, H, dw, dh = self._gm_fit(src)
+            pim = self._gm_prepare(src, dw, dh, fast=True)
+            dim = _I.blend(_I.new("RGB", pim.size, (0, 0, 0)), pim, 0.28)
+            if self._game_fam() == "polar":  # sépia du tirage précédent, comme dans la chambre noire
+                g = dim.convert("L")
+                dim = _I.merge("RGB", [g.point(lambda v: min(255, int(v * 1.08))), g.point(lambda v: int(v * 0.86)),
+                                       g.point(lambda v: int(v * 0.62))])
+            try:
+                self._gm_wait_bg = _ANSI.ImageTk.PhotoImage(dim, master=cv)
+            except Exception:
+                self._gm_wait_bg = None
+        self._gm_wait_static()
+        j = getattr(self, "_gm_wait_job", None)
+        if j:
+            try:
+                self.after_cancel(j)
+            except Exception:
+                pass
+        self._gm_wait_tick(0)
+
+    def _gm_wait_static(self):
+        cv = self._gm_cv
+        G = GAME_COLORS
+        cv.delete("all")
+        W, H = max(200, cv.winfo_width()), max(150, cv.winfo_height())
+        self._gm_wsz = (W, H)
+        if getattr(self, "_gm_wait_bg", None) is not None:
+            cv.create_image(W // 2, H // 2, image=self._gm_wait_bg, anchor="center")
+        fam = self._game_fam()
+        rnd = random.Random(7)
+        if fam == "fallout":  # lignes de balayage d'un vieux tube cathodique
+            for y in range(0, H, 4):
+                cv.create_line(0, y, W, y, fill="#07220f")
+        elif fam == "galaxie":
+            self._gm_stars = [(rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(0.05, 1.0)) for _ in range(110)]
+        elif fam == "polar":  # bac de développement sous la lampe rouge
+            m = int(min(W, H) * 0.12)
+            cv.create_rectangle(m, m, W - m, H - m, outline="#6b2a1a", width=6)
+            cv.create_oval(W // 2 - 70, -40, W // 2 + 70, 40, fill="#4a0b07", outline="")
+        cx, cy = W // 2, int(H * 0.72)
+        bw_ = min(460, int(W * 0.6))
+        cv.create_rectangle(cx - bw_ // 2, cy, cx + bw_ // 2, cy + 12, outline=G["line"], fill=G["panel"], tags=("pbar",))
+        cv.create_rectangle(cx - bw_ // 2 + 2, cy + 2, cx - bw_ // 2 + 2, cy + 10, outline="", fill=G["amber"],
+                            tags=("pfill",))
+        cv.create_text(cx, cy - 28, text="", fill=G["fg"], font=("Segoe UI", 15, "bold"), tags=("pcap",))
+        cv.create_text(cx, cy + 32, text="", fill=G["dim"], font=("Segoe UI", 11), tags=("peta",))
+        self._gm_pbar = (cx - bw_ // 2 + 2, cy + 2, bw_ - 4)
+
+    def _gm_wait_tick(self, k: int):
+        self._gm_wait_job = None
+        if not getattr(self, "_gm_on", False) or not getattr(self, "_gm_waiting", False):
+            return
+        if not self._game_gen_wait:  # fini (image prête ou ratée) : on remet la scène
+            self._gm_waiting = False
+            self.after(10, self._gm_stage_sync)
+            return
+        cv = self._gm_cv
+        G = GAME_COLORS
+        W, H = getattr(self, "_gm_wsz", (cv.winfo_width(), cv.winfo_height()))
+        fam = self._game_fam()
+        anim = bool(self.cfg.get("game_kenburns", True)) and bool(getattr(self, "_game_images_anim", True))
+        cv.delete("fx")
+        t = time.time()
+        if anim:
+            if fam == "fallout":  # neige statique + trait lumineux qui descend
+                for _ in range(140):
+                    x, y = random.randrange(W), random.randrange(H)
+                    c = random.choice(("#1f6b33", "#2fae52", "#0f3a1c", "#41ff6a"))
+                    cv.create_rectangle(x, y, x + 2, y + 1, outline="", fill=c, tags=("fx",))
+                y = int((t * 160) % (H + 60)) - 30
+                cv.create_rectangle(0, y, W, y + 10, outline="", fill="#164d26", stipple="gray50", tags=("fx",))
+            elif fam == "galaxie":  # saut en hyperespace : les étoiles filent depuis le centre
+                cx, cy = W / 2, H / 2
+                new = []
+                for (dx, dy, z) in getattr(self, "_gm_stars", []):
+                    z2 = z * 1.06 + 0.01
+                    if z2 > 1.6:
+                        dx, dy, z2 = random.uniform(-1, 1), random.uniform(-1, 1), 0.05
+                    x1, y1 = cx + dx * z * cx, cy + dy * z * cy
+                    x2, y2 = cx + dx * z2 * cx, cy + dy * z2 * cy
+                    cv.create_line(x1, y1, x2, y2, fill="#9ad7ff" if z2 > 0.8 else "#4d6bd8", width=2 if z2 > 1 else 1,
+                                   tags=("fx",))
+                    new.append((dx, dy, z2))
+                self._gm_stars = new
+            elif fam == "polar":  # la photo se développe : taches qui apparaissent, rides du liquide
+                prog = min(1.0, (t - self._gm_wait_t0) / max(1.0, self._gm_wait_estv))
+                m = int(min(W, H) * 0.12)
+                r_ = random.Random(int(self._gm_wait_t0))
+                for _ in range(int(10 + 60 * prog)):
+                    x, y = r_.randrange(m, max(m + 1, W - m)), r_.randrange(m, max(m + 1, H - m))
+                    s = r_.randrange(8, 40)
+                    cv.create_oval(x - s, y - s, x + s, y + s, outline="", fill=r_.choice(("#3a2a1a", "#5a3f27", "#2a1d12")),
+                                   stipple="gray25", tags=("fx",))
+                for i in range(3):
+                    rr = ((t * 50 + i * 60) % 180)
+                    cv.create_oval(W / 2 - rr * 2, H / 2 - rr, W / 2 + rr * 2, H / 2 + rr, outline="#7a4a2a", tags=("fx",))
+            elif fam == "legende":  # runes et encre
+                runes = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ"
+                cx, cy = W / 2, H * 0.42
+                R = min(W, H) * 0.28
+                for i in range(12):
+                    a = t * 0.6 + i * math.pi / 6
+                    on = (int(t * 3) + i) % 4 != 0
+                    cv.create_text(cx + R * math.cos(a), cy + R * math.sin(a) * 0.7, text=runes[(i + int(t)) % len(runes)],
+                                   fill="#8b1a2b" if on else "#b8924a", font=("Segoe UI Symbol", 22, "bold"), tags=("fx",))
+                rr = (t * 40) % 90
+                cv.create_oval(cx - rr, cy - rr * 0.6, cx + rr, cy + rr * 0.6, outline="#2b1b10", width=2, tags=("fx",))
+            else:  # BBS : image entrelacée qui arrive ligne par ligne
+                prog = min(1.0, (t - self._gm_wait_t0) / max(1.0, self._gm_wait_estv))
+                for yy in range(0, int(H * prog), 8):
+                    cv.create_line(0, yy, W, yy, fill=random.choice(("#10107a", "#2a2ab0", "#55ffff", "#ffff55")),
+                                   tags=("fx",))
+        cv.tag_raise("pbar")
+        cv.tag_raise("pfill")
+        el = t - self._gm_wait_t0
+        est = max(3.0, self._gm_wait_estv)
+        prog = min(0.96, el / est)
+        x0, y0, bw_ = getattr(self, "_gm_pbar", (0, 0, 0))
+        cv.coords("pfill", x0, y0, x0 + max(2, int(bw_ * prog)), y0 + 8)
+        caps = GM_WAIT_CAPS.get(fam, GM_WAIT_CAPS["_"])
+        stage = next(iter(self._game_gen_wait.values()), {}).get("stage", "")
+        cv.itemconfigure("pcap", text=caps[int(el / 3) % len(caps)])
+        left = int(round(est - el))
+        cv.itemconfigure("peta", text=(f"{stage} · " if stage else "") + (f"≈ {left} s" if left > 0 else "presque fini…"))
+        cv.tag_raise("pcap")
+        cv.tag_raise("peta")
+        self._gm_wait_job = self.after(70 if anim else 400, self._gm_wait_tick, k + 1)
+
+    def _gm_wait_stop(self):
+        self._gm_waiting = False
+        j = getattr(self, "_gm_wait_job", None)
+        if j:
+            try:
+                self.after_cancel(j)
+            except Exception:
+                pass
+        self._gm_wait_job = None
+
+    # ---- ambiance sonore (fichiers .wav synthétisés une fois dans le dossier privé, joués en boucle)
+    def _gm_amb_file(self, fam: str) -> str:
+        return os.path.join(PRIVATE_DIR, "sons", f"ambiance_{fam}_v{GM_AMB_VER}.wav")
+
+    def _gm_amb_start(self):
+        self._gm_amb_stop()
+        if not self.cfg.get("game_ambiance", True) or os.name != "nt" or not getattr(self, "_gm_on", False):
+            return
+        fam = {"comptoirs": "donjon"}.get(self._game_fam(), self._game_fam()) or "fallout"  # v42.0 : bruit de PC du BBS
+        self._gm_amb_seq = getattr(self, "_gm_amb_seq", 0) + 1
+        seq = self._gm_amb_seq
+
+        def run():
+            p = self._gm_amb_file(fam)
+            if not os.path.isfile(p) and not gm_synth_ambiance(fam, p):
+                return
+            if seq != getattr(self, "_gm_amb_seq", 0) or not getattr(self, "_gm_on", False) \
+                    or not self.cfg.get("game_ambiance", True):
+                return
+            try:
+                import winsound
+                winsound.PlaySound(p, winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_LOOP
+                                   | winsound.SND_NODEFAULT)
+            except Exception as e:
+                log(f"ambiance: {e}")
+        threading.Thread(target=run, daemon=True).start()
+
+    def _gm_amb_stop(self):
+        self._gm_amb_seq = getattr(self, "_gm_amb_seq", 0) + 1
+        if os.name == "nt":
+            try:
+                import winsound
+                winsound.PlaySound(None, 0)
+            except Exception:
+                pass
+
+    def _gm_toggle_amb(self):
+        on = not self.cfg.get("game_ambiance", True)
+        self.cfg["game_ambiance"] = on
+        try:
+            savej(CFG_FILE, self.cfg)
+        except Exception:
+            pass
+        if on:
+            self._gm_amb_start()
+            self._game_flash("🔊 Ambiance : " + GM_AMB_LABELS.get(self._game_fam(), "ambiance du jeu") + " (M = couper)",
+                             GAME_COLORS["dim"])
+        else:
+            self._gm_amb_stop()
+            self._game_flash("🔇 Ambiance coupée (M = remettre)", GAME_COLORS["dim"])
+        self._gm_paint_bar()
+
+    # ---- tâches de fond : Facteur et Archiveur passent en priorité « inférieure à la normale » pendant le jeu
+    def _gm_bg_pause(self):
+        if os.name != "nt" or not self.cfg.get("game_bg_throttle", True):
+            return
+
+        def run():
+            changed = []
+            for pid in gm_find_bg_pids():
+                if gm_priority(pid) == GM_PRIO_NORMAL and gm_priority(pid, GM_PRIO_BELOW) == GM_PRIO_BELOW:
+                    changed.append(pid)
+            if changed:
+                try:
+                    savej(GM_PRIO_FILE, {"pids": changed, "t": time.strftime("%Y-%m-%d %H:%M:%S")})
+                except Exception:
+                    pass
+                log(f"mode jeu : tâches de fond ralenties {changed}")
+            self._gm_bg_pids = changed
+        threading.Thread(target=run, daemon=True).start()
+
+    def _gm_bg_resume(self, sync: bool = False):
+        pids = list(getattr(self, "_gm_bg_pids", []) or [])
+        self._gm_bg_pids = []
+
+        def run():
+            for pid in pids:
+                if gm_priority(pid) == GM_PRIO_BELOW:
+                    gm_priority(pid, GM_PRIO_NORMAL)
+            gm_bg_resume_file()
+        if sync:
+            run()
+        else:
+            threading.Thread(target=run, daemon=True).start()
+
+    # ---- préchauffage silencieux (menu 🎮 Jouer / début de partie)
+    def _gm_prewarm(self, images: bool = False):
+        now = time.time()
+        if now - getattr(self, "_gm_warm_t", 0) < 240 and not images:
+            return
+        self._gm_warm_t = now
+        model = self._game_play_model()
+
+        def run():
+            t0 = time.time()
+            try:
+                requests.post(OLLAMA + "/api/generate", json={"model": model, "prompt": "", "keep_alive": GAME_KEEP_ALIVE,
+                                                             "options": {"num_ctx": int(gen_options()["num_ctx"])}},
+                              timeout=180)
+                log(f"mode jeu : {model} préchauffé en {time.time() - t0:.1f} s")
+            except Exception as e:
+                log(f"préchauffage {model}: {e}")
+            if images:
+                self._gm_prewarm_images()
+        threading.Thread(target=run, daemon=True).start()
+
+    def _gm_prewarm_images(self):
+        """Démarre le moteur d'images (127.0.0.1) et charge ses modèles avec une mini-image, pour que la 1re scène
+        arrive vite. Seulement si les images générées sont choisies et le moteur installé."""
+        if getattr(self, "_gm_img_warm", False):
+            return
+        try:
+            core = self._studio_core()
+            if core is None or not core.engine.ready_to_run() or not (self.game and self._game_gen_on(check_engine=False)):
+                return
+            self._gm_img_warm = True
+            t0 = time.time()
+            with core.gen_lock:
+                if not core.engine.alive():
+                    core.engine.start()
+                wf = core.engine.workflow("a quiet landscape", 1, 128, 128, 1, fast=bool(core.cfg.get("game_fast", True)))
+                core.engine.run(wf, timeout=240)
+            log(f"mode jeu : moteur d'images prêt en {time.time() - t0:.1f} s")
+        except Exception as e:
+            self._gm_img_warm = False
+            log(f"préchauffage images: {e}")
+
+    # ---- ⏸ Retour à Padawan / ▶ Reprendre la partie
+    def _gm_pause(self):
+        st = self.game
+        if not st:
+            return
+        if self.busy:  # le tour en cours ne compte pas : la partie reprend avant l'action
+            self.cancel_job()
+            try:
+                if st.get("log") and st["log"][-1].get("who") == "you":
+                    st["log"].pop()
+                    self._pl_restore(st)
+            except Exception:
+                pass
+        self.cfg["game_paused"] = st.get("pid", "")
+        self.cfg["game_paused_info"] = {"name": st.get("name", ""), "turn": int(st.get("turn", 0) or 0),
+                                        "t": time.strftime("%Y-%m-%d %H:%M")}
+        try:
+            savej(CFG_FILE, self.cfg)
+        except Exception:
+            pass
+        self.game_quit()
+        self._gm_show_resume()
+
+    def _gm_paused_ok(self) -> Optional[Dict[str, Any]]:
+        pid = self.cfg.get("game_paused") or ""
+        if not pid or self.game:
+            return None
+        p = self.prompts.get(pid)
+        if not p:
+            return None
+        auto = self._game_auto_path({"builtin": p.get("builtin", ""), "pid": pid})
+        if not os.path.isfile(auto):
+            return None
+        info = dict(self.cfg.get("game_paused_info") or {})
+        info.setdefault("name", p.get("name", ""))
+        info["pid"] = pid
+        return info
+
+    def _gm_show_resume(self):
+        info = self._gm_paused_ok()
+        b = getattr(self, "_gm_resume_btn", None)
+        if not info:
+            if b is not None:
+                try:
+                    b.pack_forget()
+                except Exception:
+                    pass
+            return
+        text = f"▶ Reprendre la partie — {info.get('name', '')[:40]}  (tour {info.get('turn', 0)})"
+        if b is None:
+            b = tk.Button(self._act_fr, text=text, command=self._gm_resume, bg=C["gold"], fg="#1a1408", relief="flat",
+                          font=("Segoe UI", 10, "bold"), padx=14, pady=3, cursor="hand2",
+                          activebackground="#e4c48a", activeforeground="#1a1408")
+            self._tip(b, "Reprend la partie exactement où tu l'as laissée (sauvegarde automatique), en Mode Jeu.\n"
+                         "Aussi dans le menu 🎮 Jouer.")
+            self._gm_resume_btn = b
+        b.configure(text=text)
+        if b.winfo_manager() != "pack":
+            first = next((w for w in self._act_fr.pack_slaves() if w.pack_info().get("side") == "left"), None)
+            if first is not None:
+                b.pack(side="left", padx=(2, 10), before=first)
+            else:
+                b.pack(side="left", padx=(2, 10))
+
+    def _gm_resume(self):
+        info = self._gm_paused_ok()
+        if not info:
+            self._gm_show_resume()
+            return self.say("sys", "🎮 Aucune partie en pause à reprendre — 🎮 Jouer pour en lancer une.")
+        self.game_start(info["pid"], ask=False)
+
     def _game_paint_header(self):
         st = self.game or {}
         meta = GAME_META.get(st.get("builtin", ""), {})
         t = meta.get("title") or str(st.get("name", "🎮")).lstrip("🎮🕵️🧙 ").upper()
         self.game_title.config(text=f"{self._gskin()['icon']} {t}   ·   TOUR {st.get('turn', 0)}")
+        self._gm_paint_bar()  # v41.9
 
     def _game_pause_for(self, what: str) -> None:
         """v41.2 : met le jeu sur pause (sauvegarde auto + retour au modèle d'avant) avant d'ouvrir un autre mode."""
@@ -12722,7 +14974,7 @@ class Padawan(tk.Tk):
             if kind == "fence":
                 if game_is_status(body):
                     if self._game_compact:  # petit écran : le statut complet est dans le Pip-Boy à droite
-                        self._game_w(" ▓▓ statut mis à jour → Pip-Boy à droite ▓▓\n\n", "check")
+                        self._game_w(" ▓▓ statut mis à jour → Pip-Boy à droite ▓▓\n\n", "check", "status")
                     else:
                         self._game_block(status or body, "status")
                 elif art and not art_done:
@@ -12740,7 +14992,7 @@ class Padawan(tk.Tk):
                     blk = [line] + [x for x in lines[i + 1:j] if x.strip()]
                     if len(blk) >= 3:
                         if self._game_compact:
-                            self._game_w(" ▓▓ statut mis à jour → Pip-Boy à droite ▓▓\n\n", "check")
+                            self._game_w(" ▓▓ statut mis à jour → Pip-Boy à droite ▓▓\n\n", "check", "status")
                         else:
                             self._game_block(status or "\n".join(blk), "status")
                         i = j
@@ -12847,6 +15099,10 @@ class Padawan(tk.Tk):
                                         animate=animate_last and ei == last_i, li=ei)
             elif who == "fx":
                 self._game_w(text + "\n\n", "check")
+            elif who == "term":  # v42.0 🛰 écran du terminal de traite
+                self._ce_block(text)
+            elif who == "avt":  # v43.0 🎲 faits du moteur d'aventure
+                self._av_block(text)
             elif who == "intro":
                 self._game_render_intro(intro_only=True, img_key=plan.get(ei, ""),
                                         animate=animate_last and ei == last_i)
@@ -12867,6 +15123,8 @@ class Padawan(tk.Tk):
             except Exception:
                 pass
         self.after(30, go)
+        if getattr(self, "_gm_on", False):  # v41.9
+            self.after(80, self._gm_stage_sync)
 
     def _game_click_choice(self, e):
         idx = self.game_txt.index(f"@{e.x},{e.y}")
@@ -12899,6 +15157,8 @@ class Padawan(tk.Tk):
                     self.split.winfo_width() - 20 if not getattr(self, "_game_ui_on", False) else 0)
         small = self.winfo_height() < 700 or getattr(self, "_game_compact", False)
         fs, py = (10, 3) if small else (11, 5)
+        if getattr(self, "_gm_on", False):  # v41.9 : gros boutons faciles à viser
+            fs, py = fs + 1, py - 1
         outer = tk.Frame(self.game_choices, bg=G["bg"])
         outer.pack(fill="x")
         cv = tk.Canvas(outer, bg=G["bg"], highlightthickness=0, bd=0, height=10)
@@ -12943,7 +15203,8 @@ class Padawan(tk.Tk):
             try:
                 req = grid.winfo_reqheight()
                 wh = self.game_wrap.winfo_height()
-                cap = max(90, int((wh if wh > 200 else self.winfo_height()) * (0.40 if small else 0.45)))
+                cap = max(90, int((wh if wh > 200 else self.winfo_height()) * (
+                    0.26 if getattr(self, "_gm_on", False) else 0.40 if small else 0.45)))
                 h = min(req, cap)
                 cv.configure(height=h, scrollregion=(0, 0, cv.winfo_width(), req))
                 if req > cap + 2:
@@ -12984,6 +15245,7 @@ class Padawan(tk.Tk):
             "✍ Écris ton action (✍ Autre action… ou la barre du bas) puis Entrée"
         self.game_hint.config(text=hint)
         self.after(30, fit)
+        self._gm_restyle_choices()  # v41.9
 
     def _game_other_open(self):
         """Champ bien visible pour une action libre (Entrée = envoyer, Échap = fermer)."""
@@ -13031,12 +15293,23 @@ class Padawan(tk.Tk):
             return
         if self.game.get("phase") == "intro":
             return self._game_send(text)
+        if self._game_fam() == "comptoirs":  # v42.0 🛰 « aller 12 », « vendre »… sinon simple dialogue raconté
+            return self._ce_free(text)
         if self._game_fam() == "legende":  # v41.6 : l'action libre est le cœur du jeu
             if self.busy:
                 return self._game_flash("Le maître du jeu écrit encore… attends la fin (Échap = annuler).")
             if (self.game.get("lg") or {}).get("combat"):
                 return self._lg_combat_act("tactique", tactic=text)
             return self._game_send(text + LG_FREE_ACTION, display=f"✍ {text}")
+        if self._game_fam() == "polar":  # v41.8 : « j'accuse X » = accusation finale (fenêtre de confirmation)
+            if self.busy:
+                return self._game_flash("Le maître du jeu écrit encore… attends la fin (Échap = annuler).")
+            s_ = pl_find_suspect((self.game.get("pl") or {}).get("case"), text)
+            if s_ and re.match(r"^\W*(j.accuse|accuser|j.arrete)\b", _fold(text).lower()):
+                return self.pl_accuse_dialog(s_["name"])
+            return self._game_send(text + PL_FREE_ACTION, display=f"✍ {text}")
+        if self._av_on():  # v43.0 🎲
+            return self._av_act(text, f"✍ {text}")
         self._game_send(text + GAME_FREE_ACTION, display=f"✍ {text}")
 
     def _game_key_ent(self, e):
@@ -13051,6 +15324,9 @@ class Padawan(tk.Tk):
         if f is self.ent or isinstance(f, (tk.Entry, ttk.Entry, tk.Spinbox, ttk.Combobox)) or (
                 isinstance(f, tk.Text) and f is not self.game_txt):
             return None
+        r = self._gm_key(e)  # v41.9 : V / I / G / M en Mode Jeu
+        if r:
+            return r
         if (e.char or "") in ("a", "A") and not (e.state & 0x4) and getattr(self, "_game_other_row", None) is not None:
             self._game_other_open()  # v41.3 : A = ✍ Autre action…
             return "break"
@@ -13093,8 +15369,14 @@ class Padawan(tk.Tk):
         self._game_beep("pick")
         if st.get("phase") == "intro":
             return self._game_intro_pick(n)
+        if self._game_fam() == "comptoirs" and self._ce_pick(n, ch[n]):  # v42.0 🛰 moteur de traite
+            return
         if self._game_fam() == "legende" and self._lg_pick(n, ch[n]):  # v41.6 : action de combat (dés de Padawan)
             return
+        if self._game_fam() == "polar" and self._pl_pick(n, ch[n]):  # v41.8 : interroger / confronter / accuser…
+            return
+        if self._av_on():  # v43.0 🎲 Padawan lance les dés avant que le modèle raconte
+            return self._av_act(ch[n], f"{n}. {ch[n]}")
         self._game_send(f"Je choisis {n}. {ch[n]}", display=f"{n}. {ch[n]}")
 
     # ---- création du personnage (locale, fiable)
@@ -13112,6 +15394,8 @@ class Padawan(tk.Tk):
                 self._gx_title_card()  # v41.5 : image-titre couleur
             elif self._game_fam() == "legende" and self._game_bank_hidden():
                 self._lg_title_card()  # v41.6 : enluminure couleur
+            elif self._game_fam() == "polar" and self._game_bank_hidden():
+                self._pl_title_card()  # v41.8 : image-titre film noir
         elif art:
             self._game_block(art, "art")
         for para in meta["intro"].split("\n"):
@@ -13140,6 +15424,10 @@ class Padawan(tk.Tk):
         st = self.game
         if self._game_fam() == "legende":  # v41.6 : feuille d'aventure tirée aux dés
             return self._lg_intro_pick(n, custom_text)
+        if self._game_fam() == "polar":  # v41.8 : carnet du détective aux dés + affaire tirée au sort
+            return self._pl_intro_pick(n, custom_text)
+        if self._game_fam() == "comptoirs":  # v42.0 🛰
+            return self._ce_intro_pick(n, custom_text)
         meta = GAME_META.get(st.get("builtin", ""), {})
         arch = meta.get("archetypes", [])
         if 1 <= n <= len(arch) and not custom_text:
@@ -13165,6 +15453,8 @@ class Padawan(tk.Tk):
             disp = "✍ " + desc.strip()[:120]
         st["phase"] = "play"
         st["choices"] = []
+        if self._av_on():  # v43.0 🎲 feuille du moteur dès la création
+            msg = self._av_begin(st, msg, meta)
         self._game_send(msg, display=disp)
 
     # ---- tours de jeu
@@ -13262,6 +15552,7 @@ class Padawan(tk.Tk):
         st = self.game
         if not st:
             return
+        self._av_restore(st)  # v43.0 🎲 le jet non raconté est annulé
         if not any(x.get("who") in ("you", "mj") for x in st.get("log") or []) and st.get("builtin") in GAME_META:
             # rien n'a encore été joué : retour au choix du personnage
             meta = GAME_META[st["builtin"]]
@@ -13300,18 +15591,22 @@ class Padawan(tk.Tk):
             return self._game_intro_pick(0, custom_text=text)
         if not self.ready or not self.model_ready:
             return self._game_queue(text, display, count)  # v39.8 : le choix part dès que le modèle est prêt
-        lg_on = GAME_ART_FAMILY.get(st.get("builtin", "")) == "legende"
-        dice = random.randint(1, 20) if (self._game_dice and not lg_on) else 0  # v41.6 : la Légende a ses propres dés
+        lg_on = GAME_ART_FAMILY.get(st.get("builtin", "")) in ("legende", "polar")  # v41.8 : le Polar a ses dés 2d6
+        dice = random.randint(1, 20) if (self._game_dice and not lg_on and self._game_fam() != "comptoirs"
+                                         and not self._av_on()) else 0  # v43.0 : le moteur d'aventure lance ses dés  # v41.6 : la Légende a ses propres dés
         st["_dice"] = dice
         user_core = text + game_dice_hint(dice)
         st["log"].append({"who": "you", "text": display or text})
         self._game_w(f"▶ {display or text}\n", "you")
         if dice:
             self._game_w(f"🎲 d20 lancé par Padawan : {dice}\n", "sys")
+        if self._av_on() and (st.get("_av_ev") or {}).get("roll"):  # v43.0 🎲 le jet, tout de suite
+            self._game_w(st["_av_ev"]["roll"] + "\n", "sys")
         lg_hint = ""
         if lg_on:
             try:
                 lg_hint = self._lg_turn_hint(st, text)  # épreuve, effets, quêtes, mémoire (avant le ⌛)
+                lg_hint += self._pl_turn_hint(st, text)  # v41.8 🕵 enquête (vide hors Polar)
             except Exception as e:
                 log(f"lg hint: {e}")
         self._game_set_choices([])
@@ -13336,11 +15631,15 @@ class Padawan(tk.Tk):
         try:
             p = self._game_override or self.prompts.get(st["pid"]) or {}
             system = self.router.system_prompt(override=p) if p else GAME_ADN_LINE
+            system += self._av_system(st)  # v43.0 : « tu », présent, français soigné (+ règles du moteur)
             first = [True]
             acc: List[str] = []
             stop = _GameStop(self._cancel)
+            t_start, t_first = time.time(), [0.0]
 
             def on_tok(t: str):
+                if not t_first[0]:
+                    t_first[0] = time.time() - t_start
                 acc.append(t)
                 if not stop.stop and "\n" in t and game_turn_complete("".join(acc)):
                     stop.stop = True  # scène complète : on n'attend pas une 2e scène inventée
@@ -13355,15 +15654,22 @@ class Padawan(tk.Tk):
                     T.see("end")
                 self.after0(ui)
 
+            mdl = model_id_from_label(self.mvar.get())
             ans = chat_stream(
-                model_id_from_label(self.mvar.get()), user, system=system, on_token=on_tok,
-                cancel=stop, history=hist, raw_system=True, options=dict(GAME_GEN_OPTIONS),
+                mdl, user + self._game_len_hint(), system=system, on_token=on_tok,
+                cancel=stop, history=hist, raw_system=True, options=self._game_gen_opts(), keep_alive=GAME_KEEP_ALIVE,
             )
+            tt = time.time() - t_start
+            rec = {"turn": int(st.get("turn", 0) or 0), "first_s": round(t_first[0], 2), "total_s": round(tt, 2),
+                   "chars": len(ans or ""), "len": self._game_len_key(), "model": mdl}
+            self._game_turn_times = (getattr(self, "_game_turn_times", []) + [rec])[-40:]
+            log(f"game turn: {rec}")
             self.after0(self._game_finish, st, ans, user_core, display, count)
         except Exception as e:
             self.after0(self._game_fail, st, str(e))
         finally:
             self.after0(self.lock, False, "● prêt")
+            self.after(60, self._gm_after_turn)  # v41.9 : « ✍ Autre action… » réapparaît une fois le tour fini
 
     def _game_fail(self, st, err: str):
         if st is not self.game:
@@ -13375,6 +15681,9 @@ class Padawan(tk.Tk):
         except Exception:
             pass
         T.configure(state="disabled")
+        self._pl_restore(st)  # v41.8
+        self._ce_restore(st)  # v42.0
+        self._av_restore(st)  # v43.0
         if st["log"] and st["log"][-1].get("who") == "you":
             st["log"].pop()
             self._game_rerender()  # v41.3 : plus de « ▶ action » fantôme d'un tour qui n'a pas eu lieu
@@ -13392,6 +15701,9 @@ class Padawan(tk.Tk):
             pass
         T.configure(state="disabled")
         if self._cancel.is_set() or not (ans or "").strip() or ans.startswith("⚠") or ans == "(annulé)":
+            self._pl_restore(st)  # v41.8 : l'enquête revient à l'état d'avant ce tour
+            self._ce_restore(st)  # v42.0 🛰
+            self._av_restore(st)  # v43.0 🎲
             if st["log"] and st["log"][-1].get("who") == "you":
                 st["log"].pop()
             self._game_rerender()
@@ -13399,9 +15711,16 @@ class Padawan(tk.Tk):
             return
         ans = game_strip_template(game_clean_reply(clean(ans)))
         ans = re.sub(r"^(\s*#{1,4}\s*)\**\s*Titre de (la )?sc[èe]ne\s*:\s*", r"\1", ans, flags=re.M | re.I)  # v41.6 : gabarit recopié
-        if GAME_ART_FAMILY.get(st.get("builtin", "")) == "legende":
+        if _AV is not None and st.get("builtin", "") in GAME_ART_FAMILY:  # v43.0 : filet anti-3e personne
             try:
-                ans = lg_clean_reply(ans)  # v41.7 : pas de feuille brute ni de rappels dans le récit
+                if st.get("builtin") in AV_DESK:
+                    ans = _AV.strip_status(ans)
+                ans = _AV.tu_filter(ans, self._av_hero(st))
+            except Exception as e:
+                log(f"av filtre: {e}")
+        if GAME_ART_FAMILY.get(st.get("builtin", "")) in ("legende", "polar"):
+            try:
+                ans = lg_clean_reply(ans, GAME_ART_FAMILY.get(st.get("builtin", "")))  # v41.7/v41.8 : pas de carnet brut
             except Exception as e:
                 log(f"lg clean: {e}")
         st["msgs"].append({"role": "user", "content": user_core})
@@ -13437,6 +15756,12 @@ class Padawan(tk.Tk):
                 st["quests"] = st["quests"][-20:]
         self._gx_after_turn(st, gx_before)  # v41.5 🚀 missions + effet de saut
         self._lg_after_turn(st)  # v41.6 📜 la feuille de Padawan fait foi (chiffres, quêtes, combat, voyage, mémoire)
+        self._pl_after_turn(st)  # v41.8 🕵 le carnet de Padawan fait foi (chiffres, quartier, témoins)
+        if self._game_fam() == "comptoirs":  # v42.0 🛰 le moteur de traite fait foi : rien n'est déduit du récit
+            self._ce_after_turn(st)
+            res = dict(res, gained=[], lost=[], stat_changes=[], notes=[])
+        if self._av_on():  # v43.0 🎲 la feuille du moteur fait foi (objets racontés ajoutés, chiffres du moteur)
+            res = dict(res, gained=self._av_after_turn(st, ans, g), lost=[], stat_changes=[], notes=[])
         fx = []
         gained_fx = [x for x in res["gained"] if x in (st.get("inv_new") or [])]  # v41.6 : sans le bric-à-brac retiré
         if gained_fx:
@@ -13446,8 +15771,11 @@ class Padawan(tk.Tk):
         fx += res["stat_changes"] + res["notes"]
         fx += st.pop("_gx_fx", [])  # v41.5 🚀 saut / mission / récompense
         fx += st.pop("_lg_fx", [])  # v41.6 📜
+        fx += st.pop("_pl_fx", [])  # v41.8 🕵
+        fx += st.pop("_ce_fx", [])  # v42.0 🛰 faits chiffrés du moteur de traite
+        fx += self._av_overlay(st)  # v43.0 🏅 écussons de Galaxie, Légende, Polar
         auto = False
-        if game_reply_incomplete(ans, g["choices"]):  # v41.1 : réponse coupée ou sans choix
+        if self._game_fam() != "comptoirs" and not self._av_on() and game_reply_incomplete(ans, g["choices"]):  # v41.1 : réponse coupée ou sans choix
             if not st.get("_autocont"):
                 st["_autocont"] = 1
                 auto = True
@@ -13458,6 +15786,18 @@ class Padawan(tk.Tk):
         else:
             st["_autocont"] = 0
         st["choices"] = g["choices"]
+        if self._game_fam() == "comptoirs":  # v42.0 🛰 les boutons viennent du moteur de traite
+            self._ce_sync(st)
+            g["choices"] = st["choices"]
+        if self._av_on():  # v43.0 🎲 choix du récit + boutons du moteur (attaquer, soigner, manger, journal)
+            self._av_sync(st)
+            g["choices"] = st["choices"]
+        elif _AV is not None and st.get("builtin", "") in GAME_ART_FAMILY and self._game_fam() != "comptoirs" and hasattr(_AV, "clean_choice"):
+            try:  # v43.1 ✍ choix propres partout : sans gras, sans faux impératif, sans mot inventé en tête
+                g["choices"] = [(n, _AV.clean_choice(lab) or lab) for n, lab in (g.get("choices") or [])]
+                st["choices"] = g["choices"]
+            except Exception as e:
+                log(f"av choix: {e}")
         if self._game_fam() == "galaxie":
             try:
                 self._gx_offer(st)  # v41.5 : mission proposée à la starbase (+ choix Accepter / Refuser)
@@ -13470,6 +15810,12 @@ class Padawan(tk.Tk):
                 fx += st.pop("_lg_fx", [])
             except Exception as e:
                 log(f"lg choices: {e}")
+        if self._game_fam() == "polar":
+            try:
+                self._pl_post_choices(st)  # v41.8 : interroger, confronter, fouiller, accuser
+                fx += st.pop("_pl_fx", [])
+            except Exception as e:
+                log(f"pl choices: {e}")
         start = self.game_txt.index("end-1c")
         ikey = ""
         if self._game_img_on():
@@ -13478,13 +15824,18 @@ class Padawan(tk.Tk):
             except Exception as e:
                 log(f"game_img_plan: {e}")
         li = len(st["log"]) - 1
-        if self._game_img_on() and self._game_gen_on():  # v41.3 : le modèle de jeu décide si la scène change
+        if self._game_img_on() and self._game_gen_on() and (
+                self._game_fam() != "comptoirs" or st.pop("_ce_img", False)):  # v41.3 / v42.0 : nouvelle scène de traite
             self._game_gen_request(st, li, ans)
         self._game_render_reply(ans, st["log"][-1].get("status", ""), img_key=ikey, animate=bool(ikey), li=li)
         if fx:
             line = self._gskin()["fx"] + " : " + " · ".join(fx)
             st["log"].append({"who": "fx", "text": line})
             self._game_w(line + "\n\n", "check")
+        if self._game_fam() == "comptoirs":  # v42.0 🛰 le terminal (monospace) sous le récit : les vrais chiffres
+            self._ce_term_show(st)
+        if self._av_on():  # v43.0 🎲 les faits du moteur sous le récit
+            self._av_term_show(st)
         self._game_scroll_to(start)
         self._game_update_pip()
         self._game_set_choices(g["choices"])
@@ -13565,6 +15916,26 @@ class Padawan(tk.Tk):
                 for f_ in lg_["faits"][-6:]:
                     P.insert("end", f" • {f_.get('t', '')}\n", "v")
             P.insert("end", f"\n🗺 Royaumes découverts : {len(lg_.get('seen') or [])}/{len(LEGENDE_REALMS)}  (F9)\n", "k")
+        if self._game_fam() == "polar" and st.get("pl"):  # v41.8 🕵
+            pl_ = st["pl"]
+            case_ = pl_.get("case") or {}
+            items_ = [c for c in case_.get("clues", []) if c.get("found")]
+            P.insert("end", f"\n📁 DOSSIER ({len(items_)})  F7\n", "h")
+            if not items_:
+                P.insert("end", " (vide — fouille, interroge, fais jaser le quartier)\n", "k")
+            for c in items_[-7:]:
+                P.insert("end", f" {_PL_ICON.get(c['kind'], '•')} {c['text'][:58]}\n", "cur" if c is items_[-1] else "v")
+            if case_.get("sus"):
+                P.insert("end", "\n🕵 SUSPECTS\n", "h")
+                for s_ in case_["sus"]:
+                    stt = (pl_.get("npc", {}).get(s_["name"]) or {}).get("status", "suspect")
+                    if case_.get("closed") and s_["name"] == case_.get("culprit"):
+                        stt = "COUPABLE"
+                    P.insert("end", f" • {s_['name']} — {stt}\n", "old" if stt == "blanchi" else (
+                        "cur" if stt in ("aveux", "COUPABLE", "arrêté") else "v"))
+            if pl_.get("rumeurs"):
+                P.insert("end", "\n📞 RUMEURS : " + ", ".join(pl_["rumeurs"][-4:]) + "\n", "k")
+            P.insert("end", f"\n🗺 Quartiers visités : {len(pl_.get('seen') or [])}/{len(POLAR_QUARTERS)}  (F9)\n", "k")
         if st.get("quests") and not lgf:
             P.insert("end", "\n📓 JOURNAL DE QUÊTES\n", "h")
             qs = st["quests"]
@@ -13581,6 +15952,346 @@ class Padawan(tk.Tk):
     def _game_fam(self) -> str:
         return GAME_ART_FAMILY.get((self.game or {}).get("builtin", ""), "")
 
+    # ══ v43.0 🎲 MOTEUR D'AVENTURE (Fallout, Donjon BBS) : Padawan lance les dés et tient la feuille ══════════
+    def _av_on(self) -> bool:
+        st = self.game or {}
+        return _AV is not None and st.get("builtin", "") in AV_DESK and st.get("phase") != "intro"
+
+    def _av_hero(self, st) -> str:
+        if (st.get("av") or {}).get("hero"):
+            return st["av"]["hero"]
+        try:
+            return _AV.status_dict(st.get("status", "")).get("NOM", "").strip()
+        except Exception:
+            return ""
+
+    def _av_system(self, st) -> str:
+        bi = (st or {}).get("builtin", "")
+        if _AV is None or bi not in GAME_ART_FAMILY:
+            return ""
+        try:
+            add = _AV.lang_rules(self._av_hero(st), bi)
+        except TypeError:
+            add = _AV.lang_rules(self._av_hero(st))
+        if bi in AV_DESK:
+            add = _AV.engine_rules() + add
+        return add
+
+    def _av_sheet(self, st) -> Dict[str, Any]:
+        if not st.get("av"):  # nouvelle partie… ou ancienne sauvegarde : on lit le Pip-Boy / la fiche actuels
+            st["av"] = _AV.new_sheet(st["builtin"], st.get("status", ""), self._av_hero(st), turn=int(st.get("turn") or 0))
+            st["_av_new"] = True
+            st["_av_llm"] = [lab for _n, lab in (st.get("choices") or [])][:4]
+        return st["av"]
+
+    def _av_begin(self, st, msg: str, meta: Dict[str, Any]) -> str:
+        """Création : la feuille du moteur part du statut de départ (archétype ou personnage libre)."""
+        bi = st["builtin"]
+        if not st.get("status") and meta.get("status0") and meta.get("archetypes"):
+            a = meta["archetypes"][0]
+            nm = (re.split(r"[,.;:(]", msg.split(":", 1)[-1].strip())[0].strip()[:30] or "Héros") if "propre personnage" in msg else a["name"]
+            st["status"] = meta["status0"].format(**dict(a, name=nm, label="Personnage libre",
+                                                         special=AV_DEFAULT_SPECIAL.get(bi, a.get("special", ""))))
+        m = re.search(r"SPECIAL\s*:\s*([^.]+)", msg) or re.search(r"\(([^)]*(?:FOR|INT|DEX)[^)]*)\)", msg)
+        st["av"] = _AV.new_sheet(bi, st.get("status", ""), special=m.group(1) if m else "")
+        st.pop("_av_new", None)
+        st["status"] = _AV.status_text(st["av"])
+        self._game_update_pip()
+        ev = _AV.start_event(st["av"])
+        st["_av_ev"] = ev
+        st["_av_snap"] = ""
+        return msg + "\n\n" + _AV.prompt_block(st["av"], ev, "")
+
+    def _av_act(self, text: str, disp: str):
+        st = self.game
+        if not st:
+            return
+        if self.busy:
+            return self._game_flash("Le maître du jeu écrit encore… attends la fin (Échap = annuler).")
+        if text.strip().startswith("🔄"):
+            return self.game_new()
+        av = self._av_sheet(st)
+        snap = json.dumps(av, ensure_ascii=False)
+        act = re.sub(r"^\s*\d+\.\s*", "", text).strip()
+        ev = _AV.resolve(av, act)
+        if st.pop("_av_new", False) and ev["kind"] != "journal":
+            ev["facts"].insert(0, _AV.start_event(av)["facts"][0])
+        if not ev["narrate"]:  # écran instantané (journal, objet utilisé) : pas besoin du modèle
+            st["log"].append({"who": "you", "text": disp})
+            self._game_w(f"▶ {disp}\n", "you")
+            body = "\n".join(_AV.facts_display(ev))
+            if body.strip():
+                st["log"].append({"who": "avt", "text": body})
+                self._av_block(body)
+            self._av_sync(st)
+            self._av_toast(ev)
+            try:
+                self.game_txt.see("end")
+            except Exception:
+                pass
+            self._game_update_pip()
+            self._game_set_choices(st["choices"])
+            self._game_paint_header()
+            self._game_autosave()
+            return
+        st["_av_ev"] = ev
+        st["_av_snap"] = snap
+        self._game_send(_AV.prompt_block(av, ev, act), display=disp)
+
+    def _av_sync(self, st) -> None:
+        av = st.get("av")
+        if not av or _AV is None:
+            return
+        st["status"] = _AV.status_text(av)
+        labs = _AV.merge_choices(av, st.get("_av_llm") or AV_FALLBACK)
+        st["choices"] = [(i, lab) for i, lab in enumerate(labs, 1)]
+        for e in reversed(st.get("log") or []):
+            if e.get("who") == "mj":
+                e["status"] = st["status"]
+                break
+
+    def _av_after_turn(self, st, ans: str, g: Dict[str, Any]) -> List[str]:
+        ev = st.pop("_av_ev", None) or {}
+        av = self._av_sheet(st)
+        st.pop("_av_new", None)
+        a = _AV.after_reply(av, ans, g.get("title", ""))
+        st["_av_llm"] = [lab for _n, lab in (g.get("choices") or [])][:4] or list(AV_FALLBACK)
+        st["_av_snap"] = ""
+        st["_av_last"] = ev
+        st["inv_new"] = a["gained"]
+        self._av_sync(st)
+        if st.get("log") and st["log"][-1].get("who") == "mj":
+            st["log"][-1]["status"] = st["status"]
+        self._av_toast(ev)
+        return a["gained"]
+
+    def _av_term_show(self, st) -> None:
+        ev = st.pop("_av_last", None) or {}
+        body = "\n".join(_AV.facts_display(ev)) if ev else ""
+        if body.strip():
+            st["log"].append({"who": "avt", "text": body})
+            self._av_block(body)
+
+    def _av_block(self, body: str) -> None:
+        for l in (body or "").split("\n"):
+            if not l.strip():
+                continue
+            tag = "title" if l.startswith(("📜", "🏆", "📖")) else ("sys" if l.startswith("🎲") else "check")
+            self._game_w(" " + l + "\n", tag)
+        self._game_w("\n", "narr")
+
+    def _av_toast(self, ev) -> None:
+        b = (ev or {}).get("badges") or []
+        if b:
+            self._game_flash("🏅 Écusson débloqué : " + " · ".join(b), GAME_COLORS.get("amber"))
+            self._game_beep("pick")
+
+    def _av_restore(self, st) -> None:
+        if not st or _AV is None:
+            return
+        snap = st.pop("_av_snap", "")
+        st.pop("_av_ev", None)
+        st.pop("_av_last", None)
+        if snap:
+            try:
+                st["av"] = json.loads(snap)
+                self._av_sync(st)
+            except Exception:
+                pass
+
+    def _av_overlay(self, st) -> List[str]:
+        if _AV is None or not st or st.get("builtin") not in ("galaxie_42", "legende_ecrit", "polar_1947"):
+            return []
+        try:
+            new = _AV.overlay_badges(st["builtin"], st)
+        except Exception as e:
+            log(f"av overlay: {e}")
+            return []
+        if new:
+            self._game_flash("🏅 Écusson : " + " · ".join(new), GAME_COLORS.get("amber"))
+        return ["🏅 " + x for x in new]
+
+    # ══ v42.0 🛰 COUREURS D'ÉTOILES : le moteur tient les chiffres, le modèle raconte ══════════════════════════
+    def _ce_sync(self, st) -> None:
+        ce = st.get("ce")
+        if not ce or _CE is None:
+            return
+        st["status"] = _CE.status_text(ce)
+        ch = _CE.choices(ce)
+        st["ce_codes"] = [c for c, _l in ch]
+        st["choices"] = [(i, lab) for i, (_c, lab) in enumerate(ch, 1)]
+        for e in reversed(st.get("log") or []):
+            if e.get("who") == "mj":
+                e["status"] = st["status"]
+                break
+
+    def _ce_block(self, body: str) -> None:
+        """Écran du terminal de traite : lignes repliées (rien n'est coupé), alertes en rouge, gains en vert, nouvelles en jaune."""
+        lines = [l for l in (body or "").replace("\t", "    ").split("\n")]
+        while lines and not lines[0].strip():
+            lines.pop(0)
+        while lines and not lines[-1].strip():
+            lines.pop()
+        if not lines:
+            return
+        for l in lines:
+            ex = ()
+            if re.search(r"ALERTE|DÉFAITE|COQUE À ZÉRO|RATÉ|EXPIRÉ|perdus", l):
+                ex = ("ceterm_bad",)
+            elif re.search(r"VICTOIRE|VENTE|LIVRÉ|ÉCUSSON|COLONIE|RÉUSSI|NOUVEAU VAISSEAU|Fuite réussie", l):
+                ex = ("ceterm_ok",)
+            elif re.search(r"📰|RUMEUR|CONTRAT SIGNÉ|◀ TOI|FIN DE LA SAISON|PALMARÈS|COMPTOIR DU|SCANNER", l):
+                ex = ("ceterm_hi",)
+            self._game_w(" " + l + "\n", "ceterm", *ex)
+        self._game_w("\n", "narr")
+
+    def _ce_term_show(self, st) -> None:
+        ev = st.pop("_ce_last_ev", None) or {}
+        body = "\n".join(ev.get("facts") or [])
+        if ev.get("kind") in ("move",) and st.get("ce"):
+            body += "\n" + _CE.scan_report(st["ce"]).split("\n", 1)[0] + " : " + ", ".join(
+                str(w) for w in _CE.sect(st["ce"], st["ce"]["sector"])["warps"])
+        if body.strip():
+            st["log"].append({"who": "term", "text": body})
+            self._ce_block(body)
+
+    def _ce_connect(self, lines, then, k: int = 0) -> None:
+        """Connexion modem (animation) avant le premier écran."""
+        if self.game is None:
+            return
+        if k >= len(lines):
+            return then()
+        txt, tag = lines[k]
+        self._game_w(txt + "\n", tag)
+        try:
+            self.game_txt.see("end")
+        except Exception:
+            pass
+        self._game_beep("pick") if k == len(lines) - 2 else None
+        self.after(420, lambda: self._ce_connect(lines, then, k + 1))
+
+    def _ce_intro_pick(self, n: int, custom_text: str = ""):
+        from tkinter import simpledialog
+        st = self.game
+        if _CE is None or st is None:
+            return
+        caps = _CE.CAPTAINS
+        prof = n if 1 <= n <= len(caps) and not custom_text else 1
+        dflt = caps[prof - 1]["name"] if (1 <= n <= len(caps) and not custom_text) else ((custom_text or "").strip()[:30] or "Marc")
+        name = dflt if custom_text else simpledialog.askstring("🛰 Coureurs d'étoiles", "Nom de ton coureur·euse d'étoiles :",
+                                                                 initialvalue=dflt, parent=self)
+        if name is None:
+            return
+        name = name.strip()[:30] or dflt
+        st["ce"] = _CE.new_game(random.randint(1, 10 ** 9), name, prof)
+        st["phase"] = "play"
+        st["choices"] = []
+        try:  # images générées en couleur (pas de banque pour ce jeu)
+            if getattr(self, "_game_images", True) and not getattr(self, "_game_images_gen", False):
+                self._game_set_img_mode("gen")
+        except Exception:
+            pass
+        ev = _CE.start_event(st["ce"])
+        disp = f"{n}. {caps[prof - 1]['label']} — {name}"
+        self._game_set_choices([])
+        lines = [("ATDT 1-418-555-1440 …", "sys"), ("iiiiiiiih — krrrrrrr — shhhhhhh …", "sys"),
+                 ("CONNECT 14400/ARQ/V42BIS", "check"),
+                 ("╔═══ COUREURS D'ÉTOILES BBS ═══╗  appelant #2002 · SysOp : Ti-Loup Bouchard", "title")]
+        self._ce_connect(lines, lambda: self._ce_run(ev, disp, ""))
+
+    def _ce_pick(self, n: int, label: str) -> bool:
+        st = self.game
+        ce = (st or {}).get("ce")
+        if _CE is None or not ce:
+            return False
+        codes = st.get("ce_codes") or []
+        if not 1 <= n <= len(codes):
+            return False
+        code = codes[n - 1]
+        if code == "new":
+            self.after(10, self.game_new)
+            return True
+        snap = json.dumps(ce, ensure_ascii=False)
+        ev = _CE.act(ce, code)
+        self._ce_run(ev, f"{n}. {label}", snap)
+        return True
+
+    def _ce_free(self, text: str):
+        st = self.game
+        ce = (st or {}).get("ce")
+        if _CE is None or not ce:
+            return self._game_send(text + GAME_FREE_ACTION, display=f"✍ {text}")
+        if self.busy:
+            return self._game_flash("Le narrateur écrit encore… attends la fin (Échap = annuler).")
+        code = _CE.parse_free(ce, text)
+        if code == "new":
+            return self.game_new()
+        snap = json.dumps(ce, ensure_ascii=False)
+        ev = _CE.act(ce, code) if code else _CE.talk_event(ce, text)
+        self._ce_run(ev, f"✍ {text}", snap)
+
+    def _ce_run(self, ev: Dict[str, Any], disp: str, snap: str = "") -> None:
+        st = self.game
+        if st is None:
+            return
+        ce = st["ce"]
+        st["_ce_snap"] = snap
+        st["_ce_last_ev"] = ev
+        if ev.get("narrate"):
+            st["_ce_ev"] = ev
+            st["_ce_fx"] = []
+            self._game_send(_CE.narrator_prompt(ce, ev, disp), display=disp)
+            return
+        # écran instantané du terminal (sans le modèle) : prix, scanner, palmarès, menus
+        st["log"].append({"who": "you", "text": disp})
+        self._game_w(f"▶ {disp}\n", "you")
+        self._ce_sync(st)
+        body = "\n".join(ev.get("facts") or [])
+        if body.strip():
+            st["log"].append({"who": "term", "text": body})
+            self._ce_block(body)
+        st.pop("_ce_last_ev", None)
+        st["_ce_snap"] = ""
+        try:
+            self.game_txt.see("end")
+        except Exception:
+            pass
+        self._game_update_pip()
+        self._game_set_choices(st["choices"])
+        self._game_paint_header()
+        self._game_autosave()
+
+    def _ce_after_turn(self, st) -> None:
+        ev = st.pop("_ce_ev", None) or {}
+        if not st.get("ce"):
+            return
+        self._ce_sync(st)
+        st["inv_new"] = []
+        st["_ce_snap"] = ""
+        if ev.get("img"):
+            li = len(st["log"]) - 1
+            bb = dict(st.get("_ce_briefs") or {})
+            bb[str(li)] = _CE.img_brief(st["ce"], ev)
+            st["_ce_briefs"] = {k: bb[k] for k in sorted(bb, key=int)[-3:]}
+            st["_ce_img"] = True
+        if ev.get("kind") == "new" and not ev.get("facts"):
+            return
+
+    def _ce_restore(self, st) -> None:
+        if not st or not self._game_fam() == "comptoirs":
+            return
+        snap = st.pop("_ce_snap", "")
+        st.pop("_ce_ev", None)
+        st.pop("_ce_fx", None)
+        st.pop("_ce_last_ev", None)
+        if snap:
+            try:
+                st["ce"] = json.loads(snap)
+            except Exception:
+                pass
+        self._ce_sync(st)
+        self.after(30, lambda: self._game_set_choices(st.get("choices") or []))
+
     def _gskin(self) -> Dict[str, str]:
         return GAME_SKIN.get(self._game_fam(), GAME_SKIN_DEFAULT)
 
@@ -13590,11 +16301,21 @@ class Padawan(tk.Tk):
         want = GAME_THEMES.get(fam) or GAME_THEMES["fallout"]
         cur = dict(GAME_COLORS)
         try:
-            self.game_txt.tag_configure("bold", foreground="#5a1622" if fam == "legende" else "#ffffff")  # v41.6
+            self.game_txt.tag_configure("bold", foreground={"legende": "#5a1622", "polar": "#f3e6c4"}.get(fam, "#ffffff"))
+        except Exception:
+            pass
+        try:  # v41.8 : machine à écrire pour le Polar, polices d'origine ailleurs
+            tw_ = fam == "polar"
+            F_ = "Courier New" if tw_ else ("Consolas" if fam == "comptoirs" else "Segoe UI")  # v42.0 : terminal BBS
+            T_ = self.game_txt
+            T_.configure(font=(F_, 12))
+            for tg_, f_ in (("narr", (F_, 12)), ("bold", (F_, 12, "bold")), ("choice", (F_, 12, "bold")),
+                            ("title", ("Courier New", 17, "bold") if tw_ else ("Consolas", 16, "bold"))):
+                T_.tag_configure(tg_, font=f_)
         except Exception:
             pass
         if all(cur.get(k) == v for k, v in want.items()):
-            self._gx_sky_show(fam in ("galaxie", "legende"))
+            self._gx_sky_show(fam in ("galaxie", "legende", "polar"))
             return
         mp = {str(cur[k]).lower(): want[k] for k in want if k in cur}
         GAME_COLORS.update(want)
@@ -13627,7 +16348,7 @@ class Padawan(tk.Tk):
                             T.tag_configure(tg, **{o: mp[v]})
         except Exception as e:
             log(f"game theme: {e}")
-        self._gx_sky_show(fam in ("galaxie", "legende"))
+        self._gx_sky_show(fam in ("galaxie", "legende", "polar"))
         try:
             self._game_draw_bars()
         except Exception:
@@ -13639,17 +16360,27 @@ class Padawan(tk.Tk):
         if cv is None:
             return
         try:
-            cv.configure(bg="#3b2415" if self._game_fam() == "legende" else "#03050f")  # v41.6 : torche sur bois sombre
+            cv.configure(bg={"legende": "#3b2415", "polar": "#14110d"}.get(self._game_fam(), "#03050f"))  # v41.6/v41.8
         except Exception:
             pass
         cb = (getattr(self, "game_btns", {}) or {}).get("chron")
         if cb is not None:
             try:
-                lgon = on and self._game_fam() == "legende"
+                lgon = on and self._game_fam() in ("legende", "polar")
                 if lgon and not cb.winfo_manager():
                     cb.pack(side="right", padx=2, before=self.game_btns["images"])
                 elif not lgon and cb.winfo_manager():
                     cb.pack_forget()
+            except Exception:
+                pass
+        db = (getattr(self, "game_btns", {}) or {}).get("dossier")
+        if db is not None:  # v41.8 📁 dossier : Polar seulement
+            try:
+                plon = on and self._game_fam() == "polar"
+                if plon and not db.winfo_manager():
+                    db.pack(side="right", padx=2, before=self.game_btns["images"])
+                elif not plon and db.winfo_manager():
+                    db.pack_forget()
             except Exception:
                 pass
         try:
@@ -13674,8 +16405,16 @@ class Padawan(tk.Tk):
 
     def _gx_sky_tick(self) -> None:
         cv = getattr(self, "gx_sky", None)
-        if cv is None or self._game_fam() not in ("galaxie", "legende") or not getattr(self, "_game_ui_on", False):
+        if cv is None or self._game_fam() not in ("galaxie", "legende", "polar") or not getattr(self, "_game_ui_on", False):
             self._gx_sky_on = False
+            return
+        if self._game_fam() == "polar":  # v41.8 🌃 rue de nuit : neige, lampadaire, néon, fumée
+            try:
+                if cv.winfo_ismapped() and self.state() not in ("iconic", "withdrawn"):
+                    self._pl_sky_draw(cv, max(60, cv.winfo_width()), max(20, cv.winfo_height()))
+            except Exception:
+                pass
+            self.after(110, self._gx_sky_tick)
             return
         if self._game_fam() == "legende":  # v41.6 🔥 torche + page qui tourne
             try:
@@ -15203,6 +17942,8 @@ class Padawan(tk.Tk):
     # ---- 📖 Chronique : la partie devient un livre illustré (HTML)
     def lg_chronicle(self, event=None, open_after: bool = True) -> Optional[str]:
         st = self.game
+        if st and self._game_fam() == "polar":  # v41.8 : dossier d'enquête
+            return self.pl_chronicle(event, open_after)
         if not st or self._game_fam() != "legende":
             return None
         try:
@@ -15228,11 +17969,1446 @@ class Padawan(tk.Tk):
                 pass
         return path
 
+    # ══ v41.8 🕵 POLAR — MONTRÉAL 1947 : enquête tenue par Padawan (solution cachée, dossier, interrogatoires, carte) ══
+    PL_Q = {q[0]: q for q in POLAR_QUARTERS}
+    PL_LAYOUT = ("▓▓ CARNET DU DÉTECTIVE ▓▓\nNOM: x | PROFIL: x\nSANTÉ: x | NERFS: x | PIASTRES: x | CIGARETTES: x\n"
+                 "FLAIR: x | BAGOU: x | MUSCLE: x | SANG-FROID: x | CONTACTS: x\nQUARTIER: x | LIEU: x\nAFFAIRE: x\n"
+                 "PISTE: x\nINVENTAIRE: x")
+
+    def _pl(self, st=None) -> Dict[str, Any]:
+        st = self.game if st is None else st
+        pl = st.setdefault("pl", {})
+        for k, v in (("seen", []), ("rumeurs", []), ("npc", {}), ("notes", []), ("faits", []), ("cmap", {}),
+                     ("fails", {}), ("used", [])):
+            pl.setdefault(k, v)
+        pl.setdefault("case", None)
+        if not pl.get("sheet"):  # ancienne partie (v40) : le carnet est repris du statut
+            d = game_status_dict(st.get("status", ""))[1]
+
+            def n_(k, dflt, scale=False):
+                v = _num(d.get(k, ""))
+                if not v:
+                    return dflt
+                x = v[0]
+                if scale and v[1] and v[1] > 10:
+                    x = int(round(x * 10.0 / v[1]))
+                return x
+            pl["sheet"] = {"sante": n_("SANTÉ", 10, True), "nerfs": n_("NERFS", 10, True), "argent": n_("PIASTRES", 12),
+                           "cig": n_("CIGARETTES", 10), "FLAIR": n_("FLAIR", 3), "BAGOU": n_("BAGOU", 2),
+                           "MUSCLE": n_("MUSCLE", 2), "SANG-FROID": n_("SANG-FROID", 2), "contacts": n_("CONTACTS", 2)}
+            pl["legacy"] = bool(st.get("turn"))
+        if pl.get("q") not in self.PL_Q:
+            pl["q"] = "La Main"
+        if pl["q"] not in pl["seen"]:
+            pl["seen"].append(pl["q"])
+        return pl
+
+    def _pl_fact(self, st, text: str) -> None:
+        pl = self._pl(st)
+        t = re.sub(r"\s+", " ", str(text)).strip()[:170]
+        if t and (not pl["faits"] or pl["faits"][-1].get("t") != t):
+            pl["faits"].append({"turn": st.get("turn", 0), "t": t})
+            pl["faits"] = pl["faits"][-40:]
+
+    def _pl_npc(self, st, name: str) -> Dict[str, Any]:
+        n = self._pl(st)["npc"].setdefault(name, {})
+        for k, v in (("said", []), ("facts", []), ("status", "suspect"), ("pressure", 0), ("met", 0)):
+            n.setdefault(k, v)
+        return n
+
+    def _pl_known(self, pl) -> set:
+        seen = set(pl.get("seen") or [])
+        known = set(seen) | set(pl.get("rumeurs") or [])
+        for a, b in POLAR_ROUTES:
+            if a in seen:
+                known.add(b)
+            if b in seen:
+                known.add(a)
+        case = pl.get("case") or {}
+        for s in case.get("sus", []):  # le client a donné les adresses des personnes à voir
+            known.add(s["q"])
+        if case.get("scene_q"):
+            known.add(case["scene_q"])
+        return known
+
+    def _pl_hops(self, a: str, b: str) -> int:
+        if a == b:
+            return 0
+        seen, front, n = {a}, [a], 0
+        while front and n < 8:
+            n += 1
+            nxt = []
+            for x in front:
+                for p, q in POLAR_ROUTES:
+                    for u, v in ((p, q), (q, p)):
+                        if u == x and v not in seen:
+                            if v == b:
+                                return n
+                            seen.add(v)
+                            nxt.append(v)
+            front = nxt
+        return 9
+
+    def _pl_sheet_to_status(self, st) -> None:
+        """Le carnet de Padawan fait foi : chiffres, quartier et affaire réécrits dans le bloc ▓▓."""
+        pl = self._pl(st)
+        sh = pl["sheet"]
+        title, d = game_status_dict(st.get("status", ""))
+        sh["sante"] = max(0, min(10, int(sh["sante"])))
+        sh["nerfs"] = max(0, min(10, int(sh["nerfs"])))
+        sh["argent"] = max(0, min(999, int(sh["argent"])))
+        sh["cig"] = max(0, min(40, int(sh["cig"])))
+        sh["contacts"] = max(0, min(6, int(sh["contacts"])))
+        for k in ("INDICES", "SUSPECTS", "ARGENT", "HP", "PV", "DOSSIER"):
+            d.pop(k, None)
+        d["SANTÉ"], d["NERFS"] = f"{sh['sante']}/10", f"{sh['nerfs']}/10"
+        d["PIASTRES"], d["CIGARETTES"] = str(sh["argent"]), str(sh["cig"])
+        for k in POLAR_SKILLS:
+            d[k] = str(sh[k])
+        d["CONTACTS"] = str(sh["contacts"])
+        d["QUARTIER"] = pl["q"]
+        case = pl.get("case")
+        if case:
+            d["AFFAIRE"] = case["title"] + (" — classée" if case.get("closed") else "")
+        d.setdefault("INVENTAIRE", "carnet")
+        st["status"] = game_status_text(title or "CARNET DU DÉTECTIVE", d, self.PL_LAYOUT)
+        if st.get("log") and st["log"][-1].get("who") == "mj":
+            st["log"][-1]["status"] = st["status"]
+
+    def _pl_test(self, st, skill: str, bonus: int = 0, why: str = "") -> Tuple[bool, int, List[int], int]:
+        pl = self._pl(st)
+        sh = pl["sheet"]
+        r = self._lg_d6(2)
+        sk = int(sh.get(skill, 2))
+        mal = -1 if sh["nerfs"] <= 3 else 0
+        tot = sum(r) + sk + bonus + mal
+        ok = tot >= POLAR_TEST_MIN
+        line = (f"🎲 Épreuve de {skill} (2d6 + {sk}" + (f" {bonus:+d}" if bonus else "") + (" −1 nerfs" if mal else "")
+                + f") : {r[0]}+{r[1]} → {tot} {'≥' if ok else '<'} {POLAR_TEST_MIN} → {'RÉUSSITE' if ok else 'ÉCHEC'}")
+        st.setdefault("_pl_fxlog", []).append(line)
+        self._game_w(line + "\n", "check")
+        st["_pl_dice"] = (skill, list(r), sk + bonus + mal, tot, ok)
+        return ok, tot, r, sk + bonus + mal
+
+    def _pl_intro_pick(self, n: int, custom_text: str = ""):
+        from tkinter import simpledialog
+        st = self.game
+        meta = GAME_META.get(st.get("builtin", ""), {})
+        arch = meta.get("archetypes", [])
+        extra = ""
+        if 1 <= n <= len(arch) and not custom_text:
+            a = dict(arch[n - 1])
+            name = simpledialog.askstring("🕵 " + a["label"], f"Nom de ton détective ({a['label']}) :",
+                                          initialvalue=a["name"], parent=self)
+            if name is None:
+                return
+            name = name.strip()[:40] or a["name"]
+            disp = f"{n}. {a['label']} — {name}"
+        else:
+            desc = custom_text or simpledialog.askstring(
+                "🕵 " + meta.get("custom", "Mon détective"), "Décris ton détective (nom, métier, style, forces, faiblesses…) :",
+                parent=self)
+            if not desc or not desc.strip():
+                return
+            desc = desc.strip()[:400]
+            name = re.split(r"[,.;:(]", desc)[0].strip()[:30] or "Détective"
+            a = {"label": "Détective libre", "inv": "carnet, briquet, imperméable", "sk": {}, "contacts": 2, "argent": 10}
+            disp = "✍ " + desc[:120]
+            extra = " Mon détective tel que je le décris : " + desc + "."
+        r = {k: self._lg_d6(1)[0] for k in POLAR_SKILLS}
+        base, sk = {}, {}
+        for k in POLAR_SKILLS:  # profil + coup de pouce des dés (un 6 = +1) ; détective libre : tout aux dés
+            base[k] = int(a["sk"][k]) if a.get("sk") else 1 + (r[k] + 1) // 2
+            sk[k] = max(1, min(5, base[k] + (1 if (a.get("sk") and r[k] == 6) else 0)))
+        rc = self._lg_d6(1)[0]
+        argent = int(a.get("argent", 10)) + rc
+        pl = self._pl(st)
+        case = pl_case_new()
+        pl.update(sheet=dict(sante=10, nerfs=10, argent=argent, cig=10, contacts=int(a.get("contacts", 2)), **sk),
+                  q="La Main", seen=["La Main"], rumeurs=[], npc={}, notes=[], faits=[], cmap={}, fails={}, used=[],
+                  case=case, legacy=False, hero=name)
+        people = "; ".join(f"{s['name']} ({s['role']}, {s['q']})" for s in case["sus"])
+        fmt = dict(a, name=name, FLAIR=sk["FLAIR"], BAGOU=sk["BAGOU"], MUSCLE=sk["MUSCLE"], SF=sk["SANG-FROID"],
+                   argent=argent, case=case["title"], client=case["client"], victim=case["victim"], hook=case["hook"],
+                   people=people)
+        msg = meta["start"].format(**fmt) + extra
+        st["status"] = meta["status0"].format(**fmt)
+        self._pl_fact(st, f"{name} ({a['label']}) accepte l'affaire « {case['title']} » : {case['victim']}.")
+        st["phase"] = "play"
+        st["choices"] = []
+        self._pl_sheet_to_status(st)
+        self._game_update_pip()
+        groups = [(k, [r[k]], base[k] if a.get("sk") else 1, sk[k]) for k in POLAR_SKILLS] + \
+            [("PIASTRES", [rc], int(a.get("argent", 10)), argent)]
+        line = "🎲 Les dés écrivent ton carnet : " + " · ".join(f"{g[0]} {g[3]}" for g in groups)
+        st["log"].append({"who": "sys", "text": line})
+        self._game_w(line + "\n", "check")
+        self._pl_dice_show("Les dés écrivent ton carnet", groups, f"{name} — {a['label']}",
+                           then=lambda: self._game_send(msg, display=disp))
+
+    # ---- action du tour : que fait le détective ?
+    def _pl_parse_act(self, st, text: str):
+        pl = self._pl(st)
+        act = st.pop("_pl_act", None)
+        if act:
+            return tuple(act)
+        case = pl.get("case")
+        fy = _fold(text).lower()
+        s = pl_find_suspect(case, text)
+        name = s["name"] if s else ""
+        if name and re.search(r"confront|\bmontre|brandi|sous le nez|\bpreuve", fy):
+            return ("confront", name, "")
+        if name and re.search(r"pression|menac|secou|intimid|\bbluff|coince|cuisin|bouscul", fy):
+            return ("press", name)
+        if name and re.search(r"interrog|question|demande|\bparl|jase|interpell|\baborde|discut|\bvoir\b|rencontr", fy):
+            return ("ask", name)
+        if re.search(r"\bfouill|\bexamin|inspect|\bcherch|regarde de pres|\bramass|\banalys|passe au peigne", fy):
+            return ("search",)
+        if re.search(r"\bappel|telephon|\bcontact|\bindic", fy) and not name:
+            return ("contact",)
+        if re.search(r"temoin|voisin|gens du coin|faire jaser|fais jaser|barman|portier|serveu", fy):
+            return ("canvass",)
+        return ("free",)
+
+    def _pl_free_skill(self, text: str) -> str:
+        fy = _fold(text).lower()
+        if re.search(r"frapp|\bforce|enfonc|\bcour[st]?\b|saut|grimp|\bcogn|poing|\btire\b|degain|lutte|arrach", fy):
+            return "MUSCLE"
+        if re.search(r"\bbluff|\bment|discret|\bfil(e|er)\b|\bsui[st]\b|\bcach|fauss|deguis|faufil|crochet", fy):
+            return "SANG-FROID"
+        if re.search(r"convain|charm|negoci|seduit|flatt|\bparl|baratin", fy):
+            return "BAGOU"
+        return "FLAIR"
+
+    def _pl_effects(self, st, text: str) -> Tuple[str, int]:
+        """Cigarette, pot-de-vin : effets appliqués par Padawan avant l'épreuve (retourne texte + bonus)."""
+        pl = self._pl(st)
+        sh = pl["sheet"]
+        fy = _fold(text).lower()
+        out, bonus = [], 0
+        if re.search(r"(offre|tend|propose|donne)s? (une |un )?(cigarette|clope)", fy) and sh["cig"] > 0:
+            sh["cig"] -= 1
+            bonus += 1
+            out.append("tu offres une cigarette : CIGARETTES −1, +1 à l'épreuve")
+        elif re.search(r"\b(fume|allume|grille)s? (une )?(cigarette|clope)|\bje fume\b", fy) and sh["cig"] > 0:
+            sh["cig"] -= 1
+            sh["nerfs"] = min(10, sh["nerfs"] + 1)
+            out.append("tu grilles une cigarette : CIGARETTES −1, NERFS +1")
+        if re.search(r"pot.de.vin|graiss|soudoi|glisse (un|deux|cinq) (piastre|dollar|billet)|achete son silence", fy):
+            if sh["argent"] >= 2:
+                sh["argent"] -= 2
+                bonus += 2
+                out.append("tu glisses deux piastres : PIASTRES −2, +2 à l'épreuve")
+            else:
+                out.append("tu voudrais graisser une patte, mais tes poches sont vides")
+        if out:
+            line = "🚬 " + " · ".join(out)
+            st.setdefault("_pl_fxlog", []).append(line)
+            self._game_w(line + "\n", "check")
+        return ("\n[EFFET appliqué par Padawan : " + " ; ".join(out) + ". Raconte-le.]") if out else "", bonus
+
+    def _pl_reveal(self, st, c: Dict[str, Any]) -> None:
+        pl = self._pl(st)
+        c["found"], c["turn"], c["li"] = True, int(st.get("turn", 0)) + 1, -2  # -2 = image du tour (fixée après la réponse)
+        st.setdefault("_pl_fx", []).append(f"📁 Au dossier : {_PL_ICON.get(c['kind'], '•')} {c['text'][:70]}")
+        self._pl_fact(st, f"Indice trouvé ({c['q']}) : {c['text']}")
+        if c["q"] in pl["rumeurs"] and not self._pl_hidden(pl.get("case"), c["q"], ("objet", "document", "arme", "témoignage")):
+            pl["rumeurs"].remove(c["q"])
+
+    def _pl_hidden(self, case, q: str = "", kinds=None) -> List[Dict[str, Any]]:
+        return [c for c in (case or {}).get("clues", []) if not c["found"] and (not q or c["q"] == q)
+                and (kinds is None or c["kind"] in kinds)]
+
+    def _pl_turn_hint(self, st, text: str) -> str:
+        """Indices du tour pour le MJ (jamais montrés, jamais gardés) : épreuve, indice, interrogatoire, dossier, affaire."""
+        if GAME_ART_FAMILY.get(st.get("builtin", "")) != "polar":
+            return ""
+        pl = self._pl(st)
+        st["_pl_snap"] = json.loads(json.dumps(pl, ensure_ascii=False))  # tour annulé → enquête restaurée
+        st["_pl_prev"] = st.get("status", "")
+        st.pop("_pl_talk", None)
+        st.pop("_pl_fxlog", None)
+        sh = pl["sheet"]
+        case = pl.get("case")
+        if text.lstrip().startswith(("Je vais ", "J'accuse", "(Hors jeu", "(suite", "Nouvelle affaire")) or \
+                text.lstrip().startswith(GAME_FOLLOWUP[:20]):
+            st.pop("_pl_act", None)
+            return self._pl_context(st)
+        out, bonus = self._pl_effects(st, text)
+        act = self._pl_parse_act(st, text)
+        kind = act[0]
+        q = pl["q"]
+        if case and not case.get("closed"):
+            if kind == "search":
+                ok, tot, r, mod = self._pl_test(st, "FLAIR", bonus)
+                hid = self._pl_hidden(case, q, ("objet", "document", "arme"))
+                fails = int(pl["fails"].get(q, 0))
+                if hid and (ok or fails >= 2):
+                    hid.sort(key=lambda c: (not c.get("true"), c["kind"] != "objet"))
+                    c = hid[0]
+                    self._pl_reveal(st, c)
+                    pl["fails"][q] = 0
+                    out += (f"\n[FOUILLE {'réussie' if ok else 'obstinée (enfin !)'} — INDICE TROUVÉ par le détective : "
+                            f"{c['text']}" + (f", {c['place']}" if c.get("place") else "") +
+                            ". Décris la découverte avec précision, comme un objet réel et concret (Padawan l'a mis au "
+                            "dossier). Ne conclus PAS à la place du détective et ne nomme pas de coupable.]")
+                elif hid:
+                    pl["fails"][q] = fails + 1
+                    out += ("\n[FOUILLE ratée : le détective ne trouve rien de concret cette fois (dérangé, trop sombre, "
+                            "quelqu'un arrive). Laisse sentir qu'il reste peut-être quelque chose à trouver ici.]")
+                else:
+                    out += self._pl_tip(st, ("objet", "document", "arme", "témoignage"),
+                                        "\n[FOUILLE : il n'y a plus rien de décisif à trouver ici. Décris l'ambiance et un "
+                                        "détail sans importance{tip}. Aucune nouvelle preuve.]",
+                                        " ; un détail laisse penser que la piste mène vers {q}")
+            elif kind == "canvass":
+                ok, tot, r, mod = self._pl_test(st, "BAGOU", bonus)
+                hid = self._pl_hidden(case, q, ("témoignage",))
+                fails = int(pl["fails"].get("t:" + q, 0))
+                if hid and (ok or fails >= 2):
+                    c = hid[0]
+                    self._pl_reveal(st, c)
+                    pl["fails"]["t:" + q] = 0
+                    out += (f"\n[TÉMOINS du coin : un témoin finit par parler — TÉMOIGNAGE TROUVÉ : {c['text']}. "
+                            "Fais-le dire par ce témoin (barman, portier, agent, voisine…) dans un vrai dialogue entre « ». "
+                            "Ne nomme aucun coupable.]")
+                elif hid:
+                    pl["fails"]["t:" + q] = fails + 1
+                    out += "\n[TÉMOINS : personne ne veut parler aujourd'hui (peur, méfiance). Un regard fuyant laisse espérer mieux.]"
+                else:
+                    out += self._pl_tip(st, ("témoignage", "objet", "document", "arme"),
+                                        "\n[TÉMOINS : les gens du coin n'ont rien vu d'important{tip}.]",
+                                        " ; quelqu'un conseille d'aller voir du côté de {q}")
+            elif kind == "contact":
+                if sh["contacts"] <= 0:
+                    out += "\n[CONTACT : le détective n'a plus personne à appeler (CONTACTS 0) ; ses indicateurs ne répondent plus.]"
+                else:
+                    sh["contacts"] -= 1
+                    hid = self._pl_hidden(case, "", ("objet", "document", "arme", "témoignage"))
+                    hid.sort(key=lambda c: (not c.get("true"), c["q"] in pl["rumeurs"], random.random()))
+                    if hid:
+                        c = hid[0]
+                        if c["q"] not in pl["rumeurs"]:
+                            pl["rumeurs"].append(c["q"])
+                        what = {"objet": "un objet oublié", "document": "des papiers compromettants",
+                                "arme": "l'arme du crime", "témoignage": "un témoin qui a vu quelque chose"}[c["kind"]]
+                        rum = f"il y aurait {what} du côté de {c['q']}"
+                    else:
+                        rum = "rien de neuf : tout ce qui traîne en ville est déjà dans ton dossier"
+                    pl["notes"].append(f"Rumeur (indicateur) : {rum}.")
+                    st.setdefault("_pl_fx", []).append(f"📞 Indicateur : {rum} (CONTACTS −1)")
+                    out += (f"\n[CONTACT : le détective appelle un de ses indicateurs d'une cabine téléphonique. "
+                            f"L'indicateur souffle : « {rum} ». CONTACTS −1. Fais vivre cet appel en quelques répliques.]")
+            elif kind in ("ask", "press", "confront"):
+                out += self._pl_interro(st, act, bonus)
+            else:
+                skill = self._pl_free_skill(text)
+                ok, tot, r, mod = self._pl_test(st, skill, bonus)
+                out += (f"\n[ÉPREUVE DE {skill} lancée par Padawan : 2d6 + {mod} = {tot} → {'RÉUSSITE' if ok else 'ÉCHEC'}. "
+                        "Ne l'utilise QUE si l'action est risquée ; un échec a une conséquence (coup, perte, temps, "
+                        "méfiance) mais ne donne jamais de preuve décisive.]")
+        return out + self._pl_context(st)
+
+    def _pl_tip(self, st, kinds, tmpl: str, tip_t: str) -> str:
+        pl = self._pl(st)
+        other = [c for c in self._pl_hidden(pl.get("case"), "", kinds) if c["q"] != pl["q"]]
+        tip = other[0]["q"] if other else ""
+        if tip and tip not in pl["rumeurs"]:
+            pl["rumeurs"].append(tip)
+        return tmpl.replace("{tip}", tip_t.replace("{q}", tip) if tip else "")
+
+    def _pl_interro(self, st, act, bonus: int) -> str:
+        pl = self._pl(st)
+        case = pl["case"]
+        s = next((x for x in case["sus"] if x["name"] == act[1]), None)
+        if not s:
+            return ""
+        n = self._pl_npc(st, s["name"])
+        n["met"] = int(n.get("met", 0)) + 1
+        st["_pl_talk"] = s["name"]
+        cul = s["name"] == case["culprit"]
+        out = (f"\n[INTERROGATOIRE de {s['name']} ({s['role']}). Ce qu'il/elle prétend : {s['alibi']}. "
+               + (f"Déjà dit au détective (reste cohérent) : {' / '.join(n['said'][-4:])}. " if n["said"] else "")
+               + (f"Faits déjà admis : {' ; '.join(n['facts'][-4:])}. " if n["facts"] else ""))
+        if act[0] == "ask":
+            ok, tot, r, mod = self._pl_test(st, "BAGOU", bonus)
+            if ok:
+                n["ok"] = 1
+                know = f"Il/elle livre ce qu'il/elle sait : « {s['knows']} »."
+                if s["knows"] not in n["facts"]:
+                    n["facts"].append(s["knows"])
+                    pl["notes"].append(f"{s['name']} dit : {s['knows']}.")
+                if not cul:
+                    al = next((c for c in case["clues"] if c.get("alibi") and c["who"] == s["name"]), None)
+                    if al and not al["found"]:
+                        self._pl_reveal(st, al)
+                        n["status"] = "blanchi"
+                        st.setdefault("_pl_fx", []).append(f"✅ {s['name']} : alibi vérifié")
+                        know += f" Pressé(e) de questions, il/elle donne son VRAI emploi du temps : {s['true_alibi']}."
+                    out += "RÉUSSITE de BAGOU. " + know + " Ce personnage n'est pas le coupable, mais peut cacher un secret gênant.]"
+                else:
+                    out += ("RÉUSSITE de BAGOU. " + know + " Attention : ce personnage MENT sur son emploi du temps, "
+                            "garde son alibi, montre un petit signe de nervosité (tic, cigarette, regard), et ne passe JAMAIS "
+                            "aux aveux sans preuves. Ne révèle pas qu'il/elle est coupable.]")
+            else:
+                out += "ÉCHEC de BAGOU : il/elle se ferme, répète son alibi et met fin à la conversation, poliment ou pas.]"
+        elif act[0] == "press":
+            ok, tot, r, mod = self._pl_test(st, "SANG-FROID", bonus)
+            if ok:
+                if s["secret"] not in n["facts"]:
+                    n["facts"].append(s["secret"])
+                    pl["notes"].append(f"Secret de {s['name']} : {s['secret']}.")
+                if n["status"] == "suspect":
+                    n["status"] = "hostile"
+                out += (f"RÉUSSITE sous la pression : il/elle craque sur un point et lâche son SECRET : {s['secret']}. "
+                        + ("Ce n'est PAS un aveu du crime : il/elle nie toujours le meurtre.]" if cul else
+                           "Ce secret explique son comportement, pas le crime.]"))
+            else:
+                pl["sheet"]["nerfs"] = max(0, pl["sheet"]["nerfs"] - 1)
+                out += ("ÉCHEC : il/elle te rit au nez et menace d'appeler ses amis ou la police ; le détective perd 1 NERFS. "
+                        "Aucune information.]")
+        else:  # confront : la preuve parle, pas de dé
+            cid = act[2] if len(act) > 2 else ""
+            found = [c for c in case["clues"] if c["found"] and not c.get("alibi")]
+            c = next((x for x in found if x["id"] == cid), None)
+            if c is None:
+                mine = [x for x in found if x["who"] == s["name"]]
+                c = (mine or found or [None])[-1]
+            if c is None:
+                return out + "Le détective n'a encore AUCUNE preuve à lui mettre sous le nez : il/elle s'en moque.]"
+            used = pl.setdefault("used", [])
+            key = s["name"] + ":" + c["id"]
+            if key not in used:
+                used.append(key)
+            st.setdefault("_pl_fx", []).append(f"📁 Confrontation : {s.get('short') or s['name']} ← {c['text'][:50]}")
+            if c["who"] == s["name"] and c.get("true"):
+                n.setdefault("hits", [])
+                if c["id"] not in n["hits"]:
+                    n["hits"].append(c["id"])
+                n["pressure"] = len(n["hits"])
+                if n["pressure"] >= 2:
+                    case["confession"] = True
+                    n["status"] = "aveux"
+                    st.setdefault("_pl_fx", []).append(f"⚠ {s['name']} passe aux AVEUX")
+                    self._pl_fact(st, f"{s['name']} est passé(e) aux aveux devant les preuves.")
+                    out += (f"CONFRONTATION avec la preuve « {c['text']} » : c'est la preuve de trop. {s['name']} CRAQUE et "
+                            f"PASSE AUX AVEUX : mobile = {s['motive']} ; arme = {case['weapon']}. Raconte les aveux en "
+                            "dialogue, avec émotion. Le détective peut maintenant l'accuser formellement (⚖).]")
+                else:
+                    out += (f"CONFRONTATION avec la preuve « {c['text']} » : {s['name']} pâlit, se contredit, invente une "
+                            "explication maladroite, mais n'avoue pas. On sent que c'est sérieux : une deuxième preuve "
+                            "solide pourrait le/la faire craquer.]")
+            elif c["who"] == s["name"]:
+                al = next((x for x in case["clues"] if x.get("alibi") and x["who"] == s["name"]), None)
+                if al and not al["found"]:
+                    self._pl_reveal(st, al)
+                n["status"] = "blanchi"
+                st.setdefault("_pl_fx", []).append(f"✅ {s['name']} : blanchi(e)")
+                out += (f"CONFRONTATION avec « {c['text']} » : {s['name']} reconnaît que c'est à lui/elle et l'explique "
+                        f"(mobile réel : {s['motive']}), mais prouve son innocence : {s['true_alibi']}. C'était une FAUSSE "
+                        "PISTE.]")
+            else:
+                owner = c["who"]
+                out += (f"CONFRONTATION avec « {c['text']} » : {s['name']} hausse les épaules, ça ne le/la concerne pas"
+                        + (f" ; il/elle laisse entendre que ça fait penser à {owner}" if owner else "") + ". Aucun aveu.]")
+        return out
+
+    def _pl_context(self, st) -> str:
+        pl = self._pl(st)
+        case = pl.get("case")
+        q = pl["q"]
+        qi = self.PL_Q.get(q)
+        out = f"\n[QUARTIER ACTUEL : {q}" + (f" — {qi[4]}" if qi else "") + "."
+        if case and not case.get("closed"):
+            here = [s for s in case["sus"] if s["q"] == q]
+            if here:
+                out += " Ici on peut croiser : " + ", ".join(f"{s['name']} ({s['role']})" for s in here) + "."
+        out += "]"
+        if case:
+            npc = pl["npc"]
+            out += (f"\n[AFFAIRE « {case['title']} » : {case['victim']}. Suspects : " + "; ".join(
+                f"{s['name']} ({s['role']}, {s['q']}, {(npc.get(s['name']) or {}).get('status', 'suspect')})"
+                for s in case["sus"]) + ". La solution est secrète : ne désigne jamais de coupable toi-même.]")
+            found = [c for c in case["clues"] if c["found"]]
+            if found:
+                out += "\n[DOSSIER (déjà établi, à respecter) : " + " ; ".join(
+                    f"{c['kind']} : {c['text'][:90]}" for c in found[-8:]) + "]"
+            if case.get("closed"):
+                out += (f"\n[L'affaire est CLASSÉE ({POLAR_ENDINGS.get(case.get('ending', ''), ('',))[0]}). Le coupable était "
+                        f"{case['culprit']}. Épilogue libre : la ville continue.]")
+        elif pl.get("legacy"):
+            out += "\n[Ancienne enquête libre : garde la cohérence des indices déjà racontés.]"
+        mem = [x["t"].rstrip(" .") for x in pl["faits"][-5:]]
+        if mem:
+            out += "\n[MÉMOIRE de l'enquête : " + " ; ".join(mem) + ".]"
+        hero = (pl.get("hero") or game_status_dict(st.get("status", ""))[1].get("NOM", "")).split(" ")[0]
+        last = next((e.get("text", "") for e in reversed(st.get("log") or []) if e.get("who") == "mj"), "")
+        if hero and len(hero) >= 3 and last and pl_third_person(last, hero):
+            out += (f"\n[ATTENTION : ta dernière réponse parlait du détective à la 3e personne (« {hero} … »). Écris au "
+                    "« tu » (« tu entres »), jamais son prénom comme sujet de la narration.]")
+        return out
+
+    # ---- après chaque réponse du MJ : le carnet de Padawan fait foi
+    def _pl_after_turn(self, st) -> None:
+        if self._game_fam() != "polar" or st is not self.game:
+            return
+        try:
+            self._pl_after_turn2(st)
+        except Exception as e:
+            log(f"pl after turn: {e}")
+
+    def _pl_after_turn2(self, st) -> None:
+        pl = self._pl(st)
+        st.pop("_pl_snap", None)
+        logs = st.get("log") or []
+        fxl = st.pop("_pl_fxlog", []) or []
+        if fxl and logs and logs[-1].get("who") == "mj":  # les dés du tour, juste avant la réponse
+            for x in fxl:
+                logs.insert(len(logs) - 1, {"who": "fx", "text": x})
+        mj_i = len(logs) - 1
+        for c in (pl.get("case") or {}).get("clues", []):
+            if c.get("li") == -2:
+                c["li"] = mj_i
+        sh = pl["sheet"]
+        title, d = game_status_dict(st.get("status", ""))
+        last = logs[-1] if logs else {}
+        reply = last.get("text", "") if last.get("who") == "mj" else ""
+        you = next((e.get("text", "") for e in reversed(logs) if e.get("who") == "you"), "")
+        narr_only = re.sub(FENCE + r"[\s\S]*?(" + FENCE + r"|$)", " ", reply)
+        narr_only = "\n".join(x for x in narr_only.split("\n") if not _status_kv_known(x) and "▓▓" not in x)
+        fr = _fold(narr_only).lower()
+        prev = game_status_dict(st.pop("_pl_prev", "") or "")[1]
+        # 1. chiffres : le MJ ne les bouge que d'un pas raisonnable, et seulement si la narration le justifie
+        why = {"sante": (r"bless|coup|frapp|cogn|douleur|saign|tomb|chute|poing|matraque|balle|\btir|arcade|cote",
+                         r"repos|dors|dormi|soign|panse|hopital|medecin|whisky|remets"),
+               "nerfs": (r"peur|frisson|trembl|panique|angoiss|sueur|choc|horreur|cadavre|menac|sursaut",
+                         r"calme|respire|cigarette|whisky|detend|apais|repos|dors"),
+               "argent": (r"paie|payes?|pay[eé]|donnes?|depens|vole|perds|achete|coute|pourboire|tarif|prix|billet|piastre",
+                          r"piastre|dollar|billet|recompense|paie|gagn|avance|honoraires|enveloppe"),
+               "cig": (r"cigarette|clope|fume|paquet", r"cigarette|clope|paquet")}
+        for key, sk, lo, hi in (("SANTÉ", "sante", -3, 2), ("NERFS", "nerfs", -2, 2), ("PIASTRES", "argent", -15, 25),
+                                ("CIGARETTES", "cig", -2, 20)):
+            v = _num(d.get(key, ""))
+            pv = _num(prev.get(key, "")) if prev else None
+            if v is None or (pv is not None and v[0] == pv[0]):
+                continue
+            x = v[0]
+            if key in ("SANTÉ", "NERFS") and v[1] and v[1] > 10:
+                x = int(round(x * 10.0 / v[1]))
+            delta = max(lo, min(hi, x - int(sh[sk])))
+            if delta and not re.search(why[sk][0 if delta < 0 else 1], fr):
+                delta = 0
+            if delta:
+                sh[sk] = int(sh[sk]) + delta
+        # 2. quartier (trajet de Padawan, ou quartier cité dans le carnet ET la narration)
+        t = st.pop("_pl_travel", None)
+        if t:
+            pl["q"] = t["dest"]
+            if t["dest"] not in pl["seen"]:
+                pl["seen"].append(t["dest"])
+            if not d.get("LIEU") or d.get("LIEU") == prev.get("LIEU"):
+                d["LIEU"] = f"{t['dest']} — arrivée"
+        else:
+            qv = _fold(d.get("QUARTIER", "") + " " + d.get("LIEU", "")).lower()
+            hit = next((q[0] for q in POLAR_QUARTERS if _fold(q[0]).lower() in qv and _fold(q[0]).lower() in fr), "")
+            if hit and hit != pl["q"]:
+                pl["q"] = hit
+                if hit not in pl["seen"]:
+                    pl["seen"].append(hit)
+                    self._pl_fact(st, f"Tu es passé par {hit}.")
+        if pl["q"] in pl["rumeurs"] and not self._pl_hidden(pl.get("case"), pl["q"], ("objet", "document", "arme", "témoignage")):
+            pl["rumeurs"].remove(pl["q"])
+        if not d.get("LIEU") and prev.get("LIEU"):
+            d["LIEU"] = prev["LIEU"]
+        # 3. ce que le témoin a dit (mémoire des PNJ : il ne se contredira pas)
+        talk = st.pop("_pl_talk", "")
+        if talk:
+            n = self._pl_npc(st, talk)
+            for m in re.findall(r"«\s*([^»]{12,220}?)\s*»", narr_only)[:3]:
+                m = re.sub(r"\s+", " ", m).strip()
+                if m not in n["said"]:
+                    n["said"].append(m[:200])
+            n["said"] = n["said"][-8:]
+        # 4. INDICES écrits par le MJ : notes du détective (non vérifiées), jamais des preuves
+        iv = d.get("INDICES", "")
+        if iv and not re.match(r"^\s*(aucun|-|n/a|\(|rien)", _fold(iv).lower()):
+            for part in re.split(r"\s*[;,]\s*", iv):
+                p = part.strip(" .")
+                if len(p) > 3 and not any(_fold(p).lower() in _fold(x).lower() for x in pl["notes"]):
+                    pl["notes"].append("Note : " + p[:90])
+            pl["notes"] = pl["notes"][-30:]
+        if sh["sante"] <= 0:
+            sh["sante"], sh["argent"] = 3, max(0, sh["argent"] - 3)
+            st.setdefault("_pl_fx", []).append("🏥 SANTÉ à zéro : tu te réveilles à l'Hôtel-Dieu (SANTÉ 3, PIASTRES −3)")
+        if sh["nerfs"] <= 0:
+            sh["nerfs"] = 2
+            st.setdefault("_pl_fx", []).append("🥃 Tes nerfs lâchent : un whisky au comptoir et tu repars (NERFS 2)")
+        if you.startswith("✍"):
+            self._pl_fact(st, "Tu as osé : " + you.lstrip("✍ ")[:110])
+        st["status"] = game_status_text(title or "CARNET DU DÉTECTIVE", d, st.get("status", ""))
+        self._pl_sheet_to_status(st)
+        self._pl_smoke = 18
+
+    def _pl_restore(self, st) -> None:
+        """Tour annulé ou en erreur : l'enquête revient à l'état d'avant (indices, dés, chiffres)."""
+        snap = st.pop("_pl_snap", None) if st else None
+        if snap is not None:
+            st["pl"] = snap
+        if st:
+            st.pop("_pl_fxlog", None)
+            st.pop("_pl_travel", None)
+
+    # ---- choix ajoutés par Padawan (interroger, confronter, fouiller, accuser…)
+    def _pl_post_choices(self, st) -> None:
+        pl = self._pl(st)
+        case = pl.get("case")
+        mylabs = set(pl.get("mylabs") or [])
+        chs = [tuple(c) for c in (st.get("choices") or []) if c[1] not in mylabs]  # pas deux fois nos choix
+        mine = []
+        if not case or case.get("closed"):
+            mine.append(("🗂 Nouvelle affaire (Padawan cache un coupable)", ("newcase",)))
+            if case:
+                mine.append(("📖 Exporter le dossier d'enquête", ("chron",)))
+        else:
+            q = pl["q"]
+            last = next((e.get("text", "") for e in reversed(st.get("log") or []) if e.get("who") == "mj"), "")
+            s = pl_find_suspect(case, last)
+            if s and (pl["npc"].get(s["name"]) or {}).get("status") in ("blanchi", "aveux") and s["q"] != q:
+                s = None
+            s = s or next((x for x in case["sus"] if x["q"] == q and (pl["npc"].get(x["name"]) or {}).get("status")
+                           not in ("blanchi", "aveux")), None)
+            mine.append((f"🔎 Fouiller les lieux ({q})", ("search",)))
+            if s and (pl["npc"].get(s["name"]) or {}).get("status") != "aveux":
+                n = pl["npc"].get(s["name"]) or {}
+                short = s.get("short") or s["name"]
+                found = [c for c in case["clues"] if c["found"] and not c.get("alibi")]
+                if not n.get("ok"):
+                    mine.append((f"🗣 Interroger {short}", ("ask", s["name"])))
+                else:
+                    mine.append((f"😠 Faire pression sur {short}", ("press", s["name"])))
+                if found and n.get("status") != "blanchi":
+                    usedk = set(pl.get("used") or [])
+                    pick = [c for c in found if s["name"] + ":" + c["id"] not in usedk]
+                    if pick:
+                        c = pick[-1]
+                        mine.append((f"📁 Confronter {short} : {c['text'][:34]}", ("confront", s["name"], c["id"])))
+            else:
+                mine.append(("🗣 Faire jaser les gens du coin", ("canvass",)))
+            if pl["sheet"]["contacts"] > 0 and int(st.get("turn", 0)) % 3 == 0:
+                mine.append(("📞 Appeler un indicateur (CONTACTS −1)", ("contact",)))
+            if len([c for c in case["clues"] if c["found"] and not c.get("alibi")]) >= 2 or case.get("confession"):
+                mine.append(("⚖ Accuser un suspect…", ("accuse",)))
+        room = max(2, 9 - len(mine))
+        chs = [(i + 1, lab) for i, (_n, lab) in enumerate(chs[:room])]
+        pl["cmap"] = {}
+        pl["mylabs"] = [lab for lab, _a in mine]
+        for lab, act in mine:
+            n = len(chs) + 1
+            chs.append((n, lab))
+            pl["cmap"][str(n)] = list(act)
+        if isinstance(st.get("choices"), list):
+            st["choices"][:] = chs
+        else:
+            st["choices"] = chs
+
+    def _pl_pick(self, n: int, label: str) -> bool:
+        st = self.game
+        pl = self._pl(st)
+        act = (pl.get("cmap") or {}).get(str(n))
+        if not act:
+            s = pl_find_suspect(pl.get("case"), label)
+            if s and re.search(r"\baccus", _fold(label).lower()):
+                self.pl_accuse_dialog(s["name"])
+                return True
+            return False
+        k = act[0]
+        if k == "accuse":
+            self.pl_accuse_dialog()
+            return True
+        if k == "newcase":
+            self._pl_new_case()
+            return True
+        if k == "chron":
+            self.pl_chronicle()
+            return True
+        st["_pl_act"] = tuple(act)
+        who = act[1] if len(act) > 1 else ""
+        txt = {"search": "Je fouille les lieux avec soin, centimètre par centimètre.",
+               "canvass": "Je fais jaser les gens du coin : témoins, barman, portier, voisins.",
+               "contact": "J'appelle un de mes indicateurs d'une cabine téléphonique.",
+               "ask": f"J'interroge {who} : où était-il cette nuit-là, que sait-il ?",
+               "press": f"Je mets la pression sur {who} : fini les mensonges.",
+               "confront": f"Je confronte {who} avec une preuve du dossier."}.get(k, label)
+        if k == "confront" and len(act) > 2:
+            c = next((x for x in (pl.get("case") or {}).get("clues", []) if x["id"] == act[2]), None)
+            if c:
+                txt = f"Je confronte {who} avec cette preuve : {c['text']}."
+        self._game_send(txt, display=f"{n}. {label}")
+        return True
+
+    def _pl_new_case(self, ask: bool = True) -> None:
+        st = self.game
+        if not st or self.busy:
+            return
+        pl = self._pl(st)
+        old = pl.get("case") or {}
+        if ask and old and not old.get("closed") and not messagebox.askyesno(
+                "🗂 Nouvelle affaire", "L'affaire en cours n'est pas résolue. L'abandonner pour une nouvelle ?", parent=self):
+            return
+        case = pl_case_new(avoid=old.get("id", ""))
+        pl.update(case=case, npc={}, used=[], fails={}, rumeurs=[], legacy=False)
+        people = "; ".join(f"{s['name']} ({s['role']}, {s['q']})" for s in case["sus"])
+        self._pl_fact(st, f"Nouvelle affaire : « {case['title']} ».")
+        self._pl_sheet_to_status(st)
+        self._game_update_pip()
+        line = f"🗂 Nouvelle affaire : « {case['title']} »"
+        st["log"].append({"who": "fx", "text": line})
+        self._game_w(line + "\n", "check")
+        msg = (f"Nouvelle affaire. [NOUVELLE AFFAIRE fixée par Padawan : « {case['title']} ». {case['client']} vient au bureau "
+               f"de la Main : {case['victim']}. {case['hook']} Personnes à voir : {people}. Ouvre la scène au bureau avec ce "
+               "client, au « tu » ; AFFAIRE: " + case["title"] + ".]")
+        st["_pl_travel"] = {"from": pl["q"], "dest": "La Main", "mode": "taxi"}
+        self._game_send(msg, display=line)
+
+    # ---- ⚖ accusation finale
+    def pl_accuse_dialog(self, name: str = "") -> None:
+        st = self.game
+        if not st or self._game_fam() != "polar" or self.busy:
+            return
+        pl = self._pl(st)
+        case = pl.get("case")
+        if not case or case.get("closed"):
+            return self._game_flash("Aucune affaire ouverte à résoudre (🗂 Nouvelle affaire).")
+        G = GAME_COLORS
+        top = tk.Toplevel(self)
+        self._pl_acc_win = top
+        top.title("⚖ Accusation — Montréal 1947")
+        top.configure(bg=G["pip"])
+        top.transient(self)
+        found = [c for c in case["clues"] if c["found"] and not c.get("alibi")]
+        tk.Label(top, text="⚖ QUI ACCUSES-TU ?", bg=G["pip"], fg=G["amber"], font=("Courier New", 15, "bold")).pack(
+            pady=(12, 4), padx=20)
+        tk.Label(top, text=f"Pièces au dossier : {len(found)} · Aveux : {'oui' if case.get('confession') else 'non'}\n"
+                           "Une seule accusation par affaire : sans preuves, le coupable s'en tire.",
+                 bg=G["pip"], fg=G["dim"], font=("Courier New", 9), justify="center").pack(padx=20)
+        for s in case["sus"]:
+            stt = (pl["npc"].get(s["name"]) or {}).get("status", "suspect")
+            b = tk.Button(top, text=f"{s['name']} — {s['role']}  [{stt}]", anchor="w", bg=G["btn"], fg=G["fg"],
+                          activebackground=G["btnh"], relief="flat", bd=0, font=("Courier New", 10, "bold"), padx=10,
+                          pady=5, cursor="hand2", command=lambda nm=s["name"]: (top.destroy(), self._pl_accuse(nm)))
+            b.pack(fill="x", padx=16, pady=2)
+            if name and s["name"] == name:
+                b.configure(fg=G["amber"])
+        tk.Button(top, text="Annuler", bg=G["panel"], fg=G["dim"], relief="flat", bd=0, command=top.destroy,
+                  font=("Courier New", 9)).pack(pady=(6, 12))
+        top.bind("<Escape>", lambda e: top.destroy())
+
+    def _pl_accuse(self, name: str) -> None:
+        st = self.game
+        if not st or self.busy:
+            return
+        pl = self._pl(st)
+        case = pl.get("case")
+        if not case or case.get("closed"):
+            return
+        key, score, proofs = pl_verdict(case, name)
+        case.update(closed=True, ending=key, accused=name, closed_turn=int(st.get("turn", 0)))
+        end = POLAR_ENDINGS[key]
+        cul = next(s for s in case["sus"] if s["name"] == case["culprit"])
+        n = self._pl_npc(st, name)
+        if key == "bad":
+            n["status"] = "accusé à tort"
+            pl["sheet"]["contacts"] = max(0, pl["sheet"]["contacts"] - 1)
+            pl["sheet"]["nerfs"] = max(1, pl["sheet"]["nerfs"] - 2)
+        else:
+            n["status"] = "arrêté"
+            pl["sheet"]["argent"] += {"best": 50, "good": 30, "weak": 5}[key]
+        self._pl_fact(st, f"Accusation : {name} — {end[0]}.")
+        self._pl_sheet_to_status(st)
+        self._game_update_pip()
+        line = f"⚖ Accusation : {name} → {end[0]} (preuves {score}, aveux {'oui' if case.get('confession') else 'non'})"
+        st["log"].append({"who": "fx", "text": line})
+        self._game_w(line + "\n", "check")
+        pay = {"best": "+50 PIASTRES d'honoraires", "good": "+30 PIASTRES", "weak": "+5 PIASTRES",
+               "bad": "CONTACTS −1, NERFS −2, réputation salie"}[key]
+        msg = (f"J'accuse {name}. [ACCUSATION résolue par Padawan — VERDICT : {end[0]} : {end[1]} ({pay}). LA VÉRITÉ, à "
+               f"révéler maintenant : le coupable était {cul['name']} ({cul['role']}) ; mobile : {cul['motive']} ; arme : "
+               f"{case['weapon']}. Preuves retenues : " + (", ".join(c["text"] for c in proofs) or "aucune") +
+               f". Aveux : {'oui' if case.get('confession') else 'non'}. Raconte la scène finale (accusation au poste n° 4, "
+               "arrestation, procès ou fuite selon le verdict) en 150 à 230 mots, révèle toute la vérité, puis propose 3 "
+               "choix : ouvrir une nouvelle affaire, aller boire un verre au Café St-Michel, relire le dossier.]")
+        self._pl_smoke = 18
+        self._pl_dice_show("Verdict", [("Preuves", [max(1, min(6, score))], 0, score)], end[0],
+                           then=lambda: self._game_send(msg, display=f"⚖ J'accuse {name}"), ms=900)
+
+    # ---- 📁 dossier (fenêtre) + archivage d'une pièce dans le Grimoire
+    def pl_dossier(self, event=None):
+        st = self.game
+        if not st or self._game_fam() != "polar":
+            return None
+        w = getattr(self, "_pl_dos_win", None)
+        try:
+            if w is not None and w.winfo_exists():
+                w.destroy()
+        except Exception:
+            pass
+        pl = self._pl(st)
+        case = pl.get("case") or {}
+        top = tk.Toplevel(self)
+        self._pl_dos_win = top
+        top.title("📁 Dossier d'enquête — Montréal 1947")
+        top.configure(bg="#cfb47f")
+        top.transient(self)
+        W, H = 980, 610
+        try:
+            x = self.winfo_rootx() + max(0, (self.winfo_width() - W) // 2)
+            y = self.winfo_rooty() + max(0, (self.winfo_height() - H) // 2)
+            top.geometry(f"{W}x{H}+{x}+{y}")
+        except Exception:
+            top.geometry(f"{W}x{H}")
+        hdr = tk.Frame(top, bg="#cfb47f")
+        hdr.pack(fill="x", padx=14, pady=(10, 4))
+        tk.Label(hdr, text=f"📁 {case.get('title', 'Enquête libre')}", bg="#cfb47f", fg="#2a2116",
+                 font=("Courier New", 15, "bold")).pack(side="left")
+        tk.Label(hdr, text="CLASSÉ" if case.get("closed") else "CONFIDENTIEL", bg="#cfb47f",
+                 fg="#245a2a" if case.get("closed") else "#a3241a", font=("Courier New", 14, "bold")).pack(side="right")
+        if case.get("victim"):
+            tk.Label(top, text="Victime : " + case["victim"], bg="#cfb47f", fg="#3a2f22", font=("Courier New", 9),
+                     wraplength=940, justify="left", anchor="w").pack(fill="x", padx=14)
+        body = tk.Frame(top, bg="#cfb47f")
+        body.pack(fill="both", expand=True, padx=14, pady=6)
+        left = tk.Frame(body, bg="#f3ead2", highlightbackground="#8c7a52", highlightthickness=1)
+        left.pack(side="left", fill="both", expand=True)
+        tk.Label(left, text="PIÈCES À CONVICTION", bg="#2a2116", fg="#e8dcc0", font=("Courier New", 10, "bold")).pack(fill="x")
+        lb = tk.Listbox(left, bg="#f3ead2", fg="#2a2116", selectbackground="#c9ae78", selectforeground="#14110d",
+                        font=("Courier New", 10), relief="flat", highlightthickness=0, activestyle="none")
+        lb.pack(fill="both", expand=True, padx=6, pady=4)
+        items = [c for c in case.get("clues", []) if c["found"]]
+        for c in items:
+            lb.insert("end", f"{_PL_ICON.get(c['kind'], '•')} T{c.get('turn', 0):<3} {c['text'][:60]}"
+                      + ("  🗄" if c.get("archived") else ""))
+        notes = pl.get("notes") or []
+        for t_ in notes[-8:]:
+            lb.insert("end", "✎ " + t_[:70])
+        if not items and not notes:
+            lb.insert("end", "(dossier vide — fouille, interroge, fais jaser le quartier)")
+        right = tk.Frame(body, bg="#f3ead2", width=370, highlightbackground="#8c7a52", highlightthickness=1)
+        right.pack(side="right", fill="y", padx=(8, 0))
+        right.pack_propagate(False)
+        tk.Label(right, text="SUSPECTS", bg="#2a2116", fg="#e8dcc0", font=("Courier New", 10, "bold")).pack(fill="x")
+        stx = tk.Text(right, bg="#f3ead2", fg="#2a2116", font=("Courier New", 9), relief="flat", wrap="word", height=14,
+                      highlightthickness=0)
+        stx.pack(fill="both", expand=True, padx=6, pady=4)
+        stx.tag_configure("n", font=("Courier New", 10, "bold"), foreground="#7a2418")
+        for s in case.get("sus", []):
+            n = pl["npc"].get(s["name"]) or {}
+            stt = n.get("status", "suspect")
+            if case.get("closed") and s["name"] == case.get("culprit"):
+                stt = "COUPABLE"
+            stx.insert("end", f"■ {s['name']} [{stt}]\n", ("n",))
+            stx.insert("end", f"  {s['role']} · {s['q']}\n  alibi déclaré : {s['alibi']}\n")
+            for x_ in (n.get("said") or [])[-2:]:
+                stx.insert("end", f"  « {x_[:110]} »\n")
+            stx.insert("end", "\n")
+        stx.configure(state="disabled")
+        info = tk.Label(top, text="Choisis une pièce puis « Archiver » : elle part au Grimoire (sujet Enquêtes).",
+                        bg="#cfb47f", fg="#3a2f22", font=("Courier New", 9, "italic"), anchor="w", wraplength=940,
+                        justify="left")
+        info.pack(fill="x", padx=14)
+        bar = tk.Frame(top, bg="#cfb47f")
+        bar.pack(fill="x", padx=14, pady=(4, 10))
+
+        def sel_clue():
+            s_ = lb.curselection()
+            return items[s_[0]] if s_ and s_[0] < len(items) else None
+
+        def show(e=None):
+            c = sel_clue()
+            if c:
+                info.config(text=f"{_PL_ICON.get(c['kind'], '•')} {c['kind'].upper()} — {c['text']}"
+                                 + (f" ({c['place']})" if c.get("place") else "") + f" · trouvé à {c['q']}, tour {c['turn']}")
+
+        def arch():
+            c = sel_clue()
+            if not c:
+                return info.config(text="Choisis d'abord une pièce dans la liste.")
+            info.config(text=self._pl_archive(c))
+        B = dict(bg="#2a2116", fg="#e8dcc0", activebackground="#4a3f30", activeforeground="#ffffff", relief="flat", bd=0,
+                 font=("Courier New", 10, "bold"), padx=12, pady=5, cursor="hand2")
+        tk.Button(bar, text="🗄 Archiver la pièce (Grimoire)", command=arch, **B).pack(side="left", padx=(0, 6))
+        tk.Button(bar, text="📖 Dossier HTML", command=self.pl_chronicle, **B).pack(side="left", padx=6)
+        if case and not case.get("closed"):
+            tk.Button(bar, text="⚖ Accuser…", command=lambda: (top.destroy(), self.pl_accuse_dialog()), **B).pack(
+                side="left", padx=6)
+        tk.Button(bar, text="Fermer", command=top.destroy, **B).pack(side="right")
+        lb.bind("<<ListboxSelect>>", show)
+        top.bind("<Escape>", lambda e: top.destroy())
+        self._pl_dos_arch = lambda i: (lb.selection_clear(0, "end"), lb.selection_set(i), arch())  # tests
+        return "break"
+
+    @staticmethod
+    def _pl_grimoire_dir() -> str:
+        env = os.environ.get("GRIMOIRE_DATA", "").strip()
+        if env:
+            return env
+        root = os.environ.get("PADAWAN_DATA", "").strip()
+        if root:
+            return os.path.join(root, "Grimoire")
+        if os.path.isdir(r"C:\web\FTP_HOME"):
+            return os.path.join(r"C:\web\FTP_HOME", "GRIMOIRE")
+        return os.path.join(os.path.expanduser("~"), "Documents", "Padawan", "Grimoire")
+
+    def _pl_archive(self, c: Dict[str, Any]) -> str:
+        """Pièce → image PNG (photo générée du tour + fiche tapée à la machine) dans parties\\enquetes, puis demande
+        d'ajout déposée dans la boîte _inbox du Grimoire (seulement si sa base existe déjà ; rien d'autre n'est touché)."""
+        st = self.game
+        pl = self._pl(st)
+        case = pl.get("case") or {}
+        try:
+            d = os.path.join(GAME_PARTIES_DIR, "enquetes", f"{case.get('id', 'libre')}_{str(case.get('started', ''))[:10]}")
+            os.makedirs(d, exist_ok=True)
+            slug = re.sub(r"[^a-z0-9]+", "_", _fold(c["text"]).lower()).strip("_")[:40] or "piece"
+            path = os.path.join(d, f"piece_{c['id']}_{slug}.png")
+            logs = st.get("log") or []
+            li = c.get("li", -1)
+            src = ""
+            if isinstance(li, int) and 0 <= li < len(logs) and logs[li].get("img_gen2"):
+                src = os.path.join(PRIVATE_DIR, "studio", "cache", logs[li]["img_gen2"] + ".png")
+            from PIL import Image as _I, ImageDraw as _D, ImageFont as _F
+            import textwrap as _tw
+            W = 900
+            ph = None
+            if src and os.path.isfile(src):
+                ph = _I.open(src).convert("RGB")
+                ph.thumbnail((W - 80, 380))
+            H = 300 + (ph.height + 24 if ph else 0)
+            card = _I.new("RGB", (W, H), (226, 205, 156))
+            dr = _D.Draw(card)
+            try:
+                f1, f2 = _F.truetype("courbd.ttf", 28), _F.truetype("cour.ttf", 18)
+            except Exception:
+                f1 = f2 = _F.load_default()
+            y = 34
+            if ph:
+                card.paste((255, 253, 246), (34, 30, 46 + ph.width, 42 + ph.height))
+                card.paste(ph, (40, 36))
+                y = 60 + ph.height
+            dr.text((40, y), f"PIÈCE À CONVICTION N° {c['id'].upper()}", fill=(42, 33, 22), font=f1)
+            y += 42
+            for ln in _tw.wrap(f"{c['kind'].upper()} : {c['text']}" + (f" — {c['place']}" if c.get("place") else ""), 72)[:6]:
+                dr.text((40, y), ln, fill=(42, 33, 22), font=f2)
+                y += 24
+            dr.text((40, H - 46), f"Affaire « {case.get('title', '')} » · {c['q']} · Montréal, décembre 1947"[:84],
+                    fill=(90, 74, 50), font=f2)
+            dr.rectangle([6, 6, W - 7, H - 7], outline=(120, 96, 60), width=3)
+            card.save(path, "PNG")
+        except Exception as e:
+            log(f"pl archive: {e}")
+            return f"⚠ Archivage impossible : {e}"
+        msg = f"🗄 Pièce enregistrée : {os.path.basename(path)}"
+        gd = self._pl_grimoire_dir()
+        if os.path.isfile(os.path.join(gd, "grimoire.db")):
+            try:
+                ib = os.path.join(gd, "_inbox")
+                os.makedirs(ib, exist_ok=True)
+                payload = {"ajouter": path, "sujet": "Enquêtes/" + ("Montréal 1947 — " + case.get("title", "Polar"))[:60],
+                           "titre": f"Pièce {c['id']} — {c['text'][:70]}",
+                           "note": f"{c['kind']} trouvé(e) à {c['q']} (tour {c['turn']}). Affaire : {case.get('victim', '')}",
+                           "etiquettes": "polar, preuve, padawan", "source": "Padawan — Polar Montréal 1947"}
+                fp = os.path.join(ib, f"{time.strftime('%Y%m%d_%H%M%S')}_padawan_{c['id']}_{random.randint(1000, 9999)}.json")
+                with open(fp + ".tmp", "w", encoding="utf-8") as f:
+                    json.dump(payload, f, ensure_ascii=False)
+                os.replace(fp + ".tmp", fp)
+                msg += " · envoyée au Grimoire (sujet Enquêtes)"
+                c["archived"] = os.path.basename(fp)
+            except Exception as e:
+                log(f"pl archive grimoire: {e}")
+                msg += f" · Grimoire injoignable ({e})"
+        else:
+            msg += " · (Grimoire introuvable : la pièce reste dans parties\\enquetes)"
+        c["png"] = os.path.basename(path)
+        st.setdefault("log", []).append({"who": "fx", "text": msg})
+        self._game_w(msg + "\n", "sys")
+        self._game_autosave()
+        return msg
+
+    # ---- 🗺 plan de Montréal (F9) : brouillard, rumeurs, à pied / tramway / taxi
+    def pl_map(self, event=None):
+        st = self.game
+        if not st or self._game_fam() != "polar":
+            return None
+        w = getattr(self, "_pl_map_win", None)
+        try:
+            if w is not None and w.winfo_exists():
+                w.lift()
+                return "break"
+        except Exception:
+            pass
+        pl = self._pl(st)
+        sh = pl["sheet"]
+        cur = pl["q"]
+        known = self._pl_known(pl)
+        dests = [q[0] for q in POLAR_QUARTERS if q[0] in known and q[0] != cur]
+        dests.sort(key=lambda x: (self._pl_hops(cur, x), x))
+        case = pl.get("case") or {}
+        top = tk.Toplevel(self)
+        self._pl_map_win = top
+        top.title("🗺 Plan de Montréal, 1947")
+        top.configure(bg="#14110d")
+        top.transient(self)
+        W, H = 1040, 620
+        try:
+            x = self.winfo_rootx() + max(0, (self.winfo_width() - W) // 2)
+            y = self.winfo_rooty() + max(0, (self.winfo_height() - H) // 2)
+            top.geometry(f"{W}x{H}+{x}+{y}")
+        except Exception:
+            top.geometry(f"{W}x{H}")
+        side = tk.Frame(top, bg="#1c1813", width=340, highlightbackground="#4a3f30", highlightthickness=2)
+        side.pack(side="right", fill="y")
+        side.pack_propagate(False)
+        tk.Label(side, text="🚕 OÙ ALLER ?", bg="#1c1813", fg="#e0a458", font=("Courier New", 13, "bold")).pack(
+            fill="x", pady=(8, 2))
+        tk.Label(side, text=f"Tu es à : {cur}\nPiastres {sh['argent']} · Nerfs {sh['nerfs']}/10\n"
+                            f"Quartiers visités : {len(pl['seen'])}/{len(POLAR_QUARTERS)}",
+                 bg="#1c1813", fg="#e8dcc0", font=("Courier New", 9, "bold"), justify="left").pack(fill="x", padx=8)
+        lb = tk.Listbox(side, bg="#0f0c09", fg="#e8dcc0", selectbackground="#4a3f30", selectforeground="#ffffff",
+                        font=("Courier New", 9), relief="flat", highlightthickness=0, activestyle="none")
+        lb.pack(fill="both", expand=True, padx=8, pady=6)
+        mode = tk.StringVar(value="pied")
+        mrow = tk.Frame(side, bg="#1c1813")
+        mrow.pack(fill="x", padx=8)
+        fact = tk.Label(side, text="Choisis un quartier (ou clique-le sur le plan).", bg="#1c1813", fg="#8c7d62",
+                        font=("Courier New", 9, "italic"), wraplength=320, justify="left", anchor="w")
+        fact.pack(fill="x", padx=8, pady=(6, 0))
+        go_b = tk.Button(side, text="Partir", bg="#2a231b", fg="#e0a458", relief="flat", bd=0,
+                         font=("Courier New", 11, "bold"), activebackground="#3d3326", cursor="hand2", pady=5,
+                         state="disabled")
+        go_b.pack(fill="x", padx=8, pady=8)
+        cv = tk.Canvas(top, bg="#16130f", highlightthickness=0)
+        cv.pack(side="left", fill="both", expand=True)
+        for d_ in dests:
+            hops = self._pl_hops(cur, d_)
+            tag = " 🔎" if d_ in pl["rumeurs"] else ""
+            vis = "" if d_ in pl["seen"] else " ?"
+            lb.insert("end", f"{self.PL_Q[d_][1]} {d_[:19]:<19}{tag}{vis} · {hops} arrêt(s)")
+        sel = {"i": None, "anim": -1}
+        rnd = random.Random(7)
+        smoke = [(rnd.uniform(0, 1), rnd.uniform(0, 1), rnd.uniform(30, 90)) for _ in range(22)]
+        lamps = [(rnd.uniform(0.05, 0.95), rnd.uniform(0.08, 0.88)) for _ in range(40)]
+
+        def pos(q, w_, h_):
+            return 40 + q[2] * (w_ - 80), 50 + q[3] * (h_ - 110)
+
+        def allowed(dest, m):
+            hops = self._pl_hops(cur, dest)
+            cost = POLAR_MODES[m][2]
+            if sh["argent"] < cost:
+                return False, f"pas assez de piastres ({cost} $)"
+            if m == "pied" and hops > 1:
+                return False, "trop loin à pied (quartier voisin seulement)"
+            if m == "tram" and hops > 2:
+                return False, "pas de tramway direct (2 arrêts max)"
+            return True, ""
+
+        def refresh_btn():
+            if sel["i"] is None:
+                return
+            dest = dests[sel["i"]]
+            ok, why_ = allowed(dest, mode.get())
+            ic, lab, cost = POLAR_MODES[mode.get()]
+            go_b.config(text=(f"{ic} Aller {lab} à {dest[:18]}" + (f" (−{cost} $)" if cost else "")) if ok else "✖ " + why_,
+                        state="normal" if ok else "disabled")
+
+        for k_, (ic, lab, cost) in POLAR_MODES.items():
+            tk.Radiobutton(mrow, text=f"{ic} {lab.split()[-1]}" + (f" {cost}$" if cost else ""), variable=mode, value=k_,
+                           command=refresh_btn, bg="#1c1813", fg="#e8dcc0", selectcolor="#2a231b",
+                           activebackground="#1c1813", activeforeground="#e0a458", font=("Courier New", 9)).pack(side="left")
+
+        def draw():
+            try:
+                if not top.winfo_exists():
+                    return
+            except Exception:
+                return
+            w_, h_ = max(300, cv.winfo_width()), max(300, cv.winfo_height())
+            cv.delete("all")
+            cv.create_rectangle(0, int(h_ * 0.92), w_, h_, fill="#1b2a33", outline="")  # le fleuve
+            cv.create_text(w_ * 0.72, h_ * 0.96, text="~ fleuve Saint-Laurent ~", fill="#4f6b7a",
+                           font=("Courier New", 9, "italic"))
+            cv.create_oval(w_ * 0.24, h_ * 0.07, w_ * 0.52, h_ * 0.36, fill="#1d1a14", outline="#2e2a20")  # la montagne
+            for lx, ly in lamps:
+                cv.create_oval(lx * w_ - 1, ly * h_ - 1, lx * w_ + 1, ly * h_ + 1, fill="#6b5a3a", outline="")
+            for a, b in POLAR_ROUTES:
+                if a in known and b in known:
+                    x1, y1 = pos(self.PL_Q[a], w_, h_)
+                    x2, y2 = pos(self.PL_Q[b], w_, h_)
+                    vis = a in pl["seen"] and b in pl["seen"]
+                    cv.create_line(x1, y1, x2, y2, fill="#8c7d62" if vis else "#3d3326", width=2, dash=(4, 3))
+            tt = time.time()
+            for sx, sy, sr in smoke:  # brouillard qui dérive
+                t_ = (tt * 0.01 + sx) % 1.0
+                cv.create_oval(t_ * w_ - sr, sy * h_ - sr * .4, t_ * w_ + sr, sy * h_ + sr * .4, outline="", fill="#1f1b15")
+            cv.create_text(w_ // 2, 22, text="PLAN DE MONTRÉAL — DÉCEMBRE 1947", fill="#d9b26b",
+                           font=("Courier New", 15, "bold"))
+            for q in POLAR_QUARTERS:
+                x_, y_ = pos(q, w_, h_)
+                if q[0] not in known:
+                    for k in range(3):
+                        cv.create_oval(x_ - 36 + k * 7, y_ - 22 + k * 4, x_ + 36 - k * 7, y_ + 22 - k * 4, fill="#2a2620",
+                                       outline="", stipple="gray50")
+                    cv.create_text(x_, y_, text="?", fill="#6b5a3a", font=("Courier New", 16, "bold"))
+                    continue
+                here = q[0] == cur
+                chosen = sel["i"] is not None and dests[sel["i"]] == q[0]
+                col = "#e0533d" if here else ("#9fb8c8" if chosen else ("#e8dcc0" if q[0] in pl["seen"] else "#8c7d62"))
+                cv.create_oval(x_ - 17, y_ - 17, x_ + 17, y_ + 17, fill="#0f0c09", outline=col,
+                               width=3 if (here or chosen) else 1)
+                cv.create_text(x_, y_, text=q[1], font=("Segoe UI Emoji", 12))
+                cv.create_text(x_, y_ + 27, text=q[0], fill=col,
+                               font=("Courier New", 9, "bold" if (here or chosen) else "normal"))
+                if q[0] in pl["rumeurs"]:
+                    cv.create_text(x_ + 22, y_ - 18, text="🔎", font=("Segoe UI Emoji", 11))
+                if case and not case.get("closed") and q[0] == case.get("scene_q"):
+                    cv.create_text(x_ - 24, y_ - 18, text="✖", fill="#e0533d", font=("Courier New", 12, "bold"))
+                if chosen:
+                    cx_, cy_ = pos(self.PL_Q[cur], w_, h_)
+                    cv.create_line(cx_, cy_, x_, y_, fill="#e0a458", width=3, arrow="last")
+            if sel["anim"] >= 0:
+                dest = dests[sel["i"]]
+                x1, y1 = pos(self.PL_Q[cur], w_, h_)
+                x2, y2 = pos(self.PL_Q[dest], w_, h_)
+                t = sel["anim"] / 26.0
+                cv.create_text(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, text=POLAR_MODES[mode.get()][0],
+                               font=("Segoe UI Emoji", 20))
+                sel["anim"] += 1
+                if sel["anim"] > 26:
+                    finish()
+                    return
+            cv.create_text(16, h_ - 14, anchor="w", fill="#8c7d62", font=("Courier New", 8, "italic"),
+                           text="Brouillard = inconnu · 🔎 rumeur · ✖ scène du crime · 🚶 voisin · 🚋 2 arrêts · 🚕 partout")
+            self.after(40 if sel["anim"] >= 0 else 300, draw)
+
+        def pick(e=None):
+            s_ = lb.curselection()
+            if not s_:
+                return
+            sel["i"] = s_[0]
+            dest = dests[s_[0]]
+            q = self.PL_Q[dest]
+            hops = self._pl_hops(cur, dest)
+            mode.set("pied" if hops <= 1 else ("tram" if hops == 2 and sh["argent"] >= 1 else "taxi"))
+            fact.config(text=f"{q[1]} {dest} : {q[4]}" + ("\n🔎 Une rumeur mène ici." if dest in pl["rumeurs"] else ""))
+            refresh_btn()
+
+        def click(e):
+            w_, h_ = max(300, cv.winfo_width()), max(300, cv.winfo_height())
+            for i, dest in enumerate(dests):
+                x_, y_ = pos(self.PL_Q[dest], w_, h_)
+                if abs(x_ - e.x) + abs(y_ - e.y) < 34:
+                    lb.selection_clear(0, "end")
+                    lb.selection_set(i)
+                    lb.see(i)
+                    pick()
+                    return
+
+        def finish():
+            dest, m = dests[sel["i"]], mode.get()
+            try:
+                top.destroy()
+            except Exception:
+                pass
+            self._pl_travel(dest, m)
+
+        def go():
+            if sel["i"] is None or self.busy or sel["anim"] >= 0 or str(go_b.cget("state")) == "disabled":
+                return
+            go_b.config(state="disabled")
+            sel["anim"] = 0
+
+        lb.bind("<<ListboxSelect>>", pick)
+        lb.bind("<Double-Button-1>", lambda e: go())
+        cv.bind("<Button-1>", click)
+        go_b.config(command=go)
+        top.bind("<Escape>", lambda e: top.destroy())
+        top.bind("<Return>", lambda e: go())
+        self.after(60, draw)
+
+        def test_go(dest, m=""):
+            i = dests.index(dest)
+            lb.selection_clear(0, "end")
+            lb.selection_set(i)
+            pick()
+            if m:
+                mode.set(m)
+            refresh_btn()
+            go()
+        self._pl_map_go = test_go  # pour les tests
+        self._pl_map_dests = dests
+        return "break"
+
+    def _pl_travel(self, dest: str, mode: str) -> None:
+        st = self.game
+        if not st or self.busy:
+            return
+        pl = self._pl(st)
+        sh = pl["sheet"]
+        frm = pl["q"]
+        ic, lab, cost = POLAR_MODES.get(mode, POLAR_MODES["taxi"])
+        sh["argent"] = max(0, sh["argent"] - cost)
+        lines = [lab + (f" : −{cost} PIASTRES" if cost else " : gratuit")]
+        r = self._lg_d6(2)
+        ev = random.choice(POLAR_EVENTS.get(mode, POLAR_EVENTS["pied"]))
+        tail = ""
+        if mode != "taxi" and sum(r) <= (4 if mode == "pied" else 3):
+            tail = random.choice(("deux gros bras de la pègre te barrent la route", "une ombre te file depuis ton départ",
+                                  "un policier ripou veut savoir ce que tu fouilles"))
+        st["_pl_travel"] = {"from": frm, "dest": dest, "mode": mode}
+        self._pl_sheet_to_status(st)
+        self._game_update_pip()
+        line = f"{ic} Trajet {lab} : {frm} → {dest} · " + " · ".join(lines) + f" · en route : {ev}" + (
+            f" · ⚠ {tail}" if tail else "")
+        st["log"].append({"who": "fx", "text": line})
+        self._game_w(line + "\n", "check")
+        info = self.PL_Q.get(dest)
+        case = pl.get("case") or {}
+        here = [s for s in case.get("sus", []) if s["q"] == dest] if not case.get("closed") else []
+        msg = (f"Je vais {lab} de {frm} jusqu'à {dest}. [TRAJET résolu par Padawan : " + " ; ".join(lines)
+               + f". En route : {ev}" + (f". DANGER : {tail} — fais-le surgir, la scène s'arrête sur la menace" if tail else "")
+               + (f". À l'arrivée, QUARTIER : {dest} ({info[4]})" if info else "")
+               + ((". On peut y croiser : " + ", ".join(f"{s['name']} ({s['role']})" for s in here)) if here else "")
+               + f". Raconte le trajet et l'arrivée en 90 à 160 mots ; QUARTIER: {dest}.]")
+        self._pl_smoke = 18
+        self._pl_dice_show(f"Trajet {lab}", [("Rencontre", r, 0, sum(r))], f"{ic} {frm} → {dest}",
+                           then=lambda: self._game_send(msg, display=f"{ic} {lab.capitalize()} vers {dest}"), ms=700)
+
+    # ---- 🌃 rue de nuit animée (panneau de droite) : lampadaire qui grésille, neige, néon, fumée
+    def _pl_sky_draw(self, cv, w: int, h: int) -> None:
+        st = self.game or {}
+        pl = st.get("pl") or {}
+        cv.delete("all")
+        for y in range(0, h, 3):
+            t = y / max(1, h)
+            cv.create_rectangle(0, y, w, y + 3, fill="#%02x%02x%02x" % (int(14 + 14 * t), int(12 + 11 * t), int(16 + 6 * t)),
+                                outline="")
+        for i in range(0, w, 34):  # silhouettes d'immeubles
+            hh = 14 + (i * 7) % 22
+            cv.create_rectangle(i, h - hh, i + 30, h, fill="#0b0907", outline="")
+            if (i // 34) % 3 == 0:
+                cv.create_rectangle(i + 8, h - hh + 5, i + 13, h - hh + 9,
+                                    fill="#e0a458" if random.random() > .1 else "#3d3326", outline="")
+        lx = w - 26
+        cv.create_line(lx, h, lx, 10, fill="#3d3326", width=3)
+        if random.random() > 0.08:  # le lampadaire grésille
+            cv.create_oval(lx - 14, 4, lx + 14, 30, fill="#3a2f1e", outline="")
+            cv.create_oval(lx - 5, 8, lx + 5, 18, fill="#ffe2a0", outline="")
+        neon = "#e0533d" if int(time.time() * 2) % 5 else "#5a1f18"
+        cv.create_text(26, 13, text="BAR", fill=neon, font=("Courier New", 9, "bold"))
+        flakes = getattr(self, "_pl_flakes", None)
+        if not flakes:
+            rnd = random.Random(11)
+            flakes = self._pl_flakes = [[rnd.uniform(0, w), rnd.uniform(0, h), rnd.uniform(0.4, 1.2)] for _ in range(36)]
+        for f_ in flakes:
+            f_[1] += f_[2]
+            f_[0] += random.uniform(-0.4, 0.4)
+            if f_[1] > h:
+                f_[1], f_[0] = 0, random.uniform(0, w)
+            cv.create_oval(f_[0], f_[1], f_[0] + 2, f_[1] + 2, fill="#d8d2c4", outline="")
+        case = pl.get("case") or {}
+        q = pl.get("q") or "La Main"
+        mx = max(10, (w - 80) // 7)
+        _bw = min(mx, max(len(q) + 3, 14)) * 4 + 8
+        cv.create_rectangle(w // 2 - _bw, h // 2 - 18, w // 2 + _bw, h // 2 + 18, fill="#0f0c09", outline="#4a3f30")
+        cv.create_text(w // 2, h // 2 - 8, text=("🕵 " + q)[:mx], fill="#e8dcc0", font=("Courier New", 10, "bold"))
+        nd = len([c for c in case.get("clues", []) if c.get("found")])
+        cv.create_text(w // 2, h // 2 + 9, text=(f"📁 {nd} pièce(s)" + (" · CLASSÉE" if case.get("closed") else ""))[:mx],
+                       fill="#d9b26b", font=("Courier New", 8, "italic"))
+        sm = getattr(self, "_pl_smoke", 0)
+        if sm > 0:  # volute de fumée (nouveau tour)
+            for k in range(4):
+                yy = h - (18 - sm) * 3 - k * 9
+                cv.create_oval(40 + k * 4 - 8, yy - 5, 40 + k * 4 + 8, yy + 5, outline="#8c7d62", width=1)
+            self._pl_smoke = sm - 1
+
+    def _pl_title_card(self):
+        """Image-titre film noir procédurale (jamais ANSI) pour l'intro du Polar."""
+        try:
+            from PIL import Image as _I, ImageDraw as _D, ImageFont as _F
+            W, H, _cw = self._game_gen_size("")
+            im = _I.new("RGB", (W, H), (20, 17, 13))
+            dr = _D.Draw(im)
+            for y in range(H):
+                t = y / max(1, H)
+                dr.line([(0, y), (W, y)], fill=(int(58 - 36 * t), int(46 - 30 * t), int(40 - 24 * t)))
+            rnd = random.Random(1947)
+            lx, ly = int(W * .8), int(H * .22)
+            for r_ in range(int(H * .4), 0, -5):  # halo du lampadaire
+                c = int(80 * (1 - r_ / (H * .4)))
+                dr.ellipse([lx - r_, ly - r_ // 2, lx + r_, ly + r_ // 2], fill=(52 + c, 42 + c, 30 + c // 2))
+            x = 0
+            while x < W:  # immeubles
+                bw, bh = rnd.randint(W // 14, W // 7), rnd.randint(int(H * .3), int(H * .7))
+                dr.rectangle([x, H - bh, x + bw, H], fill=(12, 10, 8))
+                for wy in range(H - bh + 12, H - 20, 22):
+                    for wx in range(x + 8, x + bw - 10, 18):
+                        if rnd.random() < 0.22:
+                            dr.rectangle([wx, wy, wx + 7, wy + 10], fill=(224, 164, 88))
+                x += bw + rnd.randint(2, 10)
+            dr.rectangle([lx - 3, ly, lx + 3, H], fill=(30, 26, 20))
+            dr.ellipse([lx - 10, ly - 8, lx + 10, ly + 8], fill=(255, 226, 160))
+            dr.rectangle([int(W * .08), int(H * .55), int(W * .08) + 70, int(H * .55) + 22], fill=(40, 10, 8))
+            dr.text((int(W * .08) + 10, int(H * .55) + 3), "HOTEL", fill=(224, 83, 61))
+            cx, base, bh2 = int(W * .62), H - 4, int(H * .34)  # silhouette du détective
+            dr.polygon([(cx - 34, base), (cx - 22, base - bh2), (cx + 22, base - bh2), (cx + 34, base)], fill=(6, 5, 4))
+            dr.ellipse([cx - 14, base - bh2 - 30, cx + 14, base - bh2 - 2], fill=(6, 5, 4))
+            dr.rectangle([cx - 30, base - bh2 - 30, cx + 30, base - bh2 - 25], fill=(6, 5, 4))
+            dr.rectangle([cx - 15, base - bh2 - 46, cx + 15, base - bh2 - 27], fill=(6, 5, 4))
+            for _ in range(500):  # neige
+                dr.point((rnd.randint(0, W), rnd.randint(0, H)), fill=(216, 210, 196))
+            try:
+                f1 = _F.truetype("courbd.ttf", max(22, H // 9))
+                f2 = _F.truetype("cour.ttf", max(12, H // 24))
+            except Exception:
+                f1 = f2 = _F.load_default()
+            dr.text((int(W * .06) + 3, int(H * .12) + 3), "MONTRÉAL 1947", fill=(0, 0, 0), font=f1)
+            dr.text((int(W * .06), int(H * .12)), "MONTRÉAL 1947", fill=(224, 83, 61), font=f1)
+            dr.text((int(W * .065), int(H * .12) + max(22, H // 9) + 10), "La nuit du Red Light — une enquête Padawan",
+                    fill=(232, 220, 192), font=f2)
+            for k in range(2):
+                dr.rectangle([6 + k * 6, 6 + k * 6, W - 7 - k * 6, H - 7 - k * 6], outline=(140, 125, 98), width=2)
+            im = self._game_badge(im, "🕵 MONTRÉAL 1947")
+            ph = _ANSI.ImageTk.PhotoImage(im, master=self.game_txt)
+        except Exception as e:
+            log(f"pl title: {e}")
+            return False
+        T = self.game_txt
+        T.configure(state="normal")
+        T.insert("end", " ", ("gimgline",))
+        T.image_create("end", image=ph, padx=0, pady=4)
+        T.tag_add("gimgline", "end-2c")
+        T.insert("end", "\n", ("gimgline",))
+        T.configure(state="disabled")
+        self._game_imgs.append(ph)
+        return True
+
+    # ---- 📖 dossier d'enquête HTML (la « Chronique » du Polar)
+    def pl_chronicle(self, event=None, open_after: bool = True) -> Optional[str]:
+        st = self.game
+        if not st or self._game_fam() != "polar":
+            return None
+        try:
+            html_txt = game_casefile_html(st)
+            d = os.path.join(GAME_PARTIES_DIR, "chroniques")
+            os.makedirs(d, exist_ok=True)
+            hero = game_status_dict(st.get("status", ""))[1].get("NOM", "") or "detective"
+            slug = re.sub(r"[^a-z0-9]+", "_", _fold(hero).lower()).strip("_")[:30] or "detective"
+            path = os.path.join(d, f"dossier_{slug}_{time.strftime('%Y%m%d_%H%M%S')}.html")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(html_txt)
+        except Exception as e:
+            log(f"dossier html: {e}")
+            self._game_flash(f"📖 Dossier impossible : {e}", GAME_COLORS["bad"])
+            return None
+        self._game_flash(f"📖 Dossier d'enquête écrit : {os.path.basename(path)}", GAME_COLORS["green"])
+        self._game_w(f"📖 Dossier d'enquête enregistré : {path}\n", "sys")
+        if open_after:
+            try:
+                import webbrowser
+                webbrowser.open("file:///" + path.replace("\\", "/"))
+            except Exception:
+                pass
+        return path
+
+
+    # ---- 🎲 dés noirs du Polar (copie recolorée des dés de la Légende)
+    def _pl_dice_show(self, title: str, groups, verdict: str = "", then=None, ms: int = 1300) -> None:
+        done = {"ok": False}
+        top = None
+
+        def fin():
+            if done["ok"]:
+                return
+            done["ok"] = True
+            try:
+                if top is not None:
+                    top.destroy()
+            except Exception:
+                pass
+            if then:
+                try:
+                    then()
+                except Exception as e:
+                    log(f"pl dice then: {e}")
+        try:
+            top = tk.Toplevel(self)
+            top.overrideredirect(True)
+            try:
+                top.attributes("-topmost", True)
+            except Exception:
+                pass
+            W, H = 560, 92 + 56 * max(1, len(groups)) + (30 if verdict else 0)
+            x = self.winfo_rootx() + max(0, (self.winfo_width() - W) // 2)
+            y = self.winfo_rooty() + max(0, (self.winfo_height() - H) // 3)
+            top.geometry(f"{W}x{H}+{x}+{y}")
+            self._pl_dice_win = top
+            cv = tk.Canvas(top, width=W, height=H, bg="#1c1813", highlightthickness=4, highlightbackground="#4a3f30")
+            cv.pack(fill="both", expand=True)
+        except Exception as e:
+            log(f"pl dice: {e}")
+            top = None
+            fin()
+            return
+        N = 11
+        step = {"n": 0}
+        PIPS = {1: [(.5, .5)], 2: [(.27, .27), (.73, .73)], 3: [(.25, .25), (.5, .5), (.75, .75)],
+                4: [(.27, .27), (.73, .27), (.27, .73), (.73, .73)], 5: [(.25, .25), (.75, .25), (.5, .5), (.25, .75), (.75, .75)],
+                6: [(.27, .2), (.73, .2), (.27, .5), (.73, .5), (.27, .8), (.73, .8)]}
+
+        def face(x0, y0, v, s=40, rot=0):
+            cv.create_rectangle(x0 + rot, y0 - rot, x0 + s + rot, y0 + s - rot, fill="#e8dcc0", outline="#14110d", width=2)
+            for px, py in PIPS.get(v, PIPS[1]):
+                r = s * .09
+                cv.create_oval(x0 + px * s - r + rot, y0 + py * s - r - rot, x0 + px * s + r + rot, y0 + py * s + r - rot,
+                               fill="#14110d", outline="")
+
+        def draw():
+            try:
+                if not top.winfo_exists():
+                    return
+            except Exception:
+                return
+            k = step["n"]
+            cv.delete("all")
+            cv.create_rectangle(8, 8, W - 8, H - 8, outline="#8c7d62", width=1)
+            cv.create_text(W // 2, 24, text="🎲 " + title, fill="#e0a458", font=("Courier New", 14, "bold"))
+            for i, (lab, dice, bonus, total) in enumerate(groups):
+                y0 = 48 + i * 56
+                cv.create_text(18, y0 + 20, text=str(lab)[:20], anchor="w", fill="#e8dcc0", font=("Courier New", 11, "bold"))
+                for j, v in enumerate(dice):
+                    fin_ = k >= N
+                    face(200 + j * 52, y0 + (0 if fin_ else random.randint(-5, 5)), v if fin_ else random.randint(1, 6),
+                         rot=0 if fin_ else random.randint(-3, 3))
+                if k >= N:
+                    txt = "+".join(map(str, dice)) + (f" {'+' if bonus >= 0 else '−'} {abs(bonus)}" if bonus else "") + f" = {total}"
+                    cv.create_text(W - 18, y0 + 20, text=txt, anchor="e", fill="#d9b26b", font=("Consolas", 13, "bold"))
+            if k >= N and verdict:
+                cv.create_text(W // 2, H - 26, text=verdict, fill="#e0533d", font=("Courier New", 12, "bold italic"), width=W - 40)
+            step["n"] += 1
+            if k < N:
+                self.after(60, draw)  # (pas top.after : top est détruite dans fin)
+            elif k == N:
+                self.after(ms, fin)
+        draw()
+        top.bind("<Button-1>", lambda e: fin())
+        self.after(ms + 3000, fin)  # filet de sécurité
+
+
     # ---- 🗺 carte stellaire (F9)
     def gx_map(self, event=None):
         st = self.game
         if st and self._game_fam() == "legende":  # v41.6 : F9 = carte des royaumes
             return self.lg_map(event)
+        if st and self._game_fam() == "polar":  # v41.8 : F9 = plan de Montréal 1947
+            return self.pl_map(event)
         if not st or self._game_fam() != "galaxie":
             return None
         w = getattr(self, "_gx_map_win", None)
@@ -15526,6 +19702,12 @@ class Padawan(tk.Tk):
                     activeforeground="#1a1408", font=("Segoe UI", 11), bd=0)
         cur = (self.game or {}).get("pid", "")
         games = self._game_prompts()
+        self._gm_prewarm()  # v41.9 : dolphin3:8b se charge en silence pendant que Marc choisit
+        info = self._gm_paused_ok()
+        if info:
+            m.add_command(label=f"▶  Reprendre la partie — {info.get('name', '')[:40]}  (tour {info.get('turn', 0)})",
+                          command=self._gm_resume)
+            m.add_separator()
         if not games:
             m.add_command(label="     (aucun jeu — ✨ en créer un)", state="disabled")
         for p in games:
@@ -16151,6 +20333,13 @@ class Padawan(tk.Tk):
         self._stop_pulse()
         self._stop_mission_pulse()
         self._stop_mission_elapsed()
+        try:  # v41.9 : la partie est sauvée, l'ambiance coupée, les tâches de fond remises en priorité normale
+            if getattr(self, "game", None):
+                self._game_autosave()
+            self._gm_amb_stop()
+            self._gm_bg_resume(sync=True)
+        except Exception:
+            pass
         try:  # v40.0 : arrête les programmes / serveurs d'aperçu lancés par l'Atelier
             if getattr(self, "_atelier", None) is not None:
                 self._atelier.shutdown()

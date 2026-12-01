@@ -28,10 +28,12 @@ Une IA qui tourne sur ton PC, un archiveur de vidéos et de pages web, un journa
 > **Tes outils, ton PC, tes données. Gratuit, en français, sans compte et sans abonnement, pour toujours.**
 
 
-## ✨ Nouveautés (v1.7.0 — 24 novembre 2026)
+## ✨ Nouveautés (v1.8.0 — 1er décembre 2026)
 
 Padawan, ce n'est plus seulement l'assistant, l'archiveur et le journal. Tu peux aussi **jouer**, **programmer** et **générer des images** — toujours en local, en français, sans compte.
 
+- 🛰 **Mode Jeu immersif et nouveau jeu *Coureurs d'étoiles*.** En lançant une partie, Padawan passe en **plein écran sans distraction** (grande image, gros choix 1-4, `Échap` = pause + sauvegarde). Nouveau : **Coureurs d'étoiles — la Traite du Fleuve galactique**, du commerce interstellaire façon BBS des années 90, à la québécoise (36 secteurs, comptoirs aux prix qui bougent, planètes à coloniser, palmarès). **Polar — Montréal 1947** devient une vraie enquête (coupable caché, interrogatoires, plan de la ville) et **Fallout** et **Donjon** ont maintenant de vrais dés, une feuille de personnage et une quête en 5 chapitres : Padawan tient les comptes, le modèle raconte seulement.
+- ✍️ **Français plus soigné et images plus fiables.** Narration au « tu », passé simple ramené au présent, verbes inventés corrigés ; si ComfyUI plante, il est relancé en quelques secondes. L'Archiveur télécharge de nouveau les vidéos YouTube (moteur JavaScript `deno` détecté automatiquement).
 - 🎮 **Jeux illustrés.** Dans **Fallout**, une image en couleur est générée **à chaque action** sur ton PC (ComfyUI + SD-Turbo). Menu **🖼** (Générées, banque, fixes…), **« Autre action »** libre, inventaire et barres qui se mettent à jour. Deux nouveaux jeux : **Galaxie 42** (aventure spatiale humoristique, ordinateur de bord, carte stellaire `F9`) et **La Légende s'écrit** (médiéval-fantastique sans numéros de page, combats aux dés, magie, carte des royaumes `F9`, compagnons, et **📖 Chronique** : ta partie en livre illustré HTML). Sans ComfyUI, les **banques d'images incluses** prennent le relais.
 - 💻 **Atelier** (`Ctrl+K`). Chat à gauche, éditeur de code à droite (onglets, numéros de ligne, couleurs). Aperçu web qui se recharge, Python exécuté dans un panneau, déploiement vers le dossier Python (`C:\py` s'il existe), un dossier web local, ou FTP / FTPS / SFTP. Les changements de l'IA passent par un diff (Appliquer / Refuser) et une copie `.bak`. Bouton **📋 Copier le code** sous chaque bloc, outil **🖼→ANSI** dans l'Atelier.
 - 🎨 **Studio d'images** (`Ctrl+G`, optionnel). Ton idée en français devient une image générée sur ton PC (ComfyUI + SD-Turbo). 6 styles, variations, galerie, version ANSI à côté. ComfyUI et les modèles d'images ne sont pas inclus dans le setup.
@@ -42,7 +44,7 @@ Padawan, ce n'est plus seulement l'assistant, l'archiveur et le journal. Tu peux
 | <img src="docs/img/jeu-fallout.jpg" alt="Fallout : image couleur générée à chaque action, Pip-Boy et Autre action"><br><sub>Fallout : image générée à chaque action, inventaire et « Autre action »</sub> | <img src="docs/img/jeu-galaxie42.jpg" alt="Galaxie 42 : accostage à la starbase, ordinateur de bord et carte stellaire"><br><sub>Galaxie 42 : starbase, ordinateur de bord et carte stellaire (F9)</sub> |
 | <img src="docs/img/jeu-legende.jpg" alt="La Légende s'écrit : auberge illustrée, feuille d'aventure et Chronique"><br><sub>La Légende s'écrit : auberge, feuille d'aventure, carte et Chronique</sub> | <img src="docs/img/atelier.jpg" alt="Atelier : chat à gauche, éditeur à droite, boutons Aperçu, ANSI et Déployer"><br><sub>Atelier (Ctrl+K) : éditeur, aperçu, 🖼→ANSI et déploiement</sub> |
 
-Le détail de chaque version est plus bas, à partir de [Nouveautés v1.7.0](#-nouveautés-v170--jeux-illustrés-galaxie-42-et-la-légende-sécrit-24-novembre-2026).
+Le détail de chaque version est plus bas, à partir de [Nouveautés v1.8.0](#-nouveautés-v180--coureurs-détoiles-mode-jeu-immersif-et-vrais-moteurs-daventure-1er-décembre-2026).
 
 ## 🙋 Pour qui ?
 
@@ -53,7 +55,7 @@ Padawan est fait pour toi si tu te reconnais dans une de ces phrases :
 - 📓 **« Je veux un carnet ou un journal à moi, pas une appli dans le nuage. »** Le Journal de bord et le Grimoire sont privés par défaut.
 - 🧰 **« J'aime les bons vieux outils Windows, rapides, au clavier. »** Gestionnaire de fichiers à la Norton Commander, Arsenal d'outils Windows, Facteur qui range tes téléchargements.
 - 🕹️ **« Le Commodore 64, MS-DOS et Windows 98 me rappellent de bons souvenirs. »** Le coin Rétro, avec des jeux gratuits et légaux seulement.
-- 🎮 **« Je veux jouer ou programmer, sans quitter Padawan. »** Des jeux illustrés en couleur (Fallout, Galaxie 42, La Légende s'écrit), un Atelier de code et un Studio d'images, le tout en local.
+- 🎮 **« Je veux jouer ou programmer, sans quitter Padawan. »** Des jeux illustrés en couleur (Fallout, Polar, Galaxie 42, La Légende s'écrit, Coureurs d'étoiles), un Atelier de code et un Studio d'images, le tout en local.
 - 🇫🇷🇨🇦 **« Je veux que ce soit en français, du début à la fin. »** Interface, aide `F1` et guides sont en français, faits au Québec.
 
 Pas besoin d'être programmeur ni d'avoir un compte GitHub : tu télécharges un fichier, tu double-cliques, et c'est parti.
@@ -117,7 +119,11 @@ Ces fonctions font partie de **Padawan IA**. Elles ont leur propre fenêtre, leu
 - **Fallout** (Terres désolées du Québec) : une image en couleur à chaque action (choix cliqué ou action libre, gros plan quand tu examines un objet), menu **🖼**, fenêtre maximisée, **inventaire et jauges qui se mettent à jour**, dés, quêtes.
 - **Galaxie 42** : aventure spatiale humoristique, ordinateur de bord (coque, carburant, oxygène, énergie), missions des starbases, **carte stellaire (`F9`)** avec coût de saut, ciel étoilé animé.
 - **La Légende s'écrit** : aventure médiévale-fantastique continue, sans numéros de page. Feuille d'aventure tirée aux dés (HABILETÉ, ENDURANCE, CHANCE, MAGIE), **combats aux dés** (assaut, chance, sort, potion, parlementer, fuir), voyages, quêtes d'auberge, réputation, compagnons, monde qui se souvient, **carte des royaumes (`F9`)**, et **📖 Chronique** (livre illustré HTML).
-- Aussi : **Polar**, **Donjon**, et **Créer un jeu**. Tu peux rouvrir une partie sauvegardée.
+- **Coureurs d'étoiles — la Traite du Fleuve galactique** : commerce interstellaire façon BBS des années 90, à la québécoise. 36 secteurs, comptoirs (Minerai du Bouclier, Denrées de la Beauce, Quincaillerie) aux prix qui bougent, Quai-Étoile, planètes à coloniser, palmarès des fortunes. Padawan tient les comptes, le modèle raconte seulement.
+- **Polar — Montréal 1947** : vraie enquête (coupable tiré au sort et caché, indices cohérents, fausses pistes), 5 profils de détective aux dés, interrogatoires, dossier (`F7`), plan de la ville (`F9`), accusation finale et 📖 dossier d'enquête HTML.
+- **Fallout** et **Donjon BBS** : Padawan lance les dés et tient la feuille (vie, jauges, inventaire, niveaux), quête en 5 chapitres avec boss.
+- 🖥 **Mode Jeu immersif** : plein écran sans distraction, grande image entière (sans zoom ni rognage), gros choix 1-4, `Échap` = pause + sauvegarde, ▶ Reprendre, ambiances sonores (`M`).
+- Aussi : **Créer un jeu**. Tu peux rouvrir une partie sauvegardée.
 - ⚠️ Les images générées demandent **ComfyUI + SD-Turbo** sur ton PC (non inclus). Sans eux, chaque jeu utilise sa **banque d'images incluse**.
 
 ### 💻 Atelier (`Ctrl+K`)
@@ -194,12 +200,22 @@ Au premier lancement, Windows peut afficher un écran bleu « **Windows a proté
 - 📖 **Le code est ouvert** : tout ce que fait l'installateur est lisible dans ce dépôt ([`installer/`](installer/), [`INSTALLER.bat`](INSTALLER.bat)).
 - 🗜️ **Plan B sans .exe** : `Padawan-Projet.zip`, à extraire puis `INSTALLER.bat`.
 
-| Fichier (version 1.7.0) | SHA256 |
+| Fichier (version 1.8.0) | SHA256 |
 |---|---|
-| `Padawan-Setup.exe` | `AC5A234001C1A01FDAE520E81D5BFBD6691BC9A66360491B8C4FC4755D6EA43C` |
-| `Padawan-Projet.zip` | `7FD9B7DF4B156F941C88CDCA3A60C65BEE4D5E223D409F7E6F713BC4640A1E0C` |
+| `Padawan-Setup.exe` | `936BC6CD8B71324690A77EE85F2467643F16DE2EBAAC1FC4E77753DA0C6CD275` |
+| `Padawan-Projet.zip` | `2BFB0D088EE58843675DD951A40670D0F621A115C94F190353A05114B9E16F85` |
 
 <sub>Les empreintes changent à chaque nouvelle version ; celles de la version la plus récente sont aussi indiquées dans les notes de la release.</sub>
+
+## ✨ Nouveautés v1.8.0 : Coureurs d'étoiles, mode Jeu immersif et vrais moteurs d'aventure (1er décembre 2026)
+- 🖥 **Mode Jeu immersif** : en lançant une partie, Padawan passe en plein écran sans distraction. Grande image avec fondu (entière, sans zoom ni rognage), visionneuse (`V`), galerie, 💾 enregistrer l'image, récit lisible à côté, gros choix 1-4, action libre, stats repliables (`I`). `Échap` : sauvegarde + pause et retour à Padawan, puis ▶ Reprendre la partie. Ambiances sonores (`M`), animations d'attente par jeu, images environ 10 fois plus rapides.
+- 🛰 **Nouveau jeu *Coureurs d'étoiles — la Traite du Fleuve galactique*** : commerce interstellaire façon BBS des années 90, à la québécoise. 36 secteurs, comptoirs aux prix qui bougent, Quai-Étoile, planètes à coloniser, Carcajous et Grippe-Sous, palmarès des fortunes, thème terminal avec connexion modem.
+- 🕵 **Polar — Montréal 1947 refait** : coupable tiré au sort et caché, indices cohérents, fausses pistes, 5 profils de détective aux dés, interrogatoires avec mémoire des témoins, dossier (`F7`), plan de la ville (`F9`), 4 dénouements, dossier d'enquête en HTML.
+- 🎲 **Fallout et Donjon BBS** : Padawan lance les dés et tient la feuille (vie, jauges, inventaire, XP et niveaux). Quête en 5 chapitres avec boss, rencontres, butin et écussons. Le modèle raconte seulement.
+- ✍️ **Français soigné** : narration au « tu », passé simple ramené au présent, verbes inventés corrigés dans les choix (lexique d'après [Grammalecte](https://grammalecte.net/) / LibreOffice, licence MPL 2.0).
+- 🩺 **Images plus fiables** : un plantage de ComfyUI est détecté en quelques secondes et le moteur est relancé ; premier chargement avec la mémoire vidéo libérée, pour les PC de 8 Go.
+- 📦 **Archiveur** : les vidéos YouTube se téléchargent de nouveau. yt-dlp exige maintenant un moteur JavaScript : l'Archiveur trouve `deno` tout seul (installé avec `winget install DenoLand.Deno`).
+- ⚠️ Les images générées demandent toujours **ComfyUI installé sur ton PC** (non inclus). Sans lui, les jeux utilisent leur banque d'images incluse (Coureurs d'étoiles est un jeu de texte, il n'en a pas besoin).
 
 ## ✨ Nouveautés v1.7.0 : jeux illustrés, Galaxie 42 et La Légende s'écrit (24 novembre 2026)
 - 🖼 **Fallout en images couleur** : une image est générée **à chaque action** (choix cliqué ou action libre, gros plan quand tu examines un objet) avec ComfyUI + SD-Turbo, sur ton PC. Menu **🖼** : Générées / Banque / Fixes / NON, à chaque action ou seulement au changement de scène. L'image précédente reste affichée pendant le dessin.
@@ -271,7 +287,7 @@ Au premier lancement, Windows peut afficher un écran bleu « **Windows a proté
 | Outil | En deux mots |
 |---|---|
 | 🤖 **Padawan IA** | Un assistant vivant qui discute avec toi grâce à une IA installée sur ton PC (Ollama, dolphin3:8b par défaut). Réponses courtes, équilibrées ou développées, avec un « 💡 Pour aller plus loin ». Tes questions restent chez toi. |
-| 🎮 **Jeux illustrés** | Fallout, Galaxie 42, La Légende s'écrit : images en couleur à chaque action, combats, cartes, Chronique HTML. Banques d'images incluses ; ComfyUI optionnel. |
+| 🎮 **Jeux illustrés** | Fallout, Donjon, Polar, Galaxie 42, La Légende s'écrit, Coureurs d'étoiles : mode plein écran, images en couleur à chaque action, combats, cartes, Chronique HTML. Banques d'images incluses ; ComfyUI optionnel. |
 | 💻 **Atelier** | `Ctrl+K` : éditeur de code, aperçu web, Python, déploiement (`C:\py`, web local, FTP/SFTP), 🖼→ANSI, copier-coller partout. |
 | 🎨 **Studio d'images** | `Ctrl+G` : images générées en local (ComfyUI + SD-Turbo), 6 styles, galerie. Optionnel, ComfyUI à part. |
 | 🧠 **Modèles** | `Ctrl+M` : ce que ton PC peut faire tourner, installation et activation Ollama en un clic, banc d'essai. |

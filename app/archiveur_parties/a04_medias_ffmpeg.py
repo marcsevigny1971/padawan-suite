@@ -195,6 +195,23 @@ def _prepend_path(directory):
         os.environ["PATH"] = directory + os.pathsep + cur
 
 
+def find_deno():
+    """deno.exe pour yt-dlp (YouTube exige un moteur JavaScript) : PATH, puis dossiers winget / installation par defaut."""
+    p = shutil.which("deno")
+    if p:
+        return p
+    la = os.environ.get("LOCALAPPDATA", "")
+    cands = [os.path.join(la, "Microsoft", "WinGet", "Links", "deno.exe"), os.path.join(os.path.expanduser("~"), ".deno", "bin", "deno.exe")]
+    try:
+        pk = os.path.join(la, "Microsoft", "WinGet", "Packages")
+        cands += [os.path.join(pk, d, "deno.exe") for d in os.listdir(pk) if d.lower().startswith("denoland.deno")]
+    except OSError:
+        pass
+    for c in cands:
+        if os.path.isfile(c):
+            return c
+    return None
+
 def find_ffmpeg():
     """Retourne le chemin absolu de ffmpeg.exe, ou None."""
     global _FFMPEG_DIR_CACHE
