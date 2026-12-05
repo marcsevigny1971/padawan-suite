@@ -10,9 +10,9 @@ import os, sys, re, json, time, zipfile, threading, queue, subprocess, webbrowse
 import urllib.request
 
 APP = "Tableau de bord"
-VERSION = "1.8.0"
-SUITE_VERSION = "2026.12.01"   # comparaison texte avec padawan_version.json (toujours AAAA.MM.JJ)
-SUITE_LABEL = "1.8.0"
+VERSION = "1.8.1"
+SUITE_VERSION = "2026.12.05"   # comparaison texte avec padawan_version.json (toujours AAAA.MM.JJ)
+SUITE_LABEL = "1.8.1"
 SUITE_AFFICHE = f"{SUITE_LABEL} ({SUITE_VERSION})"
 HERE = os.path.dirname(os.path.abspath(__file__))
 IS_WIN = os.name == "nt"

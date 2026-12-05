@@ -1118,6 +1118,9 @@ class _GrimoireAppPartie2:
                 if typ == "image":
                     lab.bind("<Button-1>", lambda _e: self.view_image(it["id"]))
                     Tooltip(lab, "Clic : visionneuse (zoom, rotation, plein écran)")
+                elif typ in ("video", "audio", "voice") and fpath and os.path.isfile(fpath):
+                    lab.bind("<Button-1>", lambda _e, i=it["id"]: self.play_media(i))
+                    Tooltip(lab, "Clic : jouer la vidéo" if typ == "video" else "Clic : écouter")
                 elif url:
                     lab.bind("<Button-1>", lambda _e: open_url(url))
                     Tooltip(lab, "Clic : ouvrir dans le navigateur")
@@ -1152,6 +1155,18 @@ class _GrimoireAppPartie2:
             else:
                 mk_label(f, "⚠ Fichier introuvable : " + fpath, "ERR", "GSM", bg=C["PANEL"], wraplength=W, justify="left").pack(
                     anchor="w", padx=14, pady=(6, 2))
+        if typ in ("video", "audio", "voice") and fpath and os.path.isfile(fpath):
+            is_vid = typ == "video" and os.path.splitext(fpath)[1].lower() in VIDEO_EXT
+            barp = tk.Frame(f, bg=C["PANEL"])
+            barp.pack(anchor="w", padx=12, pady=(4, 8))
+            bplay = mk_button(
+                barp, "▶  Jouer la vidéo" if is_vid else "▶  Écouter",
+                lambda i=it["id"]: self.play_media(i), "accent",
+                tip=("Joue la vidéo en grand, avec le lecteur de la suite (comme dans l'Archiveur). "
+                     "Échap pour fermer. Si ce lecteur n'est pas là, elle s'ouvre avec le lecteur de Windows.")
+                if is_vid else "Écouter dans le Grimoire (pause et retour en arrière possibles)")
+            bplay.configure(padx=20, pady=12)
+            bplay.pack(side="left")
         # boutons
         acts: List[Tuple[str, Callable, str]] = []
         if typ in ("audio", "voice") or (typ == "video" and fpath and os.path.splitext(fpath)[1].lower() in AUDIO_EXT):
@@ -1255,6 +1270,56 @@ class _GrimoireAppPartie2:
         except Exception:
             pass
         self.after(250, self._tick_player)
+
+
+    def play_media(self, iid: int):
+        """▶ Jouer : vidéo en grand (ffplay, le même moteur que l'Archiveur), son dans le Grimoire, sinon lecteur Windows."""
+        it = self.store.item(iid)
+        if not it:
+            return
+        p = Paths.abs(it.get("file") or "")
+        if not p or not os.path.isfile(p):
+            messagebox.showinfo(
+                APP_NAME,
+                "Le fichier n'est pas encore dans le dossier du Grimoire.\n\n"
+                "S'il vient de l'Archiveur, attends la copie automatique (ou envoie-le à nouveau).",
+                parent=self)
+            return
+        ext = os.path.splitext(p)[1].lower()
+        if ext in AUDIO_EXT or it["type"] in ("audio", "voice"):
+            return self.play_toggle(iid)
+        self._play_video(p, it.get("title") or os.path.basename(p))
+
+    def _play_video(self, path: str, title: str) -> None:
+        try:
+            self.player.stop()
+        except Exception:
+            pass
+        prev = getattr(self, "_ffplay_proc", None)
+        if prev is not None and prev.poll() is None:
+            try:
+                prev.kill()
+            except Exception:
+                pass
+        ff = find_ff_tool("ffplay")
+        if not ff:
+            open_path(path)
+            self.set_status("Ouvert avec le lecteur de Windows (ffplay n'est pas installé).", "WARN")
+            return
+        try:
+            sw = self.winfo_screenwidth()
+            w = min(1280, max(800, int(sw * 0.75)))
+            h = int(w * 9 / 16)
+            args = [ff, "-autoexit", "-hide_banner", "-loglevel", "warning",
+                    "-window_title", ("Grimoire — " + title)[:80],
+                    "-x", str(w), "-y", str(h), path]
+            self._ffplay_proc = subprocess.Popen(args)
+            self.set_status("▶ Lecture : Échap ou ferme la fenêtre pour arrêter.", "OK")
+        except Exception as ex:
+            if messagebox.askyesno(APP_NAME,
+                                   f"Lecture intégrée impossible : {ex}\n\nOuvrir avec le lecteur de Windows ?",
+                                   parent=self):
+                open_path(path)
 
     def play_toggle(self, iid: int):
         it = self.store.item(iid)

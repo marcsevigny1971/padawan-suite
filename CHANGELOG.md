@@ -1,5 +1,11 @@
 # Journal des versions — Padawan Suite
 
+## v1.8.1 — 2026.12.05 — 🎬 Vidéos de l'Archiveur jouables dans le Grimoire
+- **Envoyer au Grimoire** copie maintenant la vidéo (ou le son) dans le dossier du sujet, avec la vignette, la note et le lien d'origine. Une barre de progression s'affiche pendant la copie des gros fichiers.
+- Dans le Grimoire, un gros bouton **▶ Jouer la vidéo** (ou **▶ Écouter**) lance le média : lecteur intégré (ffplay, comme dans l'Archiveur), ou le lecteur Windows au besoin. Un clic sur la vignette joue aussi la vidéo locale.
+- Les fiches déjà envoyées (vignette et note seulement, fichier encore dans l'Archiveur) sont copiées automatiquement au prochain lancement du Grimoire.
+- Archiveur 5.2, Grimoire 1.6, Tableau de bord 1.8.1 (suite 1.8.1, 2026.12.05).
+
 ## v1.8.0 — 2026.12.01 — 🛰 Coureurs d'étoiles, 🎮 mode Jeu immersif et 🎲 de vrais moteurs d'aventure
 - Padawan v41.7 → v43.1.
 - 🎮 **Mode Jeu immersif** (v41.9) : au lancement d'une partie, Padawan passe en plein écran sans distraction — grande image avec fondu, visionneuse (`V`), galerie, 💾 enregistrer l'image, récit lisible à côté, gros choix 1-4, action libre, stats repliables (`I`). **Échap** = ⏸ retour à Padawan (sauvegarde + pause), ▶ Reprendre la partie. Ambiances sonores synthétisées (`M`), animations d'attente propres à chaque jeu, images environ 10 fois plus rapides, dolphin3:8b gardé chargé pendant la partie. Les images de jeu s'affichent entières, sans zoom ni rognage (v42.0).

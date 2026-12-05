@@ -15,6 +15,15 @@ Ce paquet installe toute la famille Padawan sur un PC Windows 10 ou 11 :
 
 Aucun droit administrateur n'est nécessaire.
 
+NOUVEAU DANS LA VERSION 1.8.1 (5 décembre 2026)
+-----------------------------------------------
+  - Envoyer une vidéo (ou un son) de l'Archiveur vers le Grimoire copie
+    maintenant le fichier dans le dossier du sujet, avec la vignette et
+    ta note. Dans le Grimoire, un gros bouton « ▶ Jouer » lance la
+    vidéo (lecteur intégré, ou le lecteur Windows au besoin). Une barre
+    de progression s'affiche pendant la copie. Les fiches déjà envoyées
+    sont mises à jour au prochain lancement du Grimoire.
+
 NOUVEAU DANS LA VERSION 1.8.0 (1er décembre 2026)
 -----------------------------------------------
 Padawan v43.1 : les jeux deviennent de vrais jeux, et tout se joue en plein écran.

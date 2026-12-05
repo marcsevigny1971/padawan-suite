@@ -114,35 +114,113 @@ def gr_add_subject(c, name: str, parent_id: Optional[int]) -> int:
     return int(cur.lastrowid)
 
 
-def gr_add_fiche(c, sid: int, root: str, entry: Dict[str, Any], info: Dict[str, Any]) -> int:
-    """cree une fiche dans le Grimoire (transaction courte) + lien « permanent » vers la copie locale."""
+
+def _gr_media_exts():
+    return (".mp4", ".webm", ".mkv", ".mov", ".m4v", ".avi", ".wmv", ".mpg", ".mpeg",
+            ".flv", ".3gp", ".ts", ".mp3", ".m4a", ".opus", ".flac", ".wav", ".ogg", ".aac")
+
+
+def _gr_is_audio(name: str) -> bool:
+    return os.path.splitext(name or "")[1].lower() in {".mp3", ".m4a", ".opus", ".flac", ".wav", ".ogg", ".aac", ".wma"}
+
+
+def gr_unique_path(folder: str, name: str) -> str:
+    base, ext = os.path.splitext(name)
+    dest = os.path.join(folder, name)
+    n = 2
+    while os.path.exists(dest):
+        dest = os.path.join(folder, f"{base}_{n}{ext}")
+        n += 1
+    return dest
+
+
+def gr_copy_file(src: str, dst: str, progress=None) -> None:
+    """Copie un média vers le dossier du Grimoire (avec progression pour les gros fichiers)."""
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    total = os.path.getsize(src)
+    copied = 0
+    part = dst + ".part"
+    try:
+        with open(src, "rb") as inf, open(part, "wb") as out:
+            while True:
+                buf = inf.read(1024 * 1024)
+                if not buf:
+                    break
+                out.write(buf)
+                copied += len(buf)
+                if progress:
+                    progress(copied, total, os.path.basename(src))
+        os.replace(part, dst)
+        try:
+            shutil.copystat(src, dst)
+        except OSError:
+            pass
+    except Exception:
+        try:
+            if os.path.isfile(part):
+                os.remove(part)
+        except OSError:
+            pass
+        raise
+
+
+def gr_add_fiche(c, sid: int, root: str, entry: Dict[str, Any], info: Dict[str, Any], progress=None) -> int:
+    """Cree une fiche dans le Grimoire : titre, note, vignette, lien d'origine, ET copie du média
+    (vidéo/son) dans medias/<sujet>/ — pas seulement un chemin vers l'Archiveur."""
     folder_name = str(entry.get("folder") or "")
     folder = os.path.join(root, folder_name)
     url = str(info.get("url") or info.get("webpage_url") or entry.get("url") or "")
     fi = gr_folder_info(folder)
     title = str(info.get("title") or folder_name)[:300]
     desc = str(info.get("description") or info.get("text") or "")[:20000]
-    typ = "video" if fi["video"] else "link"
+    main = str(fi.get("main") or "")
+    src_media = os.path.join(folder, main) if main and os.path.splitext(main)[1].lower() in _gr_media_exts() else ""
+    if src_media and not os.path.isfile(src_media):
+        src_media = ""
+    if src_media:
+        typ = "audio" if _gr_is_audio(main) else "video"
+    else:
+        typ = "video" if fi.get("video") else "link"
     site = str(info.get("platform") or info.get("extractor_key") or "")
     try:
         site = platform_label(info.get("platform")) or site
     except Exception:
         pass
     tags = ", ".join(str(t) for t in (info.get("tags") or []) if isinstance(t, str))[:400]
-    note = f"Archive locale : {folder}"
+    note = ""
     if info.get("notes"):
-        note += "\nNotes de l'Archiveur : " + str(info.get("notes"))
+        note = str(info.get("notes")).strip()
+    if src_media:
+        extra = "Vidéo copiée dans le dossier du Grimoire (tu peux la jouer ici)."
+        note = (note + "\n\n" + extra).strip() if note else extra
+    elif folder:
+        # page web archivée sans fichier média : on laisse le chemin de l'archive
+        loc = f"Archive locale : {folder}"
+        note = (str(info.get("notes")).strip() + "\n\n" + loc).strip() if info.get("notes") else loc
     body = json.dumps({"v": 1, "runs": [[note, []]]}, ensure_ascii=False, separators=(",", ":"))
-    meta = {"description": desc[:1500], "site": site, "pending": False, "fetched": gr_now(), "auto_title": False,
-            "source_archiveur": folder_name}
+    meta: Dict[str, Any] = {"description": desc[:1500], "site": site, "pending": False, "fetched": gr_now(),
+                            "auto_title": False, "source_archiveur": folder_name}
+    rel_file = ""
+    if src_media:
+        dest_dir = os.path.join(gr_data_dir(), "medias", str(sid))
+        os.makedirs(dest_dir, exist_ok=True)
+        dest = gr_unique_path(dest_dir, os.path.basename(src_media))
+        if progress:
+            progress(0, os.path.getsize(src_media), os.path.basename(src_media))
+        gr_copy_file(src_media, dest, progress)
+        rel_file = f"medias/{sid}/{os.path.basename(dest)}"
+        meta["filename"] = os.path.basename(dest)
+        meta["size"] = os.path.getsize(dest)
+        meta["original"] = src_media
     now = gr_now()
     c.execute("BEGIN IMMEDIATE")
     try:
         srt = c.execute("SELECT COALESCE(MAX(sort),0)+1 FROM items WHERE subject_id=?", (sid,)).fetchone()[0]
-        cur = c.execute("INSERT INTO items(subject_id,type,title,body,body_text,url,source,author,tags,extracted,meta,sort,created,updated) "
-                        "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                        (sid, typ, title, body, note, url, "Archiveur", str(info.get("uploader") or "")[:200], tags, desc,
-                         json.dumps(meta, ensure_ascii=False), srt, now, now))
+        cur = c.execute(
+            "INSERT INTO items(subject_id,type,title,body,body_text,url,file,source,author,tags,extracted,meta,sort,created,updated) "
+            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (sid, typ, title, body, note, url, rel_file, "Archiveur", str(info.get("uploader") or "")[:200], tags, desc,
+             json.dumps(meta, ensure_ascii=False), srt, now, now))
         iid = int(cur.lastrowid)
         thumb = ""
         if fi["capture"]:
@@ -169,7 +247,7 @@ def gr_add_fiche(c, sid: int, root: str, entry: Dict[str, Any], info: Dict[str, 
         except Exception:
             pass   # pas de recherche plein texte : le Grimoire reconstruit l'index au besoin
         if url:
-            fi.update({"source": "archiveur", "copie_le": now, "title": title})
+            fi.update({"source": "archiveur", "copie_le": now, "title": title, "media": rel_file})
             c.execute("INSERT OR REPLACE INTO archives(url,item_id,status,root,folder,info,created,updated) VALUES(?,?,?,?,?,?,?,?)",
                       (url, iid, "permanent", root, folder_name, json.dumps(fi, ensure_ascii=False), now, now))
         c.commit()
@@ -256,7 +334,7 @@ class GrimoireSendDialog(tk.Toplevel if tk is not None else object):  # type: ig
         Tooltip(b, "Fermer sans rien envoyer (Échap)")
         b = app._btn(bar, "📚 Envoyer", self.ok, hi=True)
         b.pack(side="right")
-        Tooltip(b, "Crée la fiche dans le Grimoire : titre, texte, image, lien d'origine et copie locale (✔ Permanent)")
+        Tooltip(b, "Crée la fiche dans le Grimoire : titre, note, image, lien d'origine, et copie la vidéo (ou le son) dans le dossier du sujet")
         self.bind("<Escape>", lambda _e: self.destroy())
         self.geometry("600x560")
         try:

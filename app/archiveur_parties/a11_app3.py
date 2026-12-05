@@ -464,8 +464,8 @@ class _ArchiveurAppPartie3:
         return os.path.join(os.path.dirname(os.path.abspath(__file__)), "grimoire1.py")
 
     def send_to_grimoire(self):
-        """📚 Envoyer au Grimoire : choisir le sujet, puis creer la fiche directement dans grimoire.db
-        (titre, texte, image, lien d'origine, copie locale « ✔ Permanent »). Marche Grimoire ouvert ou ferme."""
+        """📚 Envoyer au Grimoire : choisir le sujet, puis creer la fiche (titre, note, image, lien)
+        et copier la vidéo ou le son dans le dossier du sujet. Marche Grimoire ouvert ou ferme."""
         ents = self._selected_entries()
         if not ents:
             messagebox.showinfo(APP_NAME, "Choisis d'abord une archive (ou plusieurs) dans la liste.", parent=self)
@@ -512,18 +512,25 @@ class _ArchiveurAppPartie3:
         if not sid:
             return
         ids, err = [], ""
+        prog = {"win": None}
+
+        def _progress(done, total, name):
+            self._grimoire_progress_update(prog, done, total, name)
+
         try:
             c = gr_connect()
             subs = gr_subjects(c)
             for e, i in zip(ents, infos):
                 try:
-                    ids.append(gr_add_fiche(c, sid, root, e, i))
+                    ids.append(gr_add_fiche(c, sid, root, e, i, progress=_progress))
                 except Exception as ex:
                     err = str(ex)
             name = gr_path(subs, sid)
             c.close()
         except Exception as ex:
             err, name = str(ex), "?"
+        finally:
+            self._grimoire_progress_close(prog)
         if ids:
             msg = f"✔ Ajouté au Grimoire « {name} »" + ("" if len(ids) == 1 else f" ({len(ids)} fiches)")
             self.status.set(msg)
@@ -534,6 +541,52 @@ class _ArchiveurAppPartie3:
             self._grimoire_toast(msg, ids[0])
         if err:
             messagebox.showerror(APP_NAME, f"Envoi au Grimoire incomplet : {err}", parent=self)
+
+
+    def _grimoire_progress_update(self, prog, done, total, name):
+        """Petite fenêtre : « Copie de la vidéo dans le Grimoire… » avec barre de progression."""
+        try:
+            if prog.get("win") is None or not prog["win"].winfo_exists():
+                w = tk.Toplevel(self)
+                w.title("Envoi au Grimoire")
+                w.configure(bg=NC_BG)
+                w.transient(self)
+                w.resizable(False, False)
+                tk.Label(w, text="📁 Copie dans le dossier du Grimoire…", bg=NC_BG, fg=NC_HI, font=FONT_TITLE).pack(
+                    anchor="w", padx=16, pady=(14, 4))
+                prog["lbl"] = tk.Label(w, text="", bg=NC_BG, fg=NC_FG, font=FONT_UI, wraplength=420, justify="left")
+                prog["lbl"].pack(anchor="w", padx=16)
+                prog["bar"] = ttk.Progressbar(w, mode="determinate", length=420, maximum=100)
+                prog["bar"].pack(padx=16, pady=(8, 16))
+                w.update_idletasks()
+                w.geometry(f"+{self.winfo_rootx() + 80}+{self.winfo_rooty() + 80}")
+                try:
+                    w.grab_set()
+                except tk.TclError:
+                    pass
+                prog["win"] = w
+            total = total or 1
+            pct = max(0, min(100, int(100 * done / total)))
+            mo = total / (1024 * 1024)
+            fait = done / (1024 * 1024)
+            prog["lbl"].configure(text=f"{name}\n{fait:.1f} / {mo:.1f} Mo")
+            prog["bar"]["value"] = pct
+            prog["win"].update()
+        except Exception:
+            pass
+
+    def _grimoire_progress_close(self, prog):
+        w = prog.get("win")
+        if w is not None:
+            try:
+                w.grab_release()
+            except Exception:
+                pass
+            try:
+                w.destroy()
+            except Exception:
+                pass
+            prog["win"] = None
 
     def _grimoire_toast(self, msg: str, iid: int):
         try:

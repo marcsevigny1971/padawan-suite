@@ -610,7 +610,7 @@ class _ArchiveurAppPartie1:
             ("page", "📄 Page", self.open_selected_index, False, "Page archive locale (index.html) dans le navigateur"),
             ("folder", "📁 Dossier", self.open_selected_folder, False, "Ouvrir le dossier de l'archive"),
             ("grim", "📚 Envoyer au Grimoire", self.send_to_grimoire, False,
-             "Crée une fiche dans le Grimoire (choix du sujet) : titre, texte, image, lien et copie locale ✔ Permanent"),
+             "Crée une fiche dans le Grimoire (choix du sujet) : titre, note, image, lien, et copie la vidéo dans le dossier du sujet"),
             ("media", "✂ Outils média", self.open_media_tools, False,
              "Capture d'image, extrait vidéo, audio MP3, GIF animé (dossier extraits/)"),
             ("more", "⋯ Plus ▾", lambda: self._post_menu(self._act_btns["more"], self._build_more_menu()), False,

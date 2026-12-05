@@ -543,6 +543,73 @@ def remove_lot(store: Store, lot: str) -> int:
     return len(ids)
 
 
+
+def repair_archiveur_media(store: "Store", progress: Optional[Callable[[str], None]] = None) -> int:
+    """Copie dans medias/<sujet>/ les vidéos et sons envoyés par l'Archiveur qui n'avaient que la vignette."""
+    n = 0
+    try:
+        rows = store.q(
+            "SELECT id, subject_id, type, title, url, body_text, file FROM items "
+            "WHERE deleted IS NULL AND ifnull(file,'')='' AND (source='Archiveur' OR type IN ('video','audio'))"
+        )
+    except Exception:
+        return 0
+    media_ext = {".mp4", ".webm", ".mkv", ".mov", ".m4v", ".avi", ".wmv", ".mpg", ".mpeg", ".flv", ".3gp", ".ts",
+                 ".mp3", ".m4a", ".opus", ".flac", ".wav", ".ogg", ".aac"}
+
+    def _from_archives(it) -> str:
+        try:
+            recs = store.q("SELECT root, folder, info FROM archives WHERE item_id=? OR url=?",
+                           (it["id"], it.get("url") or ""))
+        except Exception:
+            recs = []
+        for rec in recs:
+            folder = os.path.join(rec["root"] or "", rec["folder"] or "")
+            main = ""
+            try:
+                main = (json.loads(rec["info"] or "{}") or {}).get("main") or ""
+            except Exception:
+                main = ""
+            cand = os.path.join(folder, main) if main else ""
+            if cand and os.path.isfile(cand):
+                return cand
+            if os.path.isdir(folder):
+                vids = [f for f in os.listdir(folder) if os.path.splitext(f)[1].lower() in media_ext]
+                if vids:
+                    vids.sort(key=lambda f: -os.path.getsize(os.path.join(folder, f)))
+                    return os.path.join(folder, vids[0])
+        return ""
+
+    def _from_note(it) -> str:
+        txt = it.get("body_text") or ""
+        if "Archive locale :" in txt:
+            folder = txt.split("Archive locale :", 1)[1].split("\n", 1)[0].strip()
+            if os.path.isdir(folder):
+                vids = [f for f in os.listdir(folder) if os.path.splitext(f)[1].lower() in media_ext]
+                if vids:
+                    vids.sort(key=lambda f: -os.path.getsize(os.path.join(folder, f)))
+                    return os.path.join(folder, vids[0])
+        return ""
+
+    for it in rows:
+        src = _from_archives(it) or _from_note(it)
+        if not src or not os.path.isfile(src):
+            continue
+        if progress:
+            progress(f"Copie « {it.get('title') or os.path.basename(src)} » dans le Grimoire…")
+        try:
+            rel = store.import_file(src, int(it["subject_id"]), move=False)
+            store.update_item(int(it["id"]), touch=False, file=rel)
+            try:
+                enrich_file(store, int(it["id"]))
+            except Exception:
+                pass
+            n += 1
+        except Exception:
+            logger.warning("réparation média fiche %s : impossible de copier %s", it["id"], src)
+    return n
+
+
 def enrich_any(store: Store, iid: int, ocr: bool = False) -> None:
     it = store.item(iid)
     if not it:

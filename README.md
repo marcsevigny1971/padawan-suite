@@ -28,7 +28,13 @@ Une IA qui tourne sur ton PC, un archiveur de vidéos et de pages web, un journa
 > **Tes outils, ton PC, tes données. Gratuit, en français, sans compte et sans abonnement, pour toujours.**
 
 
-## ✨ Nouveautés (v1.8.0 — 1er décembre 2026)
+## ✨ Nouveautés (v1.8.1 — 5 décembre 2026)
+
+- 🎬 **Vidéos de l'Archiveur dans le Grimoire.** « Envoyer au Grimoire » copie maintenant la vidéo (ou le son) dans le dossier du sujet, avec la vignette et ta note. Un gros bouton **▶ Jouer** lance la vidéo dans le Grimoire. Les fiches déjà envoyées sont mises à jour au prochain lancement.
+
+Le détail de cette version est plus bas, à partir de [Nouveautés v1.8.1](#-nouveautés-v181--vidéos-de-larchiveur-jouables-dans-le-grimoire-5-décembre-2026). Les nouveautés de la [v1.8.0](#-nouveautés-v180--coureurs-détoiles-mode-jeu-immersif-et-vrais-moteurs-daventure-1er-décembre-2026) (mode Jeu immersif, Coureurs d'étoiles, Polar, dés) restent d'actualité.
+
+## ✨ Nouveautés de la v1.8.0 (1er décembre 2026)
 
 Padawan, ce n'est plus seulement l'assistant, l'archiveur et le journal. Tu peux aussi **jouer**, **programmer** et **générer des images** — toujours en local, en français, sans compte.
 
@@ -44,7 +50,7 @@ Padawan, ce n'est plus seulement l'assistant, l'archiveur et le journal. Tu peux
 | <img src="docs/img/jeu-fallout.jpg" alt="Fallout : image couleur générée à chaque action, Pip-Boy et Autre action"><br><sub>Fallout : image générée à chaque action, inventaire et « Autre action »</sub> | <img src="docs/img/jeu-galaxie42.jpg" alt="Galaxie 42 : accostage à la starbase, ordinateur de bord et carte stellaire"><br><sub>Galaxie 42 : starbase, ordinateur de bord et carte stellaire (F9)</sub> |
 | <img src="docs/img/jeu-legende.jpg" alt="La Légende s'écrit : auberge illustrée, feuille d'aventure et Chronique"><br><sub>La Légende s'écrit : auberge, feuille d'aventure, carte et Chronique</sub> | <img src="docs/img/atelier.jpg" alt="Atelier : chat à gauche, éditeur à droite, boutons Aperçu, ANSI et Déployer"><br><sub>Atelier (Ctrl+K) : éditeur, aperçu, 🖼→ANSI et déploiement</sub> |
 
-Le détail de chaque version est plus bas, à partir de [Nouveautés v1.8.0](#-nouveautés-v180--coureurs-détoiles-mode-jeu-immersif-et-vrais-moteurs-daventure-1er-décembre-2026).
+Le détail de chaque version est plus bas, à partir de [Nouveautés v1.8.1](#-nouveautés-v181--vidéos-de-larchiveur-jouables-dans-le-grimoire-5-décembre-2026).
 
 ## 🙋 Pour qui ?
 
@@ -200,12 +206,18 @@ Au premier lancement, Windows peut afficher un écran bleu « **Windows a proté
 - 📖 **Le code est ouvert** : tout ce que fait l'installateur est lisible dans ce dépôt ([`installer/`](installer/), [`INSTALLER.bat`](INSTALLER.bat)).
 - 🗜️ **Plan B sans .exe** : `Padawan-Projet.zip`, à extraire puis `INSTALLER.bat`.
 
-| Fichier (version 1.8.0) | SHA256 |
+| Fichier (version 1.8.1) | SHA256 |
 |---|---|
-| `Padawan-Setup.exe` | `936BC6CD8B71324690A77EE85F2467643F16DE2EBAAC1FC4E77753DA0C6CD275` |
-| `Padawan-Projet.zip` | `2BFB0D088EE58843675DD951A40670D0F621A115C94F190353A05114B9E16F85` |
+| `Padawan-Setup.exe` | `FECBC12AF4DDD18EE82CC32FF6E16803866C4498ECECB9CBA1FB9B9490E58422` |
+| `Padawan-Projet.zip` | `1FD0E976A82FCDA56FE63768A2F2F37C5E4E83B5614742ACEFDD67628656D851` |
 
 <sub>Les empreintes changent à chaque nouvelle version ; celles de la version la plus récente sont aussi indiquées dans les notes de la release.</sub>
+
+## ✨ Nouveautés v1.8.1 : vidéos de l'Archiveur jouables dans le Grimoire (5 décembre 2026)
+- 🎬 **Envoyer au Grimoire** copie maintenant la vidéo (ou le son) dans le dossier du sujet, avec la vignette, la note et le lien d'origine. Une barre de progression s'affiche pendant la copie des gros fichiers.
+- Dans le Grimoire, un gros bouton **▶ Jouer la vidéo** (ou **▶ Écouter**) lance le média : lecteur intégré, ou le lecteur Windows au besoin. Un clic sur la vignette joue aussi la vidéo déjà copiée.
+- Les fiches déjà envoyées (image et note seulement) sont copiées automatiquement dans le dossier du Grimoire au prochain lancement.
+- Archiveur 5.2, Grimoire 1.6, Tableau de bord 1.8.1.
 
 ## ✨ Nouveautés v1.8.0 : Coureurs d'étoiles, mode Jeu immersif et vrais moteurs d'aventure (1er décembre 2026)
 - 🖥 **Mode Jeu immersif** : en lançant une partie, Padawan passe en plein écran sans distraction. Grande image avec fondu (entière, sans zoom ni rognage), visionneuse (`V`), galerie, 💾 enregistrer l'image, récit lisible à côté, gros choix 1-4, action libre, stats repliables (`I`). `Échap` : sauvegarde + pause et retour à Padawan, puis ▶ Reprendre la partie. Ambiances sonores (`M`), animations d'attente par jeu, images environ 10 fois plus rapides.

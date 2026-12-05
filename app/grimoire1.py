@@ -25,7 +25,7 @@ from __future__ import annotations
 # --- v1.2.2 : le code est découpé en parties dans grimoire_parties\ (fichiers < 3000 lignes). ---
 # Toutes les parties partagent l'espace de noms de ce module : comportement identique
 # à l'ancien fichier unique (globals, réglages, données inchangés).
-# Version lue par le Tableau de bord : APP_FILE_VER = 1
+# Version lue par le Tableau de bord : APP_FILE_VER = 1.6
 import os as _os_parties
 
 _PARTIES = ["g01_base.py", "g02_stockage.py", "g03_web_medias.py", "g04_contenu.py", "g05_widgets.py", "g06_editeur.py", "g07_carte.py", "g08_app1.py", "g08_app2.py", "g08_app3.py", "g08_app4_assemblage.py", "g09_cli.py"]

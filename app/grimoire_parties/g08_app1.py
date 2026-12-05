@@ -26,6 +26,7 @@ class _GrimoireAppPartie1:
             seed_content(self.store, demo=bool(getattr(args, "demo", False)))
         except Exception:
             logger.error("contenu de départ : %s", traceback.format_exc())
+        self.after(800, self._repair_archiveur_media_later)
         st = self.store
         C.clear()
         C.update(THEMES.get(st.get("theme", "norton"), THEMES["norton"]))
@@ -127,6 +128,24 @@ class _GrimoireAppPartie1:
             if done:
                 self.post(lambda d=done, r=res: d(r))
             self.post(self._update_jobs)
+
+
+    def _repair_archiveur_media_later(self):
+        """Copie dans le dossier du Grimoire les vidéos déjà envoyées par l'Archiveur (vignette seule)."""
+        def job():
+            return repair_archiveur_media(self.store, progress=lambda s: self.q.put(lambda m=s: self.set_status(m)))
+        def done(n):
+            if n:
+                self.set_status(f"✔ {n} vidéo(s) de l'Archiveur copiée(s) dans le dossier du Grimoire. Tu peux les jouer.", "OK")
+                try:
+                    if getattr(self, "editor_item", None):
+                        it = self.store.item(self.editor_item)
+                        if it:
+                            self.fill_preview(it)
+                            self.fill_info(it)
+                except Exception:
+                    pass
+        self.run_job(job, done, "copie des vidéos dans le Grimoire")
 
     def run_job(self, fn: Callable, done: Optional[Callable] = None, label: str = "") -> None:
         self.njobs += 1
