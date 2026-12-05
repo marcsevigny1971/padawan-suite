@@ -1,5 +1,11 @@
 # Journal des versions — Padawan Suite
 
+## v1.8.2 — 2026.12.05 — 🎛 Lecteur avec contrôles dans le Grimoire
+- La lecture d'une vidéo (ou d'un son) dans le Grimoire ouvre la **même grande fenêtre que l'Archiveur**, avec de gros boutons : Lecture / Pause, Arrêt, ±10 s, barre de position (glisser ou cliquer), temps écoulé / total, volume, muet, plein écran et Fermer.
+- Clavier : Espace (pause), flèches (±5 s, Maj = ±10 s), F (plein écran), M (muet), Échap (quitter le plein écran, puis fermer).
+- Plus de fenêtre ffplay sans boutons, ni console noire derrière. Si le lecteur intégré ne peut pas s'ouvrir, le fichier s'ouvre avec le lecteur de Windows.
+- Grimoire 1.7, Tableau de bord 1.8.2 (suite 1.8.2, 2026.12.05).
+
 ## v1.8.1 — 2026.12.05 — 🎬 Vidéos de l'Archiveur jouables dans le Grimoire
 - **Envoyer au Grimoire** copie maintenant la vidéo (ou le son) dans le dossier du sujet, avec la vignette, la note et le lien d'origine. Une barre de progression s'affiche pendant la copie des gros fichiers.
 - Dans le Grimoire, un gros bouton **▶ Jouer la vidéo** (ou **▶ Écouter**) lance le média : lecteur intégré (ffplay, comme dans l'Archiveur), ou le lecteur Windows au besoin. Un clic sur la vignette joue aussi la vidéo locale.

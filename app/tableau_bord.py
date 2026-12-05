@@ -10,9 +10,9 @@ import os, sys, re, json, time, zipfile, threading, queue, subprocess, webbrowse
 import urllib.request
 
 APP = "Tableau de bord"
-VERSION = "1.8.1"
+VERSION = "1.8.2"
 SUITE_VERSION = "2026.12.05"   # comparaison texte avec padawan_version.json (toujours AAAA.MM.JJ)
-SUITE_LABEL = "1.8.1"
+SUITE_LABEL = "1.8.2"
 SUITE_AFFICHE = f"{SUITE_LABEL} ({SUITE_VERSION})"
 HERE = os.path.dirname(os.path.abspath(__file__))
 IS_WIN = os.name == "nt"
@@ -66,10 +66,14 @@ def check_update():
         with urllib.request.urlopen(req, timeout=6) as r:
             d = json.loads(r.read().decode("utf-8", "replace"))
         pub = str(d.get("suite") or "")
+        pub_label = str(d.get("version") or pub)
         if not pub:
             return "Aucune version publiée en ligne pour l'instant."
-        if pub > SUITE_VERSION:
-            return f"⬆ Nouvelle version {pub} disponible (tu as {SUITE_AFFICHE}). {d.get('notes', '')}".strip()
+        def _nums(s):
+            return tuple(int(x) for x in re.findall(r"\d+", str(s or "0")) or ["0"])
+        newer = pub > SUITE_VERSION or (pub == SUITE_VERSION and _nums(pub_label) > _nums(SUITE_LABEL))
+        if newer:
+            return f"⬆ Nouvelle version {pub_label} ({pub}) disponible (tu as {SUITE_AFFICHE}). {d.get('notes', '')}".strip()
         return f"✔ À jour (version {SUITE_AFFICHE})."
     except Exception:
         return f"Vérification impossible (hors ligne ou aucune version publiée). Version installée : {SUITE_AFFICHE}."

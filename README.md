@@ -28,11 +28,15 @@ Une IA qui tourne sur ton PC, un archiveur de vidéos et de pages web, un journa
 > **Tes outils, ton PC, tes données. Gratuit, en français, sans compte et sans abonnement, pour toujours.**
 
 
-## ✨ Nouveautés (v1.8.1 — 5 décembre 2026)
+## ✨ Nouveautés (v1.8.2 — 5 décembre 2026)
+
+- 🎛 **Lecteur avec contrôles dans le Grimoire.** Quand tu joues une vidéo, une vraie fenêtre s'ouvre (comme dans l'Archiveur) : Lecture / Pause, Arrêt, ±10 s, barre de position, volume, plein écran. Plus de fenêtre noire sans boutons.
+
+## ✨ Nouveautés de la v1.8.1 (5 décembre 2026)
 
 - 🎬 **Vidéos de l'Archiveur dans le Grimoire.** « Envoyer au Grimoire » copie maintenant la vidéo (ou le son) dans le dossier du sujet, avec la vignette et ta note. Un gros bouton **▶ Jouer** lance la vidéo dans le Grimoire. Les fiches déjà envoyées sont mises à jour au prochain lancement.
 
-Le détail de cette version est plus bas, à partir de [Nouveautés v1.8.1](#-nouveautés-v181--vidéos-de-larchiveur-jouables-dans-le-grimoire-5-décembre-2026). Les nouveautés de la [v1.8.0](#-nouveautés-v180--coureurs-détoiles-mode-jeu-immersif-et-vrais-moteurs-daventure-1er-décembre-2026) (mode Jeu immersif, Coureurs d'étoiles, Polar, dés) restent d'actualité.
+Le détail de cette version est plus bas, à partir de [Nouveautés v1.8.2](#-nouveautés-v182--lecteur-avec-contrôles-dans-le-grimoire-5-décembre-2026). Les nouveautés de la [v1.8.0](#-nouveautés-v180--coureurs-détoiles-mode-jeu-immersif-et-vrais-moteurs-daventure-1er-décembre-2026) (mode Jeu immersif, Coureurs d'étoiles, Polar, dés) restent d'actualité.
 
 ## ✨ Nouveautés de la v1.8.0 (1er décembre 2026)
 
@@ -50,7 +54,7 @@ Padawan, ce n'est plus seulement l'assistant, l'archiveur et le journal. Tu peux
 | <img src="docs/img/jeu-fallout.jpg" alt="Fallout : image couleur générée à chaque action, Pip-Boy et Autre action"><br><sub>Fallout : image générée à chaque action, inventaire et « Autre action »</sub> | <img src="docs/img/jeu-galaxie42.jpg" alt="Galaxie 42 : accostage à la starbase, ordinateur de bord et carte stellaire"><br><sub>Galaxie 42 : starbase, ordinateur de bord et carte stellaire (F9)</sub> |
 | <img src="docs/img/jeu-legende.jpg" alt="La Légende s'écrit : auberge illustrée, feuille d'aventure et Chronique"><br><sub>La Légende s'écrit : auberge, feuille d'aventure, carte et Chronique</sub> | <img src="docs/img/atelier.jpg" alt="Atelier : chat à gauche, éditeur à droite, boutons Aperçu, ANSI et Déployer"><br><sub>Atelier (Ctrl+K) : éditeur, aperçu, 🖼→ANSI et déploiement</sub> |
 
-Le détail de chaque version est plus bas, à partir de [Nouveautés v1.8.1](#-nouveautés-v181--vidéos-de-larchiveur-jouables-dans-le-grimoire-5-décembre-2026).
+Le détail de chaque version est plus bas, à partir de [Nouveautés v1.8.2](#-nouveautés-v182--lecteur-avec-contrôles-dans-le-grimoire-5-décembre-2026).
 
 ## 🙋 Pour qui ?
 
@@ -206,12 +210,18 @@ Au premier lancement, Windows peut afficher un écran bleu « **Windows a proté
 - 📖 **Le code est ouvert** : tout ce que fait l'installateur est lisible dans ce dépôt ([`installer/`](installer/), [`INSTALLER.bat`](INSTALLER.bat)).
 - 🗜️ **Plan B sans .exe** : `Padawan-Projet.zip`, à extraire puis `INSTALLER.bat`.
 
-| Fichier (version 1.8.1) | SHA256 |
+| Fichier (version 1.8.2) | SHA256 |
 |---|---|
-| `Padawan-Setup.exe` | `FECBC12AF4DDD18EE82CC32FF6E16803866C4498ECECB9CBA1FB9B9490E58422` |
-| `Padawan-Projet.zip` | `1FD0E976A82FCDA56FE63768A2F2F37C5E4E83B5614742ACEFDD67628656D851` |
+| `Padawan-Setup.exe` | `ECF19E2402947D149B7973D85783D774BCA55D96CEB2D01B599E5FFACE8C935C` |
+| `Padawan-Projet.zip` | `D827E39B7F4263FCB714889F294122E074F75AAB4125506D3B0BD4437270D225` |
 
 <sub>Les empreintes changent à chaque nouvelle version ; celles de la version la plus récente sont aussi indiquées dans les notes de la release.</sub>
+
+## ✨ Nouveautés v1.8.2 : lecteur avec contrôles dans le Grimoire (5 décembre 2026)
+- 🎛 Quand tu joues une vidéo (ou un son) dans le Grimoire, une **vraie fenêtre de lecteur** s'ouvre, la même que la Grande fenêtre de l'Archiveur : Lecture / Pause, Arrêt, ±10 s, barre de position, temps, volume, muet, plein écran et Fermer.
+- Clavier : Espace, flèches, F, M, Échap. Plus de fenêtre ffplay sans boutons, ni console noire derrière.
+- Si le lecteur intégré ne peut pas s'ouvrir, le fichier s'ouvre avec le lecteur de Windows.
+- Grimoire 1.7, Tableau de bord 1.8.2.
 
 ## ✨ Nouveautés v1.8.1 : vidéos de l'Archiveur jouables dans le Grimoire (5 décembre 2026)
 - 🎬 **Envoyer au Grimoire** copie maintenant la vidéo (ou le son) dans le dossier du sujet, avec la vignette, la note et le lien d'origine. Une barre de progression s'affiche pendant la copie des gros fichiers.

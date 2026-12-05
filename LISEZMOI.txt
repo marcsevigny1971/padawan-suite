@@ -15,6 +15,14 @@ Ce paquet installe toute la famille Padawan sur un PC Windows 10 ou 11 :
 
 Aucun droit administrateur n'est nécessaire.
 
+NOUVEAU DANS LA VERSION 1.8.2 (5 décembre 2026)
+-----------------------------------------------
+  - Dans le Grimoire, la lecture d'une vidéo (ou d'un son) ouvre maintenant
+    une vraie fenêtre de lecteur, comme dans l'Archiveur : gros boutons
+    Lecture / Pause, Arrêt, ±10 s, barre de position, temps, volume, muet,
+    plein écran et Fermer. Espace, flèches, F et Échap fonctionnent aussi.
+    Plus de petite fenêtre noire sans boutons.
+
 NOUVEAU DANS LA VERSION 1.8.1 (5 décembre 2026)
 -----------------------------------------------
   - Envoyer une vidéo (ou un son) de l'Archiveur vers le Grimoire copie

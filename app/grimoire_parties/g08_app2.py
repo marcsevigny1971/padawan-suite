@@ -1273,7 +1273,7 @@ class _GrimoireAppPartie2:
 
 
     def play_media(self, iid: int):
-        """▶ Jouer : vidéo en grand (ffplay, le même moteur que l'Archiveur), son dans le Grimoire, sinon lecteur Windows."""
+        """▶ Jouer / Écouter : grande fenêtre avec contrôles (même lecteur que l'Archiveur), sinon Windows."""
         it = self.store.item(iid)
         if not it:
             return
@@ -1285,9 +1285,6 @@ class _GrimoireAppPartie2:
                 "S'il vient de l'Archiveur, attends la copie automatique (ou envoie-le à nouveau).",
                 parent=self)
             return
-        ext = os.path.splitext(p)[1].lower()
-        if ext in AUDIO_EXT or it["type"] in ("audio", "voice"):
-            return self.play_toggle(iid)
         self._play_video(p, it.get("title") or os.path.basename(p))
 
     def _play_video(self, path: str, title: str) -> None:
@@ -1301,25 +1298,35 @@ class _GrimoireAppPartie2:
                 prev.kill()
             except Exception:
                 pass
-        ff = find_ff_tool("ffplay")
-        if not ff:
-            open_path(path)
-            self.set_status("Ouvert avec le lecteur de Windows (ffplay n'est pas installé).", "WARN")
-            return
+        win = getattr(self, "_media_win", None)
+        if win is not None:
+            try:
+                if win.winfo_exists():
+                    try:
+                        win.close()
+                    except Exception:
+                        win.destroy()
+            except Exception:
+                pass
+            self._media_win = None
+        open_fn = None
         try:
-            sw = self.winfo_screenwidth()
-            w = min(1280, max(800, int(sw * 0.75)))
-            h = int(w * 9 / 16)
-            args = [ff, "-autoexit", "-hide_banner", "-loglevel", "warning",
-                    "-window_title", ("Grimoire — " + title)[:80],
-                    "-x", str(w), "-y", str(h), path]
-            self._ffplay_proc = subprocess.Popen(args)
-            self.set_status("▶ Lecture : Échap ou ferme la fenêtre pour arrêter.", "OK")
+            from padawan_lecteur import open_media_player as open_fn
+        except Exception:
+            open_fn = None
+        if open_fn:
+            w, err = open_fn(self, path, title=("Grimoire — " + (title or ""))[:80])
+            if w is not None:
+                self._media_win = w
+                self.set_status("▶ Lecture : Espace = pause, F = plein écran, Échap = fermer.", "OK")
+                return
+            if err:
+                logger.warning("lecteur intégré : %s", err)
+        try:
+            open_path(path)
+            self.set_status("Ouvert avec le lecteur de Windows.", "WARN")
         except Exception as ex:
-            if messagebox.askyesno(APP_NAME,
-                                   f"Lecture intégrée impossible : {ex}\n\nOuvrir avec le lecteur de Windows ?",
-                                   parent=self):
-                open_path(path)
+            messagebox.showerror(APP_NAME, f"Impossible de jouer le fichier :\n{ex}", parent=self)
 
     def play_toggle(self, iid: int):
         it = self.store.item(iid)

@@ -51,7 +51,7 @@ if sys.platform.startswith("win"):
 
 APP_NAME = "Grimoire"
 APP_TITLE = "Grimoire"            # titre de fenetre sans numero (FindWindow / instance unique)
-APP_FILE_VER = 1.6
+APP_FILE_VER = 1.7
 SCHEMA_VERSION = 1
 SEED_VERSION = 1
 IS_WIN = sys.platform.startswith("win")
