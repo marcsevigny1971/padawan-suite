@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Archiveur — conserver localement posts X / Facebook / YouTube (média + texte).
-APP_FILE_VER = 5.2 ; titre fenêtre « Archiveur » sans numéro.
+APP_FILE_VER = 5.2.1 ; titre fenêtre « Archiveur » sans numéro.
 v5: LECTEUR INTÉGRÉ dans l'aperçu (ffmpeg → images + ffplay pour le son, synchro sur l'horloge
     audio ; lecture/pause, ±10 s, barre de position, volume, plein écran ffplay), TRANSCRIPTION
     horodatée cliquable (sous-titres yt-dlp FR/EN, option faster-whisper locale), OUTILS MÉDIA
@@ -41,7 +41,7 @@ from __future__ import annotations
 # --- v1.2.2 : le code est découpé en parties dans archiveur_parties\ (fichiers < 3000 lignes). ---
 # Toutes les parties partagent l'espace de noms de ce module : comportement identique
 # à l'ancien fichier unique (globals, réglages, données inchangés).
-# Version lue par le Tableau de bord : APP_FILE_VER = 5.2
+# Version lue par le Tableau de bord : APP_FILE_VER = 5.2.1
 import os as _os_parties
 
 _PARTIES = ["a01_config.py", "a02_pont_grimoire.py", "a03_index_recherche.py", "a04_medias_ffmpeg.py", "a05_telechargement.py", "a06_codecs_lecteurs.py", "a07_collections.py", "a08_transcription_web.py", "a09_x_verif_export.py", "a10_widgets.py", "a10b_embeds.py", "a10c_capture.py", "a11_app1.py", "a11_app2.py", "a11_app3.py", "a11_app4_assemblage.py", "a12_cli.py"]

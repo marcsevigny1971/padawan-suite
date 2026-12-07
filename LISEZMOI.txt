@@ -15,6 +15,12 @@ Ce paquet installe toute la famille Padawan sur un PC Windows 10 ou 11 :
 
 Aucun droit administrateur n'est nécessaire.
 
+NOUVEAU DANS LA VERSION 1.8.3 (7 décembre 2026)
+-----------------------------------------------
+  - Lecteur du Grimoire (et Grande fenêtre de l'Archiveur) : l'image reste
+    dans sa zone, sans grossir à chaque avance, et la barre de boutons du
+    bas reste toujours visible.
+
 NOUVEAU DANS LA VERSION 1.8.2 (5 décembre 2026)
 -----------------------------------------------
   - Dans le Grimoire, la lecture d'une vidéo (ou d'un son) ouvre maintenant

@@ -525,7 +525,7 @@ class LightPlayer:
             im = Image.frombuffer("RGB", (w, h), data, "raw", "RGB", 0, 1)
             if self._photo is None or (self._photo.width(), self._photo.height()) != (w, h):
                 self._photo = ImageTk.PhotoImage(im)
-                self.surface.configure(image=self._photo, text="", height=h)
+                self.surface.configure(image=self._photo, text="")
             else:
                 self._photo.paste(im)
         except Exception:
@@ -638,10 +638,16 @@ class BigPlayerWindow(tk.Toplevel if tk is not None else object):  # type: ignor
         self._hide_job = None
         self._resize_job = None
         self._last_size = (0, 0)
-        self.video = tk.Label(self, bg="#000000", fg=NC_DIM, text="Chargement…", font=FONT_UI, cursor="hand2")
-        self.video.pack(fill="both", expand=True)
+        # Barre d'abord (espace réservé), puis zone vidéo fixe : l'image s'y inscrit
+        # (ratio conservé, pas de recadrage) sans jamais pousser la barre hors de la fenêtre.
         self.bar = tk.Frame(self, bg=NC_PANEL, bd=0)
-        self.bar.pack(fill="x", side="bottom")
+        self.bar.pack(side="bottom", fill="x")
+        self.stage = tk.Frame(self, bg="#000000", highlightthickness=0, bd=0)
+        self.stage.pack(fill="both", expand=True)
+        self.stage.pack_propagate(False)
+        self.video = tk.Label(self.stage, bg="#000000", fg=NC_DIM, text="Chargement…", font=FONT_UI,
+                              cursor="hand2", borderwidth=0, highlightthickness=0)
+        self.video.place(relx=0.5, rely=0.5, anchor="center")
         self.pos_var = tk.DoubleVar(value=float(at or 0))
         self.pos_scale = ttk.Scale(self.bar, from_=0, to=1, variable=self.pos_var, orient="horizontal",
                                    style="Arch.Horizontal.TScale", command=lambda v: self._on_drag(), takefocus=0)
@@ -703,8 +709,10 @@ class BigPlayerWindow(tk.Toplevel if tk is not None else object):  # type: ignor
         return b
 
     def _box(self) -> Tuple[int, int]:
+        """Taille de la zone fixe (le cadre), pas du label — sinon l'image grossit à chaque seek."""
         self.update_idletasks()
-        return max(160, self.video.winfo_width()), max(90, self.video.winfo_height())
+        st = getattr(self, "stage", self.video)
+        return max(160, int(st.winfo_width())), max(90, int(st.winfo_height()))
 
     # ------------------------------------------------------------ commandes
     def play(self, at: Optional[float] = None):
@@ -764,7 +772,7 @@ class BigPlayerWindow(tk.Toplevel if tk is not None else object):  # type: ignor
     # ------------------------------------------------------------ barre / position
     def _show_bar(self, e=None):
         if not self.bar.winfo_ismapped():
-            self.bar.pack(fill="x", side="bottom", before=self.video)
+            self.bar.pack(side="bottom", fill="x")
         if self._hide_job:
             self.after_cancel(self._hide_job)
             self._hide_job = None

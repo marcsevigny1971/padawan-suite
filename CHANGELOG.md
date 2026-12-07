@@ -1,5 +1,10 @@
 # Journal des versions — Padawan Suite
 
+## v1.8.3 — 2026.12.07 — 🖼 L'image du lecteur ne grossit plus à chaque avance
+- Dans le Grimoire (et la Grande fenêtre de l'Archiveur), l'image reste dans une **zone fixe** : elle s'ajuste en conservant son ratio, sans recadrage, et ne grossit plus quand tu avances de 10 s ou que tu déplaces la barre.
+- La barre de contrôles du bas **reste toujours visible**.
+- Grimoire 1.7.1, Archiveur 5.2.1, Tableau de bord 1.8.3 (suite 1.8.3, 2026.12.07).
+
 ## v1.8.2 — 2026.12.05 — 🎛 Lecteur avec contrôles dans le Grimoire
 - La lecture d'une vidéo (ou d'un son) dans le Grimoire ouvre la **même grande fenêtre que l'Archiveur**, avec de gros boutons : Lecture / Pause, Arrêt, ±10 s, barre de position (glisser ou cliquer), temps écoulé / total, volume, muet, plein écran et Fermer.
 - Clavier : Espace (pause), flèches (±5 s, Maj = ±10 s), F (plein écran), M (muet), Échap (quitter le plein écran, puis fermer).
