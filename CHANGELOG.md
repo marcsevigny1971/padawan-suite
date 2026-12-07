@@ -1,5 +1,12 @@
 # Journal des versions — Padawan Suite
 
+## v1.9.0 — 2026.12.07 — 🎬 La Régie, studio de montage local
+- Nouveau programme **La Régie** : un studio de montage 100 % local et gratuit, en français, « à notre sauce ».
+- Onglets Média, Enregistrer, Audio, Texte, Transitions, Effets ; aperçu au centre (même moteur que le lecteur : zone fixe, barre toujours visible) ; panneau Scène (ratios 16:9, 9:16, 1:1, 4:5, 4:3, 21:9 ou perso, arrière-plan) ; timeline Texte / Vidéo / Son / Musique (verrou, muet).
+- Couper, supprimer, annuler / rétablir, zoom de la timeline, vitesse, rotation, recadrage, filtres couleur, fondus, titres, volume par clip, extraction audio, capture d'écran ou webcam (ffmpeg), export MP4 / WebM / GIF / MP3 avec une barre de progression encourageante.
+- S'ouvre depuis l'Archiveur et le Grimoire ; l'export peut créer une fiche dans le Grimoire. Entrée dans le menu du tray et le Tableau de bord. Aucun compte, aucun téléversement.
+- Grimoire 1.7.2, Archiveur 5.2.2, Tableau de bord 1.9.0 (suite 1.9.0, 2026.12.07).
+
 ## v1.8.3 — 2026.12.07 — 🖼 L'image du lecteur ne grossit plus à chaque avance
 - Dans le Grimoire (et la Grande fenêtre de l'Archiveur), l'image reste dans une **zone fixe** : elle s'ajuste en conservant son ratio, sans recadrage, et ne grossit plus quand tu avances de 10 s ou que tu déplaces la barre.
 - La barre de contrôles du bas **reste toujours visible**.

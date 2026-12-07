@@ -1024,6 +1024,7 @@ def setup_tray(
         on_coffre = _suite_app("coffre_padawan.py", "Coffre Padawan")
         on_journal = _suite_app("journal_bord.py", "Journal de bord")
         on_capture = _suite_app("capturescreen1.py", "CaptureScreen")
+        on_regie = _suite_app("padawan_regie.py", "La Régie")
 
         def on_journal_coller(icon=None, item=None):  # presse-papiers -> entree du jour, sans grande fenetre
             def _go():
@@ -1075,6 +1076,7 @@ def setup_tray(
             TrayMenuItem("\U0001f4cb Coller dans le journal (Ctrl+Alt+K)", on_journal_coller),
             TrayMenuItem("Archiveur…", on_archiveur),
             TrayMenuItem("\U0001f3a5 CaptureScreen (enregistrer l'écran)\u2026", on_capture),
+            TrayMenuItem("\U0001f3ac La Régie (studio de montage)\u2026", on_regie),
             TrayMenuItem("Grimoire…", on_grimoire),
             TrayMenuItem("Messager…", on_messager),
             TrayMenuItem("Arsenal…", on_arsenal),

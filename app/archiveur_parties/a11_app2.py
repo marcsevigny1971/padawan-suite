@@ -1176,6 +1176,24 @@ class _ArchiveurAppPartie2:
             self.pos_scale.configure(to=max(1.0, self.player.duration))
         return ok or bool(self.player.duration)
 
+    def open_in_regie(self):
+        """Ouvre le média de l'archive choisie dans La Régie (studio de montage)."""
+        main = self._player_media or (find_main_media(self._preview_path) if self._preview_path else None)
+        if not main or not os.path.isfile(main):
+            messagebox.showinfo(APP_NAME, "Choisis une archive qui contient une vidéo, un son ou une image\n"
+                                "pour l'ouvrir dans La Régie (studio de montage).", parent=self)
+            return
+        try:
+            import padawan_commun as pc
+            ok = pc.launch("regie", "--media", main)
+        except Exception:
+            ok = False
+        if ok:
+            self.status.set("🎬 La Régie s'ouvre avec « " + os.path.basename(main) + " ».")
+        else:
+            messagebox.showerror(APP_NAME, "Impossible d'ouvrir La Régie.\n"
+                                 "Vérifie que padawan_regie.py est bien dans le dossier de la suite.", parent=self)
+
     def play_selected(self):
         """▶ Lire : lecteur intégré si possible, sinon lecteur externe."""
         main = find_main_media(self._preview_path) if self._preview_path else None

@@ -613,6 +613,8 @@ class _ArchiveurAppPartie1:
              "Crée une fiche dans le Grimoire (choix du sujet) : titre, note, image, lien, et copie la vidéo dans le dossier du sujet"),
             ("media", "✂ Outils média", self.open_media_tools, False,
              "Capture d'image, extrait vidéo, audio MP3, GIF animé (dossier extraits/)"),
+            ("regie", "🎬 Régie", self.open_in_regie, True,
+             "Ouvre ce média dans La Régie, le studio de montage de la suite.\nTout reste sur ton appareil : couper, assembler, titres, export MP4/WebM/GIF/MP3."),
             ("more", "⋯ Plus ▾", lambda: self._post_menu(self._act_btns["more"], self._build_more_menu()), False,
              "Copier le lien / le résumé, vérifier en ligne, exporter en ZIP, convertir en MP4, transcrire…"),
         ):

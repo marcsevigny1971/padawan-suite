@@ -10,9 +10,9 @@ import os, sys, re, json, time, zipfile, threading, queue, subprocess, webbrowse
 import urllib.request
 
 APP = "Tableau de bord"
-VERSION = "1.8.3"
+VERSION = "1.9.0"
 SUITE_VERSION = "2026.12.07"   # comparaison texte avec padawan_version.json (toujours AAAA.MM.JJ)
-SUITE_LABEL = "1.8.3"
+SUITE_LABEL = "1.9.0"
 SUITE_AFFICHE = f"{SUITE_LABEL} ({SUITE_VERSION})"
 HERE = os.path.dirname(os.path.abspath(__file__))
 IS_WIN = os.name == "nt"
@@ -23,6 +23,7 @@ PROGS = [  # (fichier, nom, description)
     ("journal_bord.py", "Journal de bord", "Le journal du capitaine (Ctrl+Alt+J)"),
     ("archiveur5.py", "Archiveur", "Archive vidéos, posts et pages web ; 🎥 enregistre l'écran dans une fiche"),
     ("capturescreen1.py", "CaptureScreen", "Enregistrer l'écran pour enseigner (Ctrl+Maj+R)"),
+    ("padawan_regie.py", "La Régie", "Studio de montage local : couper, assembler, titres, export MP4/WebM/GIF/MP3"),
     ("grimoire1.py", "Grimoire", "Tes notes, liens, PDF et mémos, rangés par sujets"),
     ("messager2.py", "Messager", "Messagerie style MSN : salon, messages privés, images, vocal"),
     ("arsenal1.py", "Arsenal", "Des centaines d'outils Windows et tes favoris, en un clic"),
@@ -84,7 +85,7 @@ def log_files():
     roots = [HERE, r"C:\web_private\chantier\logs", os.path.join(os.environ.get("LOCALAPPDATA", ""), "Padawan")]
     try:   # 2026-11-17 : journaux prives de la suite (C:\web_private\<App> ou %APPDATA%\Padawan)
         import padawan_commun as _pc
-        roots += [_pc.private_dir(a, create=False) for a in ("Padawan", "Arsenal", "Archiveur", "facteur", "Grimoire", "CaptureScreen")]
+        roots += [_pc.private_dir(a, create=False) for a in ("Padawan", "Arsenal", "Archiveur", "facteur", "Grimoire", "CaptureScreen", "Regie")]
     except Exception:
         pass
     seen = set()

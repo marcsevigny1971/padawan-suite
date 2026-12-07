@@ -443,6 +443,7 @@ class _ArchiveurAppPartie3:
         m.add_command(label="📦 Exporter en ZIP…  (Ctrl+E)", command=lambda: self.export_zip_dialog("selection"))
         if n == 1:
             m.add_command(label="✂ Outils média (capture, extrait, MP3, GIF)…", command=self.open_media_tools)
+            m.add_command(label="🎬 Ouvrir dans La Régie (studio de montage)…", command=self.open_in_regie)
             m.add_command(label="🎞 Refaire le storyboard", command=self.regen_storyboard)
         m.add_command(label="🎬 Convertir en MP4 compatible (H.264)" + ("" if n == 1 else f" ({n})"),
                       command=self.convert_selected_many)

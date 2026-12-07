@@ -1167,6 +1167,12 @@ class _GrimoireAppPartie2:
                 if is_vid else "Écouter dans le Grimoire (pause et retour en arrière possibles)")
             bplay.configure(padx=20, pady=12)
             bplay.pack(side="left")
+            breg = mk_button(
+                barp, "🎬  Ouvrir dans La Régie",
+                lambda i=it["id"]: self.open_in_regie(i), "ghost",
+                tip="Ouvre ce fichier dans La Régie, le studio de montage de la suite (local, gratuit).")
+            breg.configure(padx=14, pady=12)
+            breg.pack(side="left", padx=(8, 0))
         # boutons
         acts: List[Tuple[str, Callable, str]] = []
         if typ in ("audio", "voice") or (typ == "video" and fpath and os.path.splitext(fpath)[1].lower() in AUDIO_EXT):
@@ -1271,6 +1277,32 @@ class _GrimoireAppPartie2:
             pass
         self.after(250, self._tick_player)
 
+
+    def open_in_regie(self, iid: int):
+        """Ouvre le fichier de la fiche dans La Régie (studio de montage local)."""
+        it = self.store.item(iid)
+        if not it:
+            return
+        p = Paths.abs(it.get("file") or "")
+        if not p or not os.path.isfile(p):
+            messagebox.showinfo(
+                APP_NAME,
+                "Cette fiche n'a pas encore de fichier à monter dans La Régie.",
+                parent=self)
+            return
+        ok = False
+        try:
+            import padawan_commun as pc
+            ok = bool(pc.launch("regie", "--media", p))
+        except Exception:
+            ok = False
+        if ok:
+            self.set_status("🎬 La Régie s'ouvre…", "OK")
+        else:
+            messagebox.showerror(
+                APP_NAME,
+                "Impossible d'ouvrir La Régie.\nVérifie que padawan_regie.py est dans le dossier de la suite.",
+                parent=self)
 
     def play_media(self, iid: int):
         """▶ Jouer / Écouter : grande fenêtre avec contrôles (même lecteur que l'Archiveur), sinon Windows."""

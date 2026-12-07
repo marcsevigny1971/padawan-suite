@@ -904,6 +904,8 @@ class _GrimoireAppPartie3:
                 m.add_command(label="📋 Copier le lien", command=lambda: copy_to_clipboard(self, it["url"]))
             if fpath and os.path.isfile(fpath):
                 m.add_command(label="🗂 Montrer le fichier dans l'Explorateur", command=lambda: reveal_in_explorer(fpath))
+                if it.get("type") in ("video", "audio", "voice", "image"):
+                    m.add_command(label="🎬 Ouvrir dans La Régie (studio de montage)…", command=lambda i=it["id"]: self.open_in_regie(i))
             m.add_command(label="📋 Copier la citation (auteur, source, lien)", command=lambda: self.copy_citation(it["id"]))
             m.add_separator()
             m.add_command(label="✏ Renommer", accelerator="F2", command=self.rename_item)

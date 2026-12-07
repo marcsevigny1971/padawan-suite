@@ -7,6 +7,7 @@ Ce paquet installe toute la famille Padawan sur un PC Windows 10 ou 11 :
   - Archiveur : vidéos et pages web en MP4 lisibles partout
   - Arsenal : lanceur de favoris, programmes, commandes et outils
   - Grimoire : carnet de recherche par sujets (base de départ incluse)
+  - La Régie : studio de montage local (couper, assembler, titres, export)
   - Facteur : surveillant de dossiers, Boîte SQL, notifications, voix Windows,
     démarrage automatique (pastille verte/jaune dans le tray Padawan)
   - Messager : clavardage entre utilisateurs Padawan (Salon public, privés,
@@ -14,6 +15,14 @@ Ce paquet installe toute la famille Padawan sur un PC Windows 10 ou 11 :
     modifiable dans ses Réglages
 
 Aucun droit administrateur n'est nécessaire.
+
+NOUVEAU DANS LA VERSION 1.9.0 (7 décembre 2026)
+-----------------------------------------------
+  - Nouveau programme : La Régie, un studio de montage local et gratuit.
+    Tu coupes et assembles tes vidéos, tu ajoutes des titres, des fondus,
+    tu règles le volume de chaque piste, tu exportes en MP4, WebM, GIF
+    ou MP3. Tout reste sur ton appareil. Ouvre-la depuis le Tableau de
+    bord, l'icône Padawan, l'Archiveur ou le Grimoire.
 
 NOUVEAU DANS LA VERSION 1.8.3 (7 décembre 2026)
 -----------------------------------------------
