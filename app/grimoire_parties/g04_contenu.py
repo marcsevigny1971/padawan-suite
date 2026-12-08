@@ -554,6 +554,8 @@ def repair_archiveur_media(store: "Store", progress: Optional[Callable[[str], No
         )
     except Exception:
         return 0
+    # sqlite3.Row n'a pas .get() : on travaille sur des dict.
+    rows = [dict(r) for r in rows]
     media_ext = {".mp4", ".webm", ".mkv", ".mov", ".m4v", ".avi", ".wmv", ".mpg", ".mpeg", ".flv", ".3gp", ".ts",
                  ".mp3", ".m4a", ".opus", ".flac", ".wav", ".ogg", ".aac"}
 
@@ -561,6 +563,7 @@ def repair_archiveur_media(store: "Store", progress: Optional[Callable[[str], No
         try:
             recs = store.q("SELECT root, folder, info FROM archives WHERE item_id=? OR url=?",
                            (it["id"], it.get("url") or ""))
+            recs = [dict(r) for r in recs]
         except Exception:
             recs = []
         for rec in recs:
@@ -571,7 +574,8 @@ def repair_archiveur_media(store: "Store", progress: Optional[Callable[[str], No
             except Exception:
                 main = ""
             cand = os.path.join(folder, main) if main else ""
-            if cand and os.path.isfile(cand):
+            # « main » peut être la page index.html d'un post sans vidéo : ne copier qu'un vrai média.
+            if cand and os.path.isfile(cand) and os.path.splitext(cand)[1].lower() in media_ext:
                 return cand
             if os.path.isdir(folder):
                 vids = [f for f in os.listdir(folder) if os.path.splitext(f)[1].lower() in media_ext]

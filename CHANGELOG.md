@@ -1,5 +1,12 @@
 # Journal des versions — Padawan Suite
 
+## v1.9.2 — 2026.12.07 — 🛠 Grimoire : réparation des médias, La Régie : son de la timeline
+- Grimoire : la réparation des vieilles fiches de l'Archiveur plantait (`sqlite3.Row` n'a pas `.get()`). Corrigé. Elle ne copie plus une page `index.html` à la place d'une vidéo.
+- La Régie : « Extraire le son (MP3) » exporte le son des plans de la timeline (découpes, vitesse, volume), pas le fichier source entier.
+- La Régie : on peut glisser-déposer une vidéo, un son ou une image dans la zone Média (tkinterdnd2, déjà dans la suite). Le clic reste disponible.
+- Les numéros de version à trois chiffres sont entre guillemets. Un contrôle `py_compile` de toutes les parties (y compris celles chargées par `exec`) tourne avant chaque construction.
+- Grimoire 1.7.4, La Régie 1.1, Tableau de bord 1.9.2 (suite 1.9.2, 2026.12.07).
+
 ## v1.9.1 — 2026.12.07 — 🛠 Correctif : le Grimoire s'ouvre de nouveau
 - Le Grimoire ne démarrait plus : dans `grimoire_parties/g01_base.py`, le numéro de version était écrit sans guillemets (`APP_FILE_VER = 1.7.2`), ce qui est une erreur de syntaxe Python. Lancé sans console (pythonw), il se fermait sans rien afficher.
 - Corrigé en écrivant le numéro entre guillemets : `APP_FILE_VER = "1.7.3"`.

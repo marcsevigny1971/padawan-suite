@@ -16,11 +16,18 @@ Ce paquet installe toute la famille Padawan sur un PC Windows 10 ou 11 :
 
 Aucun droit administrateur n'est nécessaire.
 
+NOUVEAU DANS LA VERSION 1.9.2 (7 décembre 2026)
+-----------------------------------------------
+  - Grimoire : la copie des vieilles vidéos de l'Archiveur ne plante plus,
+    et elle ne prend plus une page web à la place d'une vidéo.
+  - La Régie : « Extraire le son » suit la timeline (extrait et plans),
+    pas le fichier source entier. On peut glisser un média dans la zone Média.
+  - Contrôle py_compile de toutes les parties avant chaque construction.
+
 NOUVEAU DANS LA VERSION 1.9.1 (7 décembre 2026)
 -----------------------------------------------
   - Correctif : le Grimoire s'ouvre de nouveau. Un numéro de version
     écrit sans guillemets (1.7.2) empêchait le programme de démarrer.
-
 NOUVEAU DANS LA VERSION 1.9.0 (7 décembre 2026)
 -----------------------------------------------
   - Nouveau programme : La Régie, un studio de montage local et gratuit.

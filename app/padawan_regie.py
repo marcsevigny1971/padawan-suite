@@ -43,7 +43,7 @@ try:
 except Exception:  # pragma: no cover
     lect = None  # type: ignore
 
-VERSION = "1.0"
+VERSION = "1.1"
 APP_NAME = "La Régie"
 APP_SUB = "studio de montage"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -1037,6 +1037,7 @@ class RegieApp(tk.Tk if tk is not None else object):  # type: ignore[misc]
         self.geometry(f"{w}x{h}+{max(0, (sw - w) // 2)}+{max(0, (sh - h) // 4)}")
         self.minsize(980, 640)
         self._build()
+        self._setup_dnd()
         self.protocol("WM_DELETE_WINDOW", self.on_close)
         self.after(80, lambda: self._boot(media or [], project))
         if self.auto:
@@ -1123,12 +1124,12 @@ class RegieApp(tk.Tk if tk is not None else object):  # type: ignore[misc]
                 bg=C_PANEL, fg=C_FG, selectcolor=C_BTN, activebackground=C_PANEL, font=FONT_SM, anchor="w",
             ).pack(anchor="w")
         self.drop = tk.Label(
-            fr, text="Clique ici\npour ajouter\nun fichier", bg="#0a1424", fg=C_DIM,
+            fr, text="Clique ici\nou dépose\nun fichier", bg="#0a1424", fg=C_DIM,
             font=FONT_SM, relief="groove", bd=2, pady=18,
         )
         self.drop.pack(fill="x", padx=10, pady=6)
         self.drop.bind("<Button-1>", lambda e: self.add_media())
-        Tip(self.drop, "Clique pour choisir un fichier. Tu peux aussi utiliser Ajouter…")
+        Tip(self.drop, "Clique pour choisir un fichier, ou glisse-le ici depuis l'Explorateur.")
         canvas = tk.Canvas(fr, bg=C_PANEL, highlightthickness=0, height=240)
         sb = ttk.Scrollbar(fr, orient="vertical", command=canvas.yview)
         self.bin_fr = tk.Frame(canvas, bg=C_PANEL)
@@ -1453,6 +1454,53 @@ class RegieApp(tk.Tk if tk is not None else object):  # type: ignore[misc]
         self.proj["name"] = self.proj.get("name") or os.path.splitext(os.path.basename(path))[0]
         self.lbl_name.configure(text=self.proj["name"])
         return c["id"]
+
+
+    def _setup_dnd(self):
+        """Glisser-déposer de fichiers dans la zone Média (tkinterdnd2, déjà dans la suite)."""
+        self._dnd_ok = False
+        try:
+            import tkinterdnd2  # type: ignore
+            from tkinterdnd2 import DND_FILES  # type: ignore
+            req = getattr(tkinterdnd2.TkinterDnD, "_require", None) or getattr(tkinterdnd2.TkinterDnD, "require", None)
+            req(self)
+            targets = [self.drop]
+            if getattr(self, "bin_fr", None) is not None:
+                targets.append(self.bin_fr)
+            if getattr(self, "_bin_canvas", None) is not None:
+                targets.append(self._bin_canvas)
+            for w in targets:
+                w.drop_target_register(DND_FILES)
+                w.dnd_bind("<<Drop>>", self._on_drop_media)
+            self._dnd_ok = True
+        except Exception:
+            self._dnd_ok = False
+
+    def _on_drop_media(self, event):
+        data = getattr(event, "data", "") or ""
+        try:
+            parts = list(self.tk.splitlist(data))
+        except Exception:
+            parts = [data]
+        exts = set(VIDEO_EXTS + AUDIO_EXTS + IMAGE_EXTS)
+        added = []
+        for raw in parts:
+            path = (raw or "").strip().strip("{}")
+            if not path or not os.path.isfile(path):
+                continue
+            if os.path.splitext(path)[1].lower() not in exts:
+                continue
+            self._add_path(path)
+            added.append(os.path.basename(path))
+        if added:
+            self.refresh_bin()
+            self._refresh_times()
+            self.timeline.redraw()
+            self.show_still()
+            self.say("Déposé : " + ", ".join(added), ok=True)
+        else:
+            self.say("Dépose une vidéo, un son ou une image.")
+        return getattr(event, "action", "copy")
 
     def add_media(self):
         types = [
@@ -1996,21 +2044,30 @@ class RegieApp(tk.Tk if tk is not None else object):  # type: ignore[misc]
             self.say("Aucune prise enregistrée.")
 
     def extract_selected(self):
-        c = self.clip_by_id(self.selected_id)
-        src = (c or {}).get("path")
-        if not src or not os.path.isfile(src):
-            self.say("Choisis un plan vidéo ou audio.")
+        """Extrait le son des plans de la timeline (découpes, vitesse, volume), pas du fichier source entier."""
+        if project_duration(self.proj) < 0.15 or not any(
+            (self.proj.get("tracks") or {}).get(tr) for tr in ("video", "son", "musique")
+        ):
+            self.say("Ajoute au moins un plan sur la timeline avant d'extraire le son.")
             return
-        dest = os.path.join(_projects_dir(), "exports", os.path.splitext(os.path.basename(src))[0] + ".mp3")
+        name = self.proj.get("name") or "son"
+        dest = os.path.join(_projects_dir(), "exports", name + ".mp3")
         try:
-            extract_audio(src, dest)
+            cmd, dur = Composer(self.proj).build_cmd(dest, "mp3")
+            os.makedirs(os.path.dirname(dest) or ".", exist_ok=True)
+            run_ffmpeg_progress(cmd, dur, None)
         except Exception as e:
             messagebox.showerror(APP_NAME, f"Extraction impossible :\n{e}", parent=self)
             return
+        if not os.path.isfile(dest) or os.path.getsize(dest) < 200:
+            messagebox.showerror(APP_NAME, "Extraction impossible : le fichier MP3 est vide.", parent=self)
+            return
         self._add_path(dest)
         self.refresh_bin()
-        self.say(f"Son extrait : {os.path.basename(dest)}", ok=True)
-        messagebox.showinfo(APP_NAME, f"Le son est prêt :\n{dest}", parent=self)
+        info = probe(dest)
+        got = float(info.get("duration") or 0)
+        self.say(f"Son extrait ({got:.1f} s) : {os.path.basename(dest)}", ok=True)
+        messagebox.showinfo(APP_NAME, f"Le son est prêt ({got:.1f} s) :\n{dest}", parent=self)
 
     def export_dialog(self):
         if project_duration(self.proj) < 0.15 or not any(self.proj["tracks"].values()):
@@ -2310,11 +2367,11 @@ class RegieApp(tk.Tk if tk is not None else object):  # type: ignore[misc]
                 info = probe(dest)
                 log["out_duration"] = info.get("duration")
                 log["out_wh"] = (info.get("width"), info.get("height"))
-            # also extract mp3 from source
-            src = self.proj["tracks"]["video"][0]["path"]
+            # MP3 = son de la timeline (extrait / plans), pas le fichier source entier
             mp3 = os.path.splitext(dest)[0] + ".mp3"
             try:
-                extract_audio(src, mp3)
+                acmd, adur = Composer(self.proj).build_cmd(mp3, "mp3")
+                run_ffmpeg_progress(acmd, adur, None)
                 log["mp3"] = mp3
                 log["mp3_ok"] = os.path.isfile(mp3) and os.path.getsize(mp3) > 500
             except Exception as e:

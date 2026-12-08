@@ -28,6 +28,11 @@ Une IA qui tourne sur ton PC, un archiveur de vidéos et de pages web, un journa
 > **Tes outils, ton PC, tes données. Gratuit, en français, sans compte et sans abonnement, pour toujours.**
 
 
+## ✨ Nouveautés (v1.9.2 — 7 décembre 2026)
+
+- 🛠 **Grimoire** : la copie des anciennes vidéos envoyées par l'Archiveur ne plante plus.
+- 🎼 **La Régie** : « Extraire le son » suit la timeline (l'extrait et les plans), pas tout le fichier source. Tu peux aussi glisser un média dans la zone Média.
+
 ## ✨ Nouveautés (v1.9.1 — 7 décembre 2026)
 
 - 🛠 **Correctif : le Grimoire s'ouvre de nouveau.** Un numéro de version écrit sans guillemets empêchait le Grimoire de démarrer. C'est corrigé (Grimoire 1.7.3).
@@ -223,12 +228,19 @@ Au premier lancement, Windows peut afficher un écran bleu « **Windows a proté
 - 📖 **Le code est ouvert** : tout ce que fait l'installateur est lisible dans ce dépôt ([`installer/`](installer/), [`INSTALLER.bat`](INSTALLER.bat)).
 - 🗜️ **Plan B sans .exe** : `Padawan-Projet.zip`, à extraire puis `INSTALLER.bat`.
 
-| Fichier (version 1.9.1) | SHA256 |
+| Fichier (version 1.9.2) | SHA256 |
 |---|---|
-| `Padawan-Setup.exe` | `55E6DDFFE5EC6590EEDD7352083275CF1FC9853F3BBD58928C37B832DC03A1D8` |
-| `Padawan-Projet.zip` | `A3EAB8B8EE3C4568E1CFCF5A1E091311BA5CC2003A9405C46EFFCA700C023AEA` |
+| `Padawan-Setup.exe` | `729063404DE68CB448F6C0DDC6447E559614DD7E1F21AD928A0122363ABF24DC` |
+| `Padawan-Projet.zip` | `1AD244CB4B554DB7F8469FB1A95CCB24793DF422D2011E1EB7D8EBA6A6B674D3` |
 
 <sub>Les empreintes changent à chaque nouvelle version ; celles de la version la plus récente sont aussi indiquées dans les notes de la release.</sub>
+
+## ✨ Nouveautés v1.9.2 : réparation du Grimoire et son de la timeline (7 décembre 2026)
+- 🛠 Grimoire : la réparation des vieilles fiches de l'Archiveur ne plante plus, et elle ignore les pages web (`index.html`) quand il n'y a pas de vidéo.
+- 🎼 La Régie : « Extraire le son » produit un MP3 de l'extrait ou des plans de la timeline, pas du fichier source entier.
+- 🎞 La Régie : glisser-déposer des médias dans la zone Média.
+- Avant chaque construction, toutes les parties Python sont compilées (`py_compile`).
+- Grimoire 1.7.4, La Régie 1.1, Tableau de bord 1.9.2.
 
 ## ✨ Nouveautés v1.9.1 : correctif, le Grimoire s'ouvre de nouveau (7 décembre 2026)
 - 🛠 Le Grimoire ne démarrait plus depuis que son numéro de version était écrit sans guillemets (`APP_FILE_VER = 1.7.2`, erreur de syntaxe Python). Il est maintenant entre guillemets (`APP_FILE_VER = "1.7.3"`).
