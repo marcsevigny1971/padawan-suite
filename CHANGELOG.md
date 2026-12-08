@@ -1,5 +1,10 @@
 # Journal des versions — Padawan Suite
 
+## v1.9.1 — 2026.12.07 — 🛠 Correctif : le Grimoire s'ouvre de nouveau
+- Le Grimoire ne démarrait plus : dans `grimoire_parties/g01_base.py`, le numéro de version était écrit sans guillemets (`APP_FILE_VER = 1.7.2`), ce qui est une erreur de syntaxe Python. Lancé sans console (pythonw), il se fermait sans rien afficher.
+- Corrigé en écrivant le numéro entre guillemets : `APP_FILE_VER = "1.7.3"`.
+- Grimoire 1.7.3, Tableau de bord 1.9.1 (suite 1.9.1, 2026.12.07).
+
 ## v1.9.0 — 2026.12.07 — 🎬 La Régie, studio de montage local
 - Nouveau programme **La Régie** : un studio de montage 100 % local et gratuit, en français, « à notre sauce ».
 - Onglets Média, Enregistrer, Audio, Texte, Transitions, Effets ; aperçu au centre (même moteur que le lecteur : zone fixe, barre toujours visible) ; panneau Scène (ratios 16:9, 9:16, 1:1, 4:5, 4:3, 21:9 ou perso, arrière-plan) ; timeline Texte / Vidéo / Son / Musique (verrou, muet).

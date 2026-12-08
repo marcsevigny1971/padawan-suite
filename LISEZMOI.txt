@@ -16,6 +16,11 @@ Ce paquet installe toute la famille Padawan sur un PC Windows 10 ou 11 :
 
 Aucun droit administrateur n'est nécessaire.
 
+NOUVEAU DANS LA VERSION 1.9.1 (7 décembre 2026)
+-----------------------------------------------
+  - Correctif : le Grimoire s'ouvre de nouveau. Un numéro de version
+    écrit sans guillemets (1.7.2) empêchait le programme de démarrer.
+
 NOUVEAU DANS LA VERSION 1.9.0 (7 décembre 2026)
 -----------------------------------------------
   - Nouveau programme : La Régie, un studio de montage local et gratuit.

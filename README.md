@@ -28,6 +28,10 @@ Une IA qui tourne sur ton PC, un archiveur de vidéos et de pages web, un journa
 > **Tes outils, ton PC, tes données. Gratuit, en français, sans compte et sans abonnement, pour toujours.**
 
 
+## ✨ Nouveautés (v1.9.1 — 7 décembre 2026)
+
+- 🛠 **Correctif : le Grimoire s'ouvre de nouveau.** Un numéro de version écrit sans guillemets empêchait le Grimoire de démarrer. C'est corrigé (Grimoire 1.7.3).
+
 ## ✨ Nouveautés (v1.9.0 — 7 décembre 2026)
 
 - 🎬 **La Régie, studio de montage local.** Coupe et assemble tes vidéos, ajoute des titres et des fondus, règle le volume de chaque piste, exporte en MP4, WebM, GIF ou MP3. Tout reste sur ton appareil. Tu l'ouvres depuis l'Archiveur, le Grimoire, le Tableau de bord ou l'icône Padawan.
@@ -45,7 +49,7 @@ Une IA qui tourne sur ton PC, un archiveur de vidéos et de pages web, un journa
 
 - 🎬 **Vidéos de l'Archiveur dans le Grimoire.** « Envoyer au Grimoire » copie maintenant la vidéo (ou le son) dans le dossier du sujet, avec la vignette et ta note. Un gros bouton **▶ Jouer** lance la vidéo dans le Grimoire. Les fiches déjà envoyées sont mises à jour au prochain lancement.
 
-Le détail de cette version est plus bas, à partir de [Nouveautés v1.9.0](#-nouveautés-v190--la-régie-studio-de-montage-local-7-décembre-2026). Les nouveautés de la [v1.8.0](#-nouveautés-v180--coureurs-détoiles-mode-jeu-immersif-et-vrais-moteurs-daventure-1er-décembre-2026) (mode Jeu immersif, Coureurs d'étoiles, Polar, dés) restent d'actualité.
+Le détail de cette version est plus bas, à partir de [Nouveautés v1.9.1](#-nouveautés-v191--correctif-le-grimoire-souvre-de-nouveau-7-décembre-2026). Les nouveautés de la [v1.9.0](#-nouveautés-v190--la-régie-studio-de-montage-local-7-décembre-2026) (La Régie) restent incluses. Les nouveautés de la [v1.8.0](#-nouveautés-v180--coureurs-détoiles-mode-jeu-immersif-et-vrais-moteurs-daventure-1er-décembre-2026) (mode Jeu immersif, Coureurs d'étoiles, Polar, dés) restent d'actualité.
 
 ## ✨ Nouveautés de la v1.8.0 (1er décembre 2026)
 
@@ -219,12 +223,16 @@ Au premier lancement, Windows peut afficher un écran bleu « **Windows a proté
 - 📖 **Le code est ouvert** : tout ce que fait l'installateur est lisible dans ce dépôt ([`installer/`](installer/), [`INSTALLER.bat`](INSTALLER.bat)).
 - 🗜️ **Plan B sans .exe** : `Padawan-Projet.zip`, à extraire puis `INSTALLER.bat`.
 
-| Fichier (version 1.9.0) | SHA256 |
+| Fichier (version 1.9.1) | SHA256 |
 |---|---|
-| `Padawan-Setup.exe` | `844F2A7B49A9288534C1A6631858A9F7B110DDF417C600AFC28BD405EE407D50` |
-| `Padawan-Projet.zip` | `5BA8EDA7A6D69FD145CC99829E5D9161AB890D4D9ABBFFC7F5F0C9124D8753BD` |
+| `Padawan-Setup.exe` | `55E6DDFFE5EC6590EEDD7352083275CF1FC9853F3BBD58928C37B832DC03A1D8` |
+| `Padawan-Projet.zip` | `A3EAB8B8EE3C4568E1CFCF5A1E091311BA5CC2003A9405C46EFFCA700C023AEA` |
 
 <sub>Les empreintes changent à chaque nouvelle version ; celles de la version la plus récente sont aussi indiquées dans les notes de la release.</sub>
+
+## ✨ Nouveautés v1.9.1 : correctif, le Grimoire s'ouvre de nouveau (7 décembre 2026)
+- 🛠 Le Grimoire ne démarrait plus depuis que son numéro de version était écrit sans guillemets (`APP_FILE_VER = 1.7.2`, erreur de syntaxe Python). Il est maintenant entre guillemets (`APP_FILE_VER = "1.7.3"`).
+- Grimoire 1.7.3, Tableau de bord 1.9.1.
 
 ## ✨ Nouveautés v1.9.0 : La Régie, studio de montage local (7 décembre 2026)
 - 🎬 Nouveau programme **La Régie** : studio de montage 100 % local, gratuit, en français. Média, enregistrement (écran / webcam), audio, titres, fondus, effets, timeline à quatre pistes, export MP4 / WebM / GIF / MP3. L'image de l'aperçu reste dans une zone fixe, la barre de contrôles reste visible. Ouverture depuis l'Archiveur et le Grimoire ; envoi du résultat au Grimoire.
