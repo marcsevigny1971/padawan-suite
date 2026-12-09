@@ -16,6 +16,27 @@ Ce paquet installe toute la famille Padawan sur un PC Windows 10 ou 11 :
 
 Aucun droit administrateur n'est nécessaire.
 
+NOUVEAU DANS LA VERSION 1.10.0 (9 décembre 2026)
+------------------------------------------------
+  - La Régie 2.0, un vrai studio de création vidéo : tu peux faire un film
+    sur n'importe quel sujet et le partager à tes amis.
+  - Piste « Par-dessus » : une image, une vidéo ou ta webcam par-dessus le
+    film, en rond ou en carré, déplacée et agrandie à la souris.
+  - Textes placés : clique dans l'aperçu, écris, glisse. Police, taille,
+    couleur et contour au choix.
+  - Bouton rouge « Enregistrer » avec décompte 3-2-1 : ta voix et ta webcam
+    se placent toutes seules sur la timeline. La musique peut baisser quand
+    tu parles.
+  - Boîte à outils : styles de texte (gros titre, sous-titre, bulle, flèche,
+    encadré Source avec lien, texte pop), effets (zoom, flash, secousse) et
+    sons (bip, whoosh, ding, pop).
+  - Tiroir « Mes sources » : tes fiches du Grimoire (lecture seule), tes
+    fichiers, et un lien collé devient une carte avec titre et adresse.
+  - Aperçu complet de 10 secondes avec calques, textes et effets.
+  - La fenêtre s'adapte, du petit écran au plein écran. Le travail long se
+    fait en arrière-plan avec une barre de progression.
+  - Tes anciens projets s'ouvrent toujours.
+
 NOUVEAU DANS LA VERSION 1.9.2 (7 décembre 2026)
 -----------------------------------------------
   - Grimoire : la copie des vieilles vidéos de l'Archiveur ne plante plus,
@@ -28,6 +49,7 @@ NOUVEAU DANS LA VERSION 1.9.1 (7 décembre 2026)
 -----------------------------------------------
   - Correctif : le Grimoire s'ouvre de nouveau. Un numéro de version
     écrit sans guillemets (1.7.2) empêchait le programme de démarrer.
+
 NOUVEAU DANS LA VERSION 1.9.0 (7 décembre 2026)
 -----------------------------------------------
   - Nouveau programme : La Régie, un studio de montage local et gratuit.

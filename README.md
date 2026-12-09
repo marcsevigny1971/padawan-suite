@@ -28,6 +28,16 @@ Une IA qui tourne sur ton PC, un archiveur de vidéos et de pages web, un journa
 > **Tes outils, ton PC, tes données. Gratuit, en français, sans compte et sans abonnement, pour toujours.**
 
 
+## ✨ Nouveautés (v1.10.0 — 9 décembre 2026)
+
+- 🎬 **La Régie 2.0, studio de création.** Fais un film sur n'importe quel sujet et partage-le à tes amis, 100 % sur ton PC, sans IA ni compte.
+- 🖼 **Piste « Par-dessus »** : image, vidéo ou webcam par-dessus le film, en rond ou en carré.
+- 🔤 **Textes placés** : tu cliques dans l'aperçu, tu écris, tu déplaces.
+- ⏺ **Bouton Enregistrer** avec décompte 3-2-1 : ta voix et ta webcam se placent toutes seules.
+- 🧰 **Styles, effets et sons** : gros titre, bulle, flèche, encadré Source avec lien, zoom, flash, secousse, bip, whoosh, ding, pop.
+- 📚 **Mes sources** : Grimoire (lecture seule), fichiers et liens.
+- 👀 **Aperçu de 10 s** avec tous les calques.
+
 ## ✨ Nouveautés (v1.9.2 — 7 décembre 2026)
 
 - 🛠 **Grimoire** : la copie des anciennes vidéos envoyées par l'Archiveur ne plante plus.
@@ -54,7 +64,7 @@ Une IA qui tourne sur ton PC, un archiveur de vidéos et de pages web, un journa
 
 - 🎬 **Vidéos de l'Archiveur dans le Grimoire.** « Envoyer au Grimoire » copie maintenant la vidéo (ou le son) dans le dossier du sujet, avec la vignette et ta note. Un gros bouton **▶ Jouer** lance la vidéo dans le Grimoire. Les fiches déjà envoyées sont mises à jour au prochain lancement.
 
-Le détail de cette version est plus bas, à partir de [Nouveautés v1.9.1](#-nouveautés-v191--correctif-le-grimoire-souvre-de-nouveau-7-décembre-2026). Les nouveautés de la [v1.9.0](#-nouveautés-v190--la-régie-studio-de-montage-local-7-décembre-2026) (La Régie) restent incluses. Les nouveautés de la [v1.8.0](#-nouveautés-v180--coureurs-détoiles-mode-jeu-immersif-et-vrais-moteurs-daventure-1er-décembre-2026) (mode Jeu immersif, Coureurs d'étoiles, Polar, dés) restent d'actualité.
+Le détail de cette version est plus bas, à partir de [Nouveautés v1.10.0](#-nouveautés-v1100--la-régie-20-studio-de-création-9-décembre-2026) (La Régie 2.0). Les nouveautés de la [v1.9.1](#-nouveautés-v191--correctif-le-grimoire-souvre-de-nouveau-7-décembre-2026). Les nouveautés de la [v1.9.0](#-nouveautés-v190--la-régie-studio-de-montage-local-7-décembre-2026) (La Régie) restent incluses. Les nouveautés de la [v1.8.0](#-nouveautés-v180--coureurs-détoiles-mode-jeu-immersif-et-vrais-moteurs-daventure-1er-décembre-2026) (mode Jeu immersif, Coureurs d'étoiles, Polar, dés) restent d'actualité.
 
 ## ✨ Nouveautés de la v1.8.0 (1er décembre 2026)
 
@@ -228,12 +238,23 @@ Au premier lancement, Windows peut afficher un écran bleu « **Windows a proté
 - 📖 **Le code est ouvert** : tout ce que fait l'installateur est lisible dans ce dépôt ([`installer/`](installer/), [`INSTALLER.bat`](INSTALLER.bat)).
 - 🗜️ **Plan B sans .exe** : `Padawan-Projet.zip`, à extraire puis `INSTALLER.bat`.
 
-| Fichier (version 1.9.2) | SHA256 |
+| Fichier (version 1.10.0) | SHA256 |
 |---|---|
-| `Padawan-Setup.exe` | `729063404DE68CB448F6C0DDC6447E559614DD7E1F21AD928A0122363ABF24DC` |
-| `Padawan-Projet.zip` | `1AD244CB4B554DB7F8469FB1A95CCB24793DF422D2011E1EB7D8EBA6A6B674D3` |
+| `Padawan-Setup.exe` | `3D69650A07A0F5BDCB5058E91EB6BF800D074D44BD9A6BE4819FDBAD8B3A63A4` |
+| `Padawan-Projet.zip` | `EB20412F6969C9CD45D56CCF9B61A83723DD8CDBA2149226564D91604485B402` |
 
 <sub>Les empreintes changent à chaque nouvelle version ; celles de la version la plus récente sont aussi indiquées dans les notes de la release.</sub>
+
+## ✨ Nouveautés v1.10.0 : La Régie 2.0, studio de création (9 décembre 2026)
+- 🎬 La Régie passe de « studio de montage » à **studio de création** : tu peux faire un film sur n'importe quel sujet et le partager à tes amis. Tout reste sur ton appareil, sans IA.
+- 🖼 Piste **Par-dessus** : image, vidéo ou webcam, cadre rond ou carré, position et taille à la souris, début et durée.
+- 🔤 **Textes placés** : clic, frappe, glisser ; police, taille, couleur, contour.
+- ⏺ **Enregistrer** (touche R) : décompte 3-2-1, micro et/ou webcam, le clip se place tout seul ; la musique peut baisser quand tu parles.
+- 🧰 Boîte à outils : styles de texte (gros titre, sous-titre, bulle, flèche, encadré Source avec lien, texte pop), effets (zoom, flash, secousse), sons (bip, whoosh, ding, pop).
+- 📚 Tiroir **Mes sources** : Grimoire en lecture seule, fichiers, lien collé en carte titre + adresse.
+- 👀 Aperçu complet de 10 s (touche P) ; export en arrière-plan avec choix du cadre (16:9, 9:16, 1:1…) ; fenêtre qui s'adapte de 1024×600 au plein écran.
+- Les anciens projets de La Régie 1.x s'ouvrent toujours.
+- La Régie 2.0, Tableau de bord 1.10.0.
 
 ## ✨ Nouveautés v1.9.2 : réparation du Grimoire et son de la timeline (7 décembre 2026)
 - 🛠 Grimoire : la réparation des vieilles fiches de l'Archiveur ne plante plus, et elle ignore les pages web (`index.html`) quand il n'y a pas de vidéo.

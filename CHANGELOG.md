@@ -1,5 +1,17 @@
 # Journal des versions — Padawan Suite
 
+## v1.10.0 — 2026.12.09 — 🎬 La Régie 2.0 : un studio de création
+- La Régie devient un studio de création vidéo local, gratuit et sans IA : fais un film sur n'importe quel sujet et partage-le à tes amis.
+- Piste « Par-dessus » : image, vidéo ou webcam par-dessus le film, cadre rond ou carré avec bordure, position et taille à la souris, début et durée.
+- Textes placés : clic dans l'aperçu, frappe directe, glisser ; police, taille, couleur, contour, durée. Les projets de La Régie 1.x s'ouvrent toujours.
+- Bouton rouge « Enregistrer » (touche R) avec décompte 3-2-1 : micro et/ou webcam (dshow), le clip se place tout seul (voix sur Son, webcam sur Par-dessus) ; case « baisser la musique quand je parle ».
+- Boîte à outils : styles de texte (gros titre, sous-titre, bulle, flèche, encadré Source avec lien, texte pop), effets (zoom, flash, secousse), sons fabriqués par ffmpeg (bip, whoosh, ding, pop).
+- Tiroir « Mes sources » : Grimoire en lecture seule, fichiers, et un lien collé devient une carte titre + adresse (rien n'est téléchargé).
+- Aperçu complet de 10 secondes (touche P). Export en arrière-plan avec barre de progression, avec choix du cadre (16:9, 9:16, 1:1…).
+- Fenêtre adaptative de 1024×600 au plein écran, bulles d'aide qui restent à l'écran.
+- Corrigé : un clip vidéo qui ne commençait pas à 0 montrait la mauvaise image ; une image fixe au milieu d'un fondu sortait noire.
+- La Régie 2.0, Tableau de bord 1.10.0 (suite 1.10.0, 2026.12.09).
+
 ## v1.9.2 — 2026.12.07 — 🛠 Grimoire : réparation des médias, La Régie : son de la timeline
 - Grimoire : la réparation des vieilles fiches de l'Archiveur plantait (`sqlite3.Row` n'a pas `.get()`). Corrigé. Elle ne copie plus une page `index.html` à la place d'une vidéo.
 - La Régie : « Extraire le son (MP3) » exporte le son des plans de la timeline (découpes, vitesse, volume), pas le fichier source entier.
