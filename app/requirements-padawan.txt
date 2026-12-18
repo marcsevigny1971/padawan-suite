@@ -23,3 +23,6 @@ pywin32>=306; sys_platform == 'win32'
 pymysql>=1.1
 
 soundcard>=0.4.3   # CaptureScreen : son de l'ordinateur (WASAPI) + micro
+# Facteur - Mes cartes (Arduino/ESP) : paho-mqtt (carte Wi-Fi), pyserial (carte USB). Facultatifs : Facteur marche sans.
+paho-mqtt>=2.0
+pyserial>=3.5

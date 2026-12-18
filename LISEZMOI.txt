@@ -16,6 +16,23 @@ Ce paquet installe toute la famille Padawan sur un PC Windows 10 ou 11 :
 
 Aucun droit administrateur n'est nécessaire.
 
+NOUVEAU DANS LA VERSION 1.11.0 (18 décembre 2026)
+-------------------------------------------------
+  - Facteur a un nouvel onglet « Mes cartes » pour tes cartes Arduino et ESP,
+    qu'elles soient branchées en USB ou reliées par le Wi-Fi.
+  - Un assistant pour débutants en 5 étapes, avec des images, te guide pour
+    brancher ta carte. Aucun mot technique à connaître.
+  - Le bouton « Tester ma carte » te dit clairement si ça marche, et sinon
+    quoi faire.
+  - Tu crées tes règles en cliquant : « quand ma carte envoie quelque chose »,
+    « à telle heure », ou « quand un fichier arrive ». Des modèles sont prêts
+    à l'emploi (bouton, lumière, mesures notées dans un fichier...).
+  - Les programmes de base des cartes (croquis) sont inclus, déjà commentés,
+    dans le dossier facteur_automates. Celui de la carte USB n'a rien à
+    remplir ; celui de la carte Wi-Fi a seulement 2 lignes à remplir.
+  - Tes anciennes règles de Facteur marchent comme avant.
+  - Facteur v2, Tableau de bord 1.11.0.
+
 NOUVEAU DANS LA VERSION 1.10.0 (9 décembre 2026)
 ------------------------------------------------
   - La Régie 2.0, un vrai studio de création vidéo : tu peux faire un film

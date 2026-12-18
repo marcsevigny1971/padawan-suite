@@ -1,0 +1,97 @@
+﻿PADAWAN — MES CARTES (Arduino, ESP…) AVEC FACTEUR
+==================================================
+
+En deux mots
+------------
+Facteur peut écouter tes petites cartes électroniques et leur répondre.
+Exemples :
+  • tu appuies sur un bouton de la carte → Facteur t'envoie une notification ;
+  • la carte mesure quelque chose → Facteur l'écrit dans un fichier Excel ;
+  • chaque soir à 20 h → Facteur allume la lumière de la carte ;
+  • un PDF arrive dans Téléchargements → Facteur prévient ta carte.
+
+Deux genres de cartes
+---------------------
+  🔌 Ma carte branchée en USB (Arduino Uno, Nano, Mega…)
+     Le plus simple pour commencer. Elle reste branchée au PC avec son câble.
+     Croquis : padawan_usb\padawan_usb.ino   → RIEN à remplir.
+
+  📶 Ma carte Wi-Fi (ESP8266 « NodeMCU / Wemos D1 », ESP32)
+     Elle peut être n'importe où dans la maison (sur un chargeur de téléphone).
+     Elle dépose ses messages dans la « boîte aux lettres » : le Raspberry Pi
+     de la maison. Facteur lit cette boîte et peut y répondre.
+     Croquis : padawan_wifi\padawan_wifi.ino → 2 lignes à remplir :
+        👉 le nom de ton Wi-Fi
+        👉 le mot de passe de ton Wi-Fi
+     (Le bouton « Créer mon croquis » de Facteur remplit tout le reste.)
+
+Le plus simple : l'assistant
+----------------------------
+  1. Ouvre Facteur, onglet « 🤖 Mes cartes ».
+  2. Clique « ✨ Brancher ma carte (assistant) ».
+  3. Suis les 5 étapes (avec des images). À la fin, une règle est créée.
+  4. Le gros bouton « 🔍 Tester ma carte » te dit clairement si ça marche.
+
+Installer l'Arduino IDE (une seule fois)
+----------------------------------------
+  • Télécharge-le gratuitement : https://www.arduino.cc/en/software
+  • Pour une carte Wi-Fi ESP seulement :
+      Fichier > Préférences > « URL de gestionnaire de cartes supplémentaires » :
+        ESP8266 : https://arduino.esp8266.com/stable/package_esp8266com_index.json
+        ESP32   : https://espressif.github.io/arduino-esp32/package_esp32_index.json
+      Outils > Carte > Gestionnaire de cartes : installe « esp8266 » ou « esp32 ».
+      Croquis > Inclure une bibliothèque > Gérer les bibliothèques :
+        installe « PubSubClient » (de Nick O'Leary).
+
+Branchements (facultatifs)
+--------------------------
+  Sans rien brancher, la petite lumière intégrée de la carte fonctionne déjà.
+                      Arduino USB      ESP8266     ESP32
+  Bouton  (→ GND)     broche 5         D5          14
+  Lumière (LED+220 Ω) broche 6         D6          27
+  Capteur             A0               A0          34
+  Le bouton n'a pas besoin de résistance : la carte s'en occupe.
+
+Ce que disent les cartes (pour écrire tes règles)
+-------------------------------------------------
+  La carte envoie         Dans Facteur : « Quand ma carte envoie … »
+  bouton = appui          bouton
+  mesure = 0 à 1023       mesure   (condition possible : « est plus grande que » 800)
+  etat = en ligne / hors ligne (carte Wi-Fi seulement)
+
+  Facteur peut envoyer     La carte fait
+  lumiere = ON             allume la lumière
+  lumiere = OFF            éteint la lumière
+  lumiere = BASCULE        allume si éteinte, éteint si allumée
+
+  Mots magiques dans les actions : {valeur} {carte} {chose} {heure} {date}
+
+Si ça ne marche pas (pas de panique !)
+--------------------------------------
+  • Carte USB introuvable : débranche-la, rebranche-la, attends 3 secondes,
+    clique « 🔄 Chercher mes cartes ». Certains câbles servent seulement à
+    recharger : essaie un autre câble.
+  • « Carte déjà utilisée » : ferme le Moniteur série de l'Arduino IDE.
+  • Carte Wi-Fi muette : vérifie le nom et le mot de passe du Wi-Fi dans le
+    croquis (majuscules comprises), et que le Raspberry Pi est allumé.
+  • « Il manque un petit morceau » : clique « ⬇ Installer d'un clic »
+    (Internet nécessaire, environ 30 secondes).
+
+Sécurité
+--------
+  • Une carte ne choisit jamais ce que fait Facteur : c'est toi qui écris
+    les règles, sur ce PC.
+  • Une commande ou une suppression déclenchée par une carte demande
+    toujours ta permission à l'écran.
+  • Facteur n'écrit jamais sur les canaux protégés (par défaut buggy/# :
+    la télécommande du Raspberry Pi).
+  • Aucun mot de passe n'est obligatoire. Le mot de passe de ton Wi-Fi reste
+    dans ta carte : Facteur ne le garde pas.
+
+Pour les curieux (mode avancé)
+------------------------------
+  Carte Wi-Fi = MQTT. Boîte aux lettres = broker (mosquitto) sur le Raspberry
+  Pi, port 1883. Canaux : padawan/<carte>/<chose>. Canal d'essai : padawan/test.
+  Carte USB = port série (COM), 9600 bauds, une ligne « chose=valeur ».
+  Réglages : Facteur > Mes cartes > « Afficher les réglages techniques ».
+  Morceaux Python : paho-mqtt (Wi-Fi), pyserial (USB).

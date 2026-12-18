@@ -1,5 +1,15 @@
 # Journal des versions — Padawan Suite
 
+## v1.11.0 — 2026.12.18 — 🤖 Facteur et tes cartes Arduino / ESP
+- Nouvel onglet « Mes cartes » dans Facteur : Facteur peut écouter tes cartes Arduino et ESP et leur répondre, qu'elles soient branchées en USB ou reliées par le Wi-Fi.
+- Assistant pour débutants en 5 étapes, avec des images : il te guide pour brancher ta carte, sans mot technique.
+- Bouton « Tester ma carte » : il te dit clairement si ça marche, et sinon quoi faire. Les messages d'erreur sont expliqués simplement.
+- Règles en cliquant : « quand ma carte envoie quelque chose », « à telle heure » ou « quand un fichier arrive ». Des modèles sont prêts à l'emploi (bouton, lumière, mesures notées dans un fichier…).
+- Les programmes de base des cartes (croquis commentés) sont inclus dans le dossier `facteur_automates` : celui de la carte USB n'a rien à remplir, celui de la carte Wi-Fi a seulement 2 lignes à remplir (nom et mot de passe du Wi-Fi).
+- Deux modules facultatifs s'ajoutent à l'installation (`paho-mqtt` pour la carte Wi-Fi, `pyserial` pour la carte USB). Facteur marche quand même sans eux.
+- Tes anciennes règles de Facteur marchent comme avant.
+- Facteur v2, Tableau de bord 1.11.0 (suite 1.11.0, 2026.12.18).
+
 ## v1.10.0 — 2026.12.09 — 🎬 La Régie 2.0 : un studio de création
 - La Régie devient un studio de création vidéo local, gratuit et sans IA : fais un film sur n'importe quel sujet et partage-le à tes amis.
 - Piste « Par-dessus » : image, vidéo ou webcam par-dessus le film, cadre rond ou carré avec bordure, position et taille à la souris, début et durée.

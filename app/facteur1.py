@@ -64,7 +64,7 @@ except Exception:
 
 APP_NAME = "Facteur"
 APP_TITLE = "Facteur"
-APP_FILE_VER = 1
+APP_FILE_VER = 2   # 2 = cartes Arduino/ESP (Wi-Fi + USB), déclencheurs heure
 IS_WIN = sys.platform.startswith("win")
 CREATE_NO_WINDOW = 0x08000000
 
@@ -82,6 +82,13 @@ try:
     import facteur_boite as boite_sql  # type: ignore
 except ImportError:
     boite_sql = None  # type: ignore
+
+try:  # cartes Arduino / ESP (facultatif : Facteur marche sans)
+    import facteur_automates as fa  # type: ignore
+except Exception:
+    fa = None  # type: ignore
+AUTO = None   # AutomatesHub actif (créé par le moteur)
+_APP = None   # fenêtre principale (pour les éditeurs)
 
 
 def _portable_data_dir(app: str, ftp_sub: str) -> str:
@@ -551,12 +558,20 @@ STABLE_WAIT = 4                # secondes : le fichier doit garder sa taille
 IGNORE_EXT = (".crdownload", ".part", ".tmp", ".partial", ".!ut", ".download", ".opdownload")
 
 ACTION_TYPES = ["deplacer", "copier", "renommer", "grimoire", "archiveur", "executer",
-                "decompresser", "supprimer", "notifier"]
+                "decompresser", "supprimer", "notifier",
+                "wifi_envoyer", "usb_envoyer", "journal", "fichier_ligne"]
 ACTION_LABELS = {
     "deplacer": "Déplacer vers…", "copier": "Copier (double) vers…", "renommer": "Renommer (modèle)",
     "grimoire": "Envoyer au Grimoire", "archiveur": "Envoyer à l'Archiveur", "executer": "Exécuter une commande",
     "decompresser": "Décompresser (zip)", "supprimer": "Supprimer (corbeille)", "notifier": "Notifier",
+    "wifi_envoyer": "📶 Envoyer un message à ma carte Wi-Fi", "usb_envoyer": "🔌 Envoyer un message à ma carte USB",
+    "journal": "📝 Écrire dans le journal", "fichier_ligne": "📄 Ajouter une ligne à un fichier (.csv)",
 }
+# actions « signal » : n'ont pas besoin d'un fichier, ne rangent pas le fichier déclencheur
+SIGNAL_ACTIONS = ("notifier", "wifi_envoyer", "usb_envoyer", "journal", "fichier_ligne")
+# déclenchées par une carte, ces actions demandent toujours une confirmation à l'écran
+CARTE_CONFIRM = ("executer", "supprimer", "executer_programme")
+LIGNE_EXT_OK = (".csv", ".txt", ".log", ".md", ".tsv")
 
 # liste blanche des actions acceptees dans un .padawan (commandes a distance)
 REMOTE_ACTIONS = ["grimoire_ajouter", "archiver_lien", "lancer_raccourci_arsenal",
@@ -630,6 +645,7 @@ def default_config() -> Dict[str, Any]:
              "intervalle": 15, "evenementiel": True, "note": "Téléchargements (boîte aux lettres)"},
         ],
         "boites_sql": [],  # sources pont PHP (aucun mot de passe MySQL sur le PC)
+        "automates": fa.default_auto_config() if fa else {},   # cartes Arduino / ESP
         "regles": default_rules(dl, cmd_dir),
     }
 
@@ -761,6 +777,8 @@ class Config:
         for _k, _v in _defs.items():
             if _k not in _noms:
                 _noms[_k] = dict(_v)
+        if fa:
+            fa.merge_auto_config(self.data)
 
     def save(self) -> None:
         os.makedirs(Paths.data, exist_ok=True)
@@ -891,15 +909,27 @@ def notify(title: str, msg: str, cfg: Optional[Config] = None) -> None:
 
 
 # ================================================================ expansion des variables de commande locale
-VAR_RE = re.compile(r"\{(fichier|nom|ext|dossier|date|nom_ext)\}", re.IGNORECASE)
+VAR_RE = re.compile(r"\{(fichier|nom|ext|dossier|date|nom_ext|valeur|carte|chose|ligne|heure|canal)\}",
+                    re.IGNORECASE)
 
 
-def expand_vars(text: str, path: str) -> str:
-    d = os.path.dirname(path)
-    base = os.path.basename(path)
+def event_vals(ev: Optional[Dict[str, Any]]) -> Dict[str, str]:
+    """Mots magiques d'un message de carte : {valeur} {carte} {chose} {ligne} {canal} (+ {heure} toujours)."""
+    out = {"heure": dt.datetime.now().strftime("%H:%M:%S")}
+    if ev:
+        out.update({"valeur": str(ev.get("message") or ""), "carte": str(ev.get("carte") or ""),
+                    "chose": str(ev.get("chose") or ""), "ligne": str(ev.get("ligne") or ev.get("message") or ""),
+                    "canal": str(ev.get("sujet") or ev.get("port") or "")})
+    return out
+
+
+def expand_vars(text: str, path: str, ev: Optional[Dict[str, Any]] = None) -> str:
+    d = os.path.dirname(path) if path else ""
+    base = os.path.basename(path) if path else ""
     nom, ext = os.path.splitext(base)
     vals = {"fichier": path, "nom": nom, "ext": ext.lstrip("."), "dossier": d,
             "nom_ext": base, "date": dt.date.today().isoformat()}
+    vals.update(event_vals(ev))
     return VAR_RE.sub(lambda m: vals.get(m.group(1).lower(), m.group(0)), text or "")
 
 
@@ -988,6 +1018,18 @@ def schedule_ok(rule: Dict[str, Any], now: Optional[dt.datetime] = None) -> bool
         return True
     t = now.time()
     return (a <= t <= b) if a <= b else (t >= a or t <= b)   # plage qui passe minuit
+
+
+def rule_trigger(rule: Dict[str, Any]) -> Dict[str, Any]:
+    t = rule.get("declencheur")
+    if not isinstance(t, dict) or not t.get("type"):
+        return {"type": "fichier"}
+    return t
+
+
+def is_file_rule(rule: Dict[str, Any]) -> bool:
+    """Anciennes règles (sans « declencheur ») = règles de fichiers : aucun changement pour elles."""
+    return rule_trigger(rule)["type"] == "fichier"
 
 
 def match_rule(rule: Dict[str, Any], path: str, folder_id: str = "", st: Optional[os.stat_result] = None
@@ -1139,19 +1181,23 @@ def unzip_safe(src: str, dest: str) -> int:
 CMD_UNSAFE = re.compile(r'[%^&|<>!"]')
 
 
-def run_local_command(a: Dict[str, Any], path: str, low: bool) -> str:
-    """Commande CMD/PowerShell ecrite par Marc dans une regle LOCALE (jamais depuis un .padawan)."""
+def run_local_command(a: Dict[str, Any], path: str, low: bool, ev: Optional[Dict[str, Any]] = None) -> str:
+    """Commande CMD/PowerShell ecrite par Marc dans une regle LOCALE (jamais depuis un .padawan).
+    Avec une carte : {valeur} etc. passent par l'environnement (PowerShell) ou sont refusés s'ils
+    contiennent des caractères spéciaux (cmd)."""
     shell = (a.get("shell") or "cmd").lower()
     line = a.get("ligne") or ""
     if not line.strip():
         raise ActionError("ligne de commande vide")
     timeout = max(1, int(a.get("timeout") or 300))
     env = dict(os.environ)
-    d = os.path.dirname(path)
-    base = os.path.basename(path)
+    d = os.path.dirname(path) if path else ""
+    base = os.path.basename(path) if path else ""
     nom, ext = os.path.splitext(base)
     vals = {"FICHIER": path, "NOM": nom, "EXT": ext.lstrip("."), "DOSSIER": d, "NOM_EXT": base,
             "DATE": dt.date.today().isoformat()}
+    for k, v in event_vals(ev).items():
+        vals[k.upper()] = v
     for k, v in vals.items():
         env["FACTEUR_" + k] = v
     if shell == "powershell":
@@ -1163,15 +1209,16 @@ def run_local_command(a: Dict[str, Any], path: str, low: bool) -> str:
         for k, v in vals.items():
             if CMD_UNSAFE.search(v):
                 raise ActionError(f"nom de fichier avec caractères spéciaux refusé pour cmd : {v}")
-        expanded = expand_vars(line, path)
+        expanded = expand_vars(line, path, ev)
         argv = ["cmd.exe", "/d", "/s", "/c", expanded]
         disp = expanded
+    d = d or None  # type: ignore[assignment]   (aucun fichier : dossier courant)
     if a.get("admin"):
         if shell == "powershell":
             params = "-NoProfile -ExecutionPolicy Bypass -Command " + subprocess.list2cmdline([expanded])
-            shell_execute("powershell.exe", params, d, "runas", 1 if a.get("visible") else 0)
+            shell_execute("powershell.exe", params, d or "", "runas", 1 if a.get("visible") else 0)
         else:
-            shell_execute("cmd.exe", f'/d /s /c "{expanded}"', d, "runas", 1 if a.get("visible") else 0)
+            shell_execute("cmd.exe", f'/d /s /c "{expanded}"', d or "", "runas", 1 if a.get("visible") else 0)
         return f"lancé en admin (UAC) : {disp}"
     if a.get("visible"):
         if shell == "powershell":
@@ -1193,20 +1240,94 @@ def run_local_command(a: Dict[str, Any], path: str, low: bool) -> str:
 
 
 
-def apply_action(a: Dict[str, Any], path: str, cfg: Config, dry: bool = False) -> Tuple[str, Optional[str]]:
-    """Applique une action locale. Retourne (message, nouveau_chemin_si_deplace)."""
+FILE_ACTIONS = ("deplacer", "copier", "renommer", "grimoire", "decompresser", "supprimer")
+
+
+def _auto_action(a: Dict[str, Any], path: str, cfg: Config, dry: bool, ev: Optional[Dict[str, Any]]
+                 ) -> Tuple[str, Optional[str]]:
+    """Actions des cartes : envoyer Wi-Fi / USB, journal, ligne dans un fichier."""
     typ = a.get("type") or ""
+    X = lambda v: expand_vars(str(v or ""), path, ev)  # noqa: E731
+    if typ == "journal":
+        txt = X(a.get("texte") or "{carte} : {chose} = {valeur}")[:1000]
+        if dry:
+            return f"[simulé] journal « {txt} »", None
+        jlog("INFO", "automate", txt)
+        return f"journal : {txt}", None
+    if typ == "fichier_ligne":
+        fic = os.path.abspath(os.path.expanduser(X(a.get("fichier"))))
+        if not a.get("fichier"):
+            raise ActionError("choisis le fichier où écrire")
+        if os.path.splitext(fic)[1].lower() not in LIGNE_EXT_OK:
+            raise ActionError("pour ta sécurité, seulement des fichiers .csv, .txt ou .log")
+        ligne = X(a.get("ligne") or "{date};{heure};{valeur}").replace("\r", " ").replace("\n", " ")[:2000]
+        if dry:
+            return f"[simulé] ajouter « {ligne} » à {fic}", None
+        os.makedirs(os.path.dirname(fic), exist_ok=True)
+        with open(fic, "a", encoding="utf-8-sig" if not os.path.exists(fic) else "utf-8", newline="") as fh:
+            fh.write(ligne + "\r\n")
+        return f"ligne ajoutée à {os.path.basename(fic)} : {ligne}", None
+    if typ in ("wifi_envoyer", "usb_envoyer"):
+        if fa is None:
+            raise ActionError("module facteur_automates.py absent")
+        valeur = X(a.get("valeur") or "")[:500]
+        chose = X(a.get("chose") or "")
+        if typ == "wifi_envoyer":
+            sujet = X(a.get("sujet") or "")
+            carte = X(a.get("carte") or "")
+            if dry:
+                t = sujet or fa.topic_for(carte, chose)
+                if fa.protected(t, ((cfg.data.get("automates") or {}).get("sujets_proteges") or [])):
+                    return f"refusé : le canal « {t} » est protégé", None
+                return f"[simulé] carte Wi-Fi ← {t} = {valeur}", None
+            if AUTO is None:
+                raise ActionError("moteur des cartes pas démarré")
+            return AUTO.send_wifi(carte, chose, valeur, sujet), None
+        port = fa.action_port_value(a.get("port") or "") if hasattr(fa, "action_port_value") else (a.get("port") or "")
+        if dry:
+            return f"[simulé] carte USB {port or '(choisie)'} ← {chose}={valeur}", None
+        if AUTO is None:
+            raise ActionError("moteur des cartes pas démarré")
+        return AUTO.send_usb(port, chose, valeur), None
+    raise ActionError(f"action inconnue : {typ}")
+
+
+def apply_action(a: Dict[str, Any], path: str, cfg: Config, dry: bool = False,
+                 ev: Optional[Dict[str, Any]] = None) -> Tuple[str, Optional[str]]:
+    """Applique une action locale. Retourne (message, nouveau_chemin_si_deplace).
+    ev = message d'une carte (Wi-Fi/USB) ou d'une heure : path peut alors être vide."""
+    typ = a.get("type") or ""
+    if typ in ("wifi_envoyer", "usb_envoyer", "journal", "fichier_ligne"):
+        return _auto_action(a, path, cfg, dry, ev)
+    if ev is not None and not path and typ in FILE_ACTIONS + ("archiveur", "executer"):
+        # règle déclenchée par une carte ou une heure : le fichier vient du champ « Fichier à utiliser »
+        src = expand_vars(a.get("source") or "", "", ev).strip().strip('"')
+        if src:
+            path = os.path.abspath(os.path.expanduser(src))
+            if not os.path.exists(path) and not dry:
+                raise ActionError(f"le fichier à utiliser n'existe pas (encore) : {path}")
+        elif typ in FILE_ACTIONS:
+            if typ == "grimoire":
+                contenu = expand_vars(a.get("contenu") or "{carte} : {chose} = {valeur} ({date} {heure})", "", ev)
+                if dry:
+                    return f"[simulé] Grimoire ← « {contenu} »", None
+                return "Grimoire : " + grimoire_add(contenu, sujet=a.get("sujet") or "",
+                                                    titre=a.get("titre") or "", note=a.get("note") or ""), None
+            raise ActionError("cette action a besoin d'un fichier : remplis « Fichier à utiliser »")
     if typ == "commande_signee":
+        if ev is not None and not path:
+            raise ActionError("les commandes signées ne viennent que de fichiers .padawan")
         return handle_signed_command(path, cfg, dry=dry), None
     if typ == "notifier":
-        msg = expand_vars(a.get("message") or "Fichier traité : {nom_ext}", path)
+        msg = expand_vars(a.get("message") or ("Fichier traité : {nom_ext}" if path else "{carte} : {chose} = {valeur}"),
+                          path, ev)
         if dry:
             return f"[simulé] notifier « {msg} »", None
         notify("Facteur", msg, cfg)
         return f"notifié : {msg}", None
     if typ == "renommer":
         modele = a.get("modele") or "{nom}_{date}.{ext}"
-        new_name = safe_name(expand_vars(modele, path))
+        new_name = safe_name(expand_vars(modele, path, ev))
         dest = unique_path(os.path.join(os.path.dirname(path), new_name))
         if dry:
             return f"[simulé] renommer → {dest}", dest
@@ -1219,7 +1340,7 @@ def apply_action(a: Dict[str, Any], path: str, cfg: Config, dry: bool = False) -
                                     type_folder(os.path.splitext(path)[1]))
         if not dest_dir:
             raise ActionError("destination manquante")
-        dest_dir = expand_vars(dest_dir, path)
+        dest_dir = expand_vars(dest_dir, path, ev)
         dest = unique_path(os.path.join(dest_dir, os.path.basename(path)))
         if dry:
             return f"[simulé] {typ} → {dest}", (dest if typ == "deplacer" else None)
@@ -1238,7 +1359,9 @@ def apply_action(a: Dict[str, Any], path: str, cfg: Config, dry: bool = False) -
         out = grimoire_add(path, sujet=sujet, titre=titre, note=note)
         return f"Grimoire : {out}", None
     if typ == "archiveur":
-        url = a.get("url") or ""
+        url = expand_vars(a.get("url") or "", path, ev) if a.get("url") else ""
+        if not url and ev is not None and str(ev.get("message") or "").startswith(("http://", "https://")):
+            url = str(ev.get("message")).strip()
         if not url and path.lower().endswith((".url", ".txt", ".padawan")):
             try:
                 with open(path, "r", encoding="utf-8", errors="replace") as f:
@@ -1261,7 +1384,7 @@ def apply_action(a: Dict[str, Any], path: str, cfg: Config, dry: bool = False) -
         return archiveur_url(url), None
     if typ == "decompresser":
         dest = a.get("dest") or os.path.join(os.path.dirname(path), os.path.splitext(os.path.basename(path))[0])
-        dest = expand_vars(dest, path)
+        dest = expand_vars(dest, path, ev)
         if dry:
             return f"[simulé] décompresser → {dest}", None
         os.makedirs(dest, exist_ok=True)
@@ -1275,8 +1398,8 @@ def apply_action(a: Dict[str, Any], path: str, cfg: Config, dry: bool = False) -
         return "envoyé à la corbeille", None
     if typ == "executer":
         if dry:
-            return f"[simulé] exécuter ({a.get('shell','cmd')}) : {expand_vars(a.get('ligne') or '', path)}", None
-        return run_local_command(a, path, low=cfg.data["limites"].get("priorite_basse", True)), None
+            return f"[simulé] exécuter ({a.get('shell','cmd')}) : {expand_vars(a.get('ligne') or '', path, ev)}", None
+        return run_local_command(a, path, low=cfg.data["limites"].get("priorite_basse", True), ev=ev), None
     if typ == "executer_programme":
         # alias local (pas distant)
         alias = a.get("alias") or ""
@@ -1901,6 +2024,19 @@ class Engine:
         self.cpu = CpuMeter()
         self.ui_cb: Optional[Callable[[], None]] = None
         self._bootstrapped = False
+        # cartes Arduino / ESP (Wi-Fi + USB) et déclencheurs « heure »
+        self.auto = None
+        self._auto_sig = ""
+        self._auto_next = 0.0
+        if fa is not None:
+            try:
+                fa.bind(sys.modules[__name__])
+                self.auto = fa.AutomatesHub(self)
+            except Exception as ex:
+                jlog("ERREUR", "automate", f"module cartes indisponible : {ex}")
+                self.auto = None
+        global AUTO
+        AUTO = self.auto
 
     # ---- cycle de vie -------------------------------------------------
     def start(self) -> None:
@@ -1910,10 +2046,21 @@ class Engine:
         self._setup_watchers()
         self.thread = threading.Thread(target=self._loop, name="FacteurEngine", daemon=True)
         self.thread.start()
+        if self.auto is not None:
+            try:
+                self.auto.start()
+                self._auto_sig = self._auto_signature()
+            except Exception as ex:
+                jlog("ERREUR", "automate", f"démarrage des cartes : {ex}")
         jlog("INFO", "moteur", "démarré" + (" (watchdog)" if self.observer else " (sondage)"))
 
     def stop(self) -> None:
         self.stop_ev.set()
+        if self.auto is not None:
+            try:
+                self.auto.stop()
+            except Exception:
+                pass
         try:
             if self.observer:
                 self.observer.stop()
@@ -1969,11 +2116,33 @@ class Engine:
                 jlog("ERREUR", "moteur", traceback.format_exc()[-800:])
             self.stop_ev.wait(1.0)
 
+    def _auto_signature(self) -> str:
+        try:
+            return json.dumps([self.cfg.data.get("automates"),
+                               [(r.get("id"), r.get("actif"), r.get("declencheur"), r.get("actions"))
+                                for r in self.cfg.rules()]], sort_keys=True, default=str)
+        except Exception:
+            return ""
+
     def tick(self) -> None:
+        if self.auto is not None and time.time() >= self._auto_next:
+            self._auto_next = time.time() + 3
+            sig = self._auto_signature()   # règles ou réglages des cartes changés → on se reconnecte
+            if sig != self._auto_sig:
+                self._auto_sig = sig
+                try:
+                    self.auto.refresh()
+                except Exception as ex:
+                    jlog("ERREUR", "automate", f"mise à jour des cartes : {ex}")
         if self.cfg.data.get("pause_globale"):
             return
         if self._load_paused():
             return
+        if self.auto is not None:
+            try:
+                self.auto.tick_time()
+            except Exception as ex:
+                jlog("ERREUR", "automate", f"heures : {ex}")
         now = time.time()
         # 1) sondage des dossiers dus
         for f in self.cfg.folders():
@@ -2097,6 +2266,8 @@ class Engine:
         for rule in self.cfg.rules():
             if not rule.get("actif"):
                 continue
+            if not is_file_rule(rule):
+                continue   # règle déclenchée par une carte ou une heure : pas par un fichier
             if not avance and any(a.get("type") == "commande_signee" for a in rule.get("actions") or []):
                 continue
             if not schedule_ok(rule):
@@ -2133,9 +2304,13 @@ class Engine:
         cur = path
         msgs: List[str] = []
         relocated = False  # deplacer / supprimer / quarantaine : plus rien a ranger
+        acts = rule.get("actions") or []
+        if acts and all(a.get("type") in SIGNAL_ACTIONS for a in acts) and \
+                any(a.get("type") in SIGNAL_ACTIONS[1:] for a in acts):
+            relocated = True   # règle « prévenir ma carte / noter » : on laisse le fichier où il est
         try:
             for a in rule.get("actions") or []:
-                if not os.path.exists(cur) and a.get("type") not in ("notifier",):
+                if not os.path.exists(cur) and a.get("type") not in SIGNAL_ACTIONS:
                     break
                 msg, newp = apply_action(a, cur, self.cfg, dry=False)
                 msgs.append(msg)
@@ -2170,6 +2345,80 @@ class Engine:
             self.stats["erreurs"] += 1
             self._remember(rule, path, "ERREUR", str(ex))
             jlog("ERREUR", "regle", f"« {rule.get('nom')} » sur {path} : {ex}")
+
+    # ---- règles déclenchées par une carte (Wi-Fi / USB) ou une heure -------------------------
+    @staticmethod
+    def event_label(ev: Dict[str, Any]) -> str:
+        src = ev.get("source")
+        if src == "wifi":
+            return f"📶 {ev.get('carte') or ev.get('sujet')}/{ev.get('chose')} = {str(ev.get('message'))[:60]}"
+        if src == "usb":
+            return f"🔌 {ev.get('port')} : {str(ev.get('ligne') or ev.get('message'))[:60]}"
+        return f"⏰ {ev.get('message')}"
+
+    def _event_needs_confirm(self, rule: Dict[str, Any], ev: Dict[str, Any]) -> bool:
+        if rule.get("confirmer"):
+            return True
+        if ev.get("source") not in ("wifi", "usb"):
+            return False
+        for a in rule.get("actions") or []:
+            if a.get("type") in CARTE_CONFIRM:
+                return True   # commande libre / corbeille déclenchée par une carte : toujours demander
+            if a.get("type") in FILE_ACTIONS + ("archiveur",):
+                blob = json.dumps(a, ensure_ascii=False).lower()
+                if any(k in blob for k in ("{valeur}", "{ligne}", "{chose}", "{carte}")):
+                    return True   # chemin construit avec le message d'une carte : demander
+        return False
+
+    def run_event_rule(self, rule: Dict[str, Any], ev: Dict[str, Any]) -> None:
+        label = self.event_label(ev)
+        if self._event_needs_confirm(rule, ev):
+            if not ask_confirm_action("regle:" + rule.get("nom", ""), {"declencheur": label,
+                                      "actions": ", ".join(a.get("type", "?") for a in rule.get("actions") or [])}):
+                jlog("ALERTE", "regle", f"« {rule.get('nom')} » annulée (confirmation) — {label}")
+                self._remember(rule, label, "REFUS", "annulée (confirmation)")
+                return
+        msgs: List[str] = []
+        try:
+            for a in rule.get("actions") or []:
+                if a.get("type") == "commande_signee":
+                    continue
+                msg, _newp = apply_action(a, "", self.cfg, dry=False, ev=ev)
+                msgs.append(msg)
+                if msg.lower().startswith("refus"):
+                    self.stats["refuses"] += 1
+                    self._remember(rule, label, "REFUS", "; ".join(msgs))
+                    jlog("REFUS", "regle", f"« {rule.get('nom')} » : {msg}")
+                    return
+            self.stats["traites"] += 1
+            self._remember(rule, label, "OK", "; ".join(msgs))
+            jlog("OK", "regle", f"« {rule.get('nom')} » : {label} — {'; '.join(msgs)}")
+        except Exception as ex:
+            self.stats["erreurs"] += 1
+            self._remember(rule, label, "ERREUR", str(ex))
+            jlog("ERREUR", "regle", f"« {rule.get('nom')} » ({label}) : {ex}")
+
+    def test_event_rule(self, rule: Dict[str, Any], ev: Dict[str, Any], execute: bool = False) -> List[str]:
+        lines: List[str] = []
+        t = rule_trigger(rule)
+        if t["type"] in ("wifi", "usb") and self.auto is not None:
+            ok, why = self.auto.match(rule, ev)
+            lines.extend(why)
+        else:
+            ok = True
+            lines.append("✓ " + (fa.describe_trigger(t) if fa else t["type"]))
+        if not schedule_ok(rule):
+            lines.append("⚠ hors plage horaire actuellement")
+        if not ok:
+            return lines
+        for a in rule.get("actions") or []:
+            try:
+                msg, _n = apply_action(a, "", self.cfg, dry=not execute, ev=ev)
+                lines.append("→ " + msg)
+            except Exception as ex:
+                lines.append(f"✗ {ex}")
+                break
+        return lines
 
     def _to_traites(self, path: str) -> str:
         day = dt.date.today().isoformat()
@@ -2311,6 +2560,10 @@ class Engine:
                 continue
             iv = int(r.get("intervalle") or 0)
             nxt = self.next_rule.get(r["id"], now)
+            if not is_file_rule(r):
+                out.append({"kind": "règle", "nom": r.get("nom"), "dans": 0,
+                            "mode": (fa.describe_trigger(rule_trigger(r)) if fa else "carte")[:60], "intervalle": iv})
+                continue
             out.append({"kind": "règle", "nom": r.get("nom"), "dans": max(0, int(nxt - now)) if iv else 0,
                         "mode": "événementiel" if r.get("evenementiel") else f"toutes les {iv}s",
                         "intervalle": iv})
@@ -2319,6 +2572,8 @@ class Engine:
     # ---- test manuel --------------------------------------------------
     def test_rule(self, rule: Dict[str, Any], path: str, execute: bool = False) -> List[str]:
         lines: List[str] = []
+        if not is_file_rule(rule):
+            return ["ℹ cette règle est déclenchée par une carte ou une heure, pas par un fichier"]
         ok, why = match_rule(rule, path)
         lines.extend(why)
         if not schedule_ok(rule):
@@ -2693,19 +2948,42 @@ class FolderDialog(Modal):
 class ActionEditor(tk.Frame):
     """Une ligne d'action editable (type + champs selon le type)."""
 
-    def __init__(self, parent, action: Dict[str, Any], on_del: Callable):
+    def __init__(self, parent, action: Dict[str, Any], on_del: Callable,
+                 event_mode: Optional[Callable[[], bool]] = None):
         super().__init__(parent, bg=C["CARD"], highlightthickness=1, highlightbackground=C["LINE"], padx=6, pady=4)
         self.action = dict(action)
         self.on_del = on_del
+        self.event_mode = event_mode or (lambda: False)
         self.vars: Dict[str, Any] = {}
         top = tk.Frame(self, bg=C["CARD"]); top.pack(fill="x")
         mk_label(top, "Action", "HI", "GSMB").pack(side="left")
         self.v_type = tk.StringVar(value=self.action.get("type") or "notifier")
-        cb = ttk.Combobox(top, textvariable=self.v_type, values=list(ACTION_TYPES), state="readonly", width=18)
+        # liste lisible (libellés) ; le code interne reste dans v_type
+        self._types = [t for t in ACTION_TYPES if t in ACTION_LABELS and (fa is not None or t not in
+                                                                           ("wifi_envoyer", "usb_envoyer"))]
+        self.v_label = tk.StringVar(value=ACTION_LABELS.get(self.v_type.get(), self.v_type.get()))
+        cb = ttk.Combobox(top, textvariable=self.v_label, values=[ACTION_LABELS[t] for t in self._types],
+                          state="readonly", width=40)
         cb.pack(side="left", padx=6)
-        cb.bind("<<ComboboxSelected>>", lambda _e: self._rebuild())
+        cb.bind("<<ComboboxSelected>>", lambda _e: self._label_changed())
         mk_button(top, "✕", self.on_del, "danger", tip="Retirer cette action").pack(side="right")
         self.body = tk.Frame(self, bg=C["CARD"]); self.body.pack(fill="x", pady=4)
+        self._rebuild()
+
+    def _label_changed(self):
+        lab = self.v_label.get()
+        code = next((k for k, v in ACTION_LABELS.items() if v == lab), lab)
+        self.v_type.set(code)
+        self._rebuild()
+
+    def refresh_mode(self):
+        """Le déclencheur a changé (fichier ↔ carte) : on garde les valeurs saisies."""
+        try:
+            cur = self.get()
+            if cur.get("type") == self.action.get("type") or not self.action.get("type"):
+                self.action.update(cur)
+        except Exception:
+            pass
         self._rebuild()
 
     def _rebuild(self):
@@ -2714,6 +2992,14 @@ class ActionEditor(tk.Frame):
         self.vars.clear()
         t = self.v_type.get()
         a = self.action
+        if fa is not None and t in getattr(fa, "NEW_ACTION_TYPES", []):
+            fa.action_fields(self, t, a)
+            return
+        if self.event_mode() and t in ("deplacer", "copier", "renommer", "decompresser", "supprimer", "archiveur"):
+            self._file("source", a.get("source") or "", "Fichier à utiliser (la règle n'est pas déclenchée par un fichier)")
+        if self.event_mode() and t == "grimoire":
+            self._str("contenu", a.get("contenu") or "{carte} : {chose} = {valeur} ({date} {heure})",
+                      "Texte à envoyer au Grimoire")
         if t in ("deplacer", "copier"):
             self._path("dest", a.get("dest") or "", "Destination")
             self.vars["par_type"] = tk.BooleanVar(value=bool(a.get("par_type")))
@@ -2749,9 +3035,15 @@ class ActionEditor(tk.Frame):
         elif t == "decompresser":
             self._path("dest", a.get("dest") or "", "Destination (vide = sous-dossier du même nom)")
         elif t == "notifier":
-            self._str("message", a.get("message") or "Fichier traité : {nom_ext}", "Message")
+            self._str("message", a.get("message") or ("{carte} : {chose} = {valeur}" if self.event_mode()
+                                                      else "Fichier traité : {nom_ext}"), "Message")
         elif t == "supprimer":
             mk_label(self.body, "Envoie le fichier à la corbeille Windows (récupérable).", "DIM", "GSM").pack(anchor="w")
+        if self.event_mode() and t in ("executer", "supprimer"):
+            mk_label(self.body, "🔒 Déclenchée par une carte, cette action demandera toujours ta permission à l'écran.",
+                     "WARN", "GSM").pack(anchor="w")
+        if self.event_mode():
+            mk_label(self.body, "Mots magiques : {valeur} {carte} {chose} {heure} {date}", "DIM", "GSM").pack(anchor="w")
 
     def _str(self, key, val, label):
         mk_label(self.body, label, "DIM", "GSM").pack(anchor="w")
@@ -2770,6 +3062,26 @@ class ActionEditor(tk.Frame):
         if d:
             self.vars[key].set(d)
 
+    def _combo(self, key, val, label, values, readonly=False):
+        mk_label(self.body, label, "DIM", "GSM").pack(anchor="w")
+        self.vars[key] = tk.StringVar(value=val)
+        ttk.Combobox(self.body, textvariable=self.vars[key], values=list(values), width=40,
+                     state="readonly" if readonly else "normal").pack(anchor="w", pady=1)
+
+    def _file(self, key, val, label):
+        mk_label(self.body, label, "DIM", "GSM").pack(anchor="w")
+        self.vars[key] = tk.StringVar(value=val)
+        r = tk.Frame(self.body, bg=C["CARD"]); r.pack(fill="x")
+        mk_entry(r, self.vars[key], 50).pack(side="left", fill="x", expand=True)
+
+        def pick():
+            f = filedialog.asksaveasfilename(parent=self, initialfile=os.path.basename(self.vars[key].get() or ""),
+                                             confirmoverwrite=False) if key == "fichier" else \
+                filedialog.askopenfilename(parent=self)
+            if f:
+                self.vars[key].set(f)
+        mk_button(r, "…", pick).pack(side="left", padx=4)
+
     def get(self) -> Dict[str, Any]:
         t = self.v_type.get()
         out: Dict[str, Any] = {"type": t}
@@ -2781,6 +3093,8 @@ class ActionEditor(tk.Frame):
                     out[k] = max(1, int(v.get()))
                 except ValueError:
                     out[k] = 300
+            elif k == "port" and fa is not None:
+                out[k] = fa.action_port_value(v.get().strip())
             else:
                 out[k] = v.get().strip()
         return out
@@ -2794,6 +3108,7 @@ class RuleDialog(Modal):
         self.app = app
         self.rule = dict(rule or _rule("Nouvelle règle", True))
         self.action_widgets: List[ActionEditor] = []
+        self.trig = None
         nb = ttk.Notebook(self)
         nb.pack(fill="both", expand=True, padx=8, pady=8)
         self.tab_quoi = tk.Frame(nb, bg=C["BG"], padx=10, pady=8)
@@ -2805,6 +3120,8 @@ class RuleDialog(Modal):
         self._build_quoi()
         self._build_quand()
         self._build_faire()
+        if self._event_mode():
+            self.file_box.pack_forget()
         bot = tk.Frame(self, bg=C["PANEL"], padx=10, pady=8); bot.pack(fill="x", side="bottom")
         mk_button(bot, "Tester…", self._test, tip="Simulation puis exécution réelle optionnelle").pack(side="left")
         mk_button(bot, "Annuler", self.cancel).pack(side="right", padx=4)
@@ -2829,6 +3146,12 @@ class RuleDialog(Modal):
         mk_check(t, "Demander confirmation avant d'agir", self.v_confirmer).pack(anchor="w")
         mk_label(t, "Note", "DIM", "GSM").pack(anchor="w", pady=(6, 0))
         mk_entry(t, self.v_note, 60).pack(fill="x")
+        if fa is not None:
+            self.trig = fa.TriggerPanel(t, self.app, self.rule.get("declencheur") or {"type": "fichier"},
+                                        self._trigger_changed)
+            self.trig.pack(fill="x", pady=(8, 2))
+        t = self.file_box = tk.Frame(t, bg=C["BG"])
+        t.pack(fill="x")
         mk_label(t, "Dossiers concernés (vide = tous)", "HI", "GUIB").pack(anchor="w", pady=(10, 2))
         self.folder_vars: Dict[str, tk.BooleanVar] = {}
         for f in self.app.cfg.folders():
@@ -2851,6 +3174,18 @@ class RuleDialog(Modal):
         mk_label(r, "  Âge min (min)").pack(side="left"); mk_entry(r, self.v_amin, 8).pack(side="left", padx=4)
         mk_label(r, "max").pack(side="left"); mk_entry(r, self.v_amax, 8).pack(side="left", padx=4)
 
+    def _event_mode(self) -> bool:
+        return self.trig is not None and self.trig.kind() != "fichier"
+
+    def _trigger_changed(self):
+        if self._event_mode():
+            self.file_box.pack_forget()
+        else:
+            self.file_box.pack(fill="x")
+        for w in self.action_widgets:
+            if hasattr(w, "refresh_mode"):
+                w.refresh_mode()
+
     def _build_quand(self):
         t = self.tab_quand
         self.v_iv = tk.StringVar(value=str(self.rule.get("intervalle") or 0))
@@ -2861,7 +3196,8 @@ class RuleDialog(Modal):
         self.v_debut = tk.StringVar(value=h.get("debut") or "08:00")
         self.v_fin = tk.StringVar(value=h.get("fin") or "22:00")
         self.day_vars = [tk.BooleanVar(value=i in (h.get("jours") or list(range(7)))) for i in range(7)]
-        mk_label(t, "Intervalle de cette règle (secondes, 0 = suit le dossier)", "HI", "GUIB").pack(anchor="w")
+        mk_label(t, "Intervalle de cette règle (secondes, 0 = suit le dossier ; pour une carte : "
+                    "attente minimum entre deux fois)", "HI", "GUIB", wraplength=780, justify="left").pack(anchor="w")
         r = tk.Frame(t, bg=C["BG"]); r.pack(fill="x", pady=4)
         mk_entry(r, self.v_iv, 10).pack(side="left")
         for lab, val in (("10 s", "10"), ("1 min", "60"), ("15 min", "900"), ("1 h", "3600")):
@@ -2902,7 +3238,7 @@ class RuleDialog(Modal):
             a = {"type": "notifier", "message": "Fichier traité : {nom_ext}"}
         def _del(w=None):
             pass
-        w = ActionEditor(self.sf.inner, a, on_del=lambda: None)
+        w = ActionEditor(self.sf.inner, a, on_del=lambda: None, event_mode=self._event_mode)
         w.pack(fill="x", pady=3)
         def do_del(ww=w):
             try:
@@ -2944,7 +3280,22 @@ class RuleDialog(Modal):
         if not actions:
             messagebox.showwarning(APP_NAME, "Ajoute au moins une action.", parent=self)
             return None
+        trig = None
+        if self.trig is not None:
+            try:
+                trig = self.trig.get()
+            except ValueError as ex:
+                messagebox.showwarning(APP_NAME, str(ex), parent=self)
+                return None
+            if trig is not None and any(a.get("type") == "commande_signee" for a in actions):
+                messagebox.showwarning(APP_NAME, "Les commandes signées viennent seulement de fichiers .padawan : "
+                                       "garde « Un fichier arrive » pour cette règle.", parent=self)
+                return None
         r = dict(self.rule)
+        if trig is None:
+            r.pop("declencheur", None)   # règle de fichiers : exactement comme avant
+        else:
+            r["declencheur"] = trig
         r.update({
             "nom": nom, "actif": self.v_actif.get(), "confirmer": self.v_confirmer.get(),
             "note": self.v_note.get().strip(), "dossiers": dossiers,
@@ -2971,6 +3322,9 @@ class RuleDialog(Modal):
         r = self._collect()
         if not r:
             return
+        if not is_file_rule(r):
+            self._test_event(r)
+            return
         path = filedialog.askopenfilename(parent=self, title="Fichier à tester")
         if not path:
             return
@@ -2979,6 +3333,32 @@ class RuleDialog(Modal):
         if messagebox.askyesno(APP_NAME, msg + "\n\nExécuter pour de vrai sur ce fichier ?", parent=self):
             lines2 = self.app.engine.test_rule(r, path, execute=True)
             messagebox.showinfo(APP_NAME, "Exécution :\n\n" + "\n".join(lines2), parent=self)
+
+    def _test_event(self, r):
+        from tkinter import simpledialog
+        t = rule_trigger(r)
+        ev: Dict[str, Any] = {"source": t["type"]}
+        if t["type"] in ("wifi", "usb"):
+            val = simpledialog.askstring(APP_NAME, "Imagine que ta carte envoie un message.\n"
+                                         "Quelle valeur enverrait-elle ? (ex. appui, 23.5, ON)", parent=self)
+            if val is None:
+                return
+            if t["type"] == "wifi":
+                sujet = (t.get("sujet") or "padawan/salon/bouton").replace("/#", "/message").replace("+", "salon")
+                carte, chose = fa.topic_parts(sujet) if fa else ("", "")
+                ev.update({"sujet": sujet, "carte": carte, "chose": chose, "message": val})
+            else:
+                port = t.get("port") or (self.app.engine.auto.default_port() if self.app.engine.auto else "") or "COM3"
+                chose = t.get("chose") or ""
+                ev.update({"port": port, "carte": port, "chose": chose, "message": val,
+                           "ligne": f"{chose}={val}" if chose else val})
+        else:
+            ev["message"] = dt.datetime.now().strftime("%H:%M")
+        lines = self.app.engine.test_event_rule(r, ev, execute=False)
+        msg = "Simulation (rien n'est fait pour de vrai) :\n\n" + "\n".join(lines)
+        if messagebox.askyesno(APP_NAME, msg + "\n\nLe faire pour de vrai maintenant ?", parent=self):
+            lines2 = self.app.engine.test_event_rule(r, ev, execute=True)
+            messagebox.showinfo(APP_NAME, "Résultat :\n\n" + "\n".join(lines2), parent=self)
 
 
 # ================================================================ application principale
@@ -2996,8 +3376,9 @@ class FacteurApp(tk.Tk):
         self.engine = Engine(self.cfg, self.keys)
         self.engine.ui_cb = lambda: self.after(0, self.refresh_dash)
         self.engine.show_ui_cb = lambda: self.after(0, self._show_from_notify)
-        global _confirm_cb
+        global _confirm_cb, _APP
         _confirm_cb = self._confirm_ui
+        _APP = self
         self._build()
         try:
             ico = os.path.join(BASE, "facteur1.ico")
@@ -3031,7 +3412,17 @@ class FacteurApp(tk.Tk):
         ev = threading.Event()
         box: List[bool] = [False]
         def ask():
-            box[0] = messagebox.askyesno(APP_NAME, f"Autoriser l'action ?\n\n{action}\n{params}", parent=self)
+            if "declencheur" in params:   # règle déclenchée par une carte : message lisible
+                txt = (f"Ta carte veut lancer la règle :\n« {action.replace('regle:', '')} »\n\n"
+                       f"Message reçu : {params.get('declencheur')}\nActions : {params.get('actions')}\n\n"
+                       "On y va ? (Non = rien n'est fait)")
+            else:
+                txt = f"Autoriser l'action ?\n\n{action}\n{params}"
+            try:
+                self.deiconify(); self.lift()
+            except Exception:
+                pass
+            box[0] = messagebox.askyesno(APP_NAME, txt, parent=self)
             ev.set()
         self.after(0, ask)
         ev.wait(120)
@@ -3052,12 +3443,21 @@ class FacteurApp(tk.Tk):
         self.tab_dash = tk.Frame(self.nb, bg=C["BG"]); self.nb.add(self.tab_dash, text="  Tableau de bord  ")
         self.tab_rules = tk.Frame(self.nb, bg=C["BG"]); self.nb.add(self.tab_rules, text="  Règles  ")
         self.tab_folders = tk.Frame(self.nb, bg=C["BG"]); self.nb.add(self.tab_folders, text="  Dossiers  ")
+        self.tab_cards = tk.Frame(self.nb, bg=C["BG"])
+        if fa is not None and self.engine.auto is not None:
+            self.nb.add(self.tab_cards, text="  🤖 Mes cartes  ")
         self.tab_log = tk.Frame(self.nb, bg=C["BG"]); self.nb.add(self.tab_log, text="  Journal  ")
         self.tab_remote = tk.Frame(self.nb, bg=C["BG"]); self.nb.add(self.tab_remote, text="  Commandes à distance  ")
         self.tab_boites = tk.Frame(self.nb, bg=C["BG"]); self.nb.add(self.tab_boites, text="  Boîtes SQL  ")
         self.tab_opts = tk.Frame(self.nb, bg=C["BG"]); self.nb.add(self.tab_opts, text="  Options  ")
         self._build_dash(); self._build_rules(); self._build_folders()
         self._build_log(); self._build_remote(); self._build_boites(); self._build_opts()
+        self.cards = None
+        if fa is not None and self.engine.auto is not None:
+            try:
+                self.cards = fa.CardsTab(self.tab_cards, self)
+            except Exception:
+                jlog("ERREUR", "automate", "onglet Mes cartes : " + traceback.format_exc()[-600:])
         self._apply_advanced_tabs()
         bot = tk.Frame(self, bg=C["PANEL"], padx=8, pady=4); bot.pack(fill="x", side="bottom")
         self.lbl_foot = mk_label(bot, "", "DIM", "GSM"); self.lbl_foot.pack(side="left")
@@ -3081,6 +3481,9 @@ class FacteurApp(tk.Tk):
         r.add_command(label="Nouvelle règle…", command=self.new_rule)
         r.add_command(label="\u2728 Ma premi\u00e8re r\u00e8gle (assistant)\u2026", command=self.first_rule_wizard)
         r.add_command(label="Bibliothèque de modèles…", command=self.templates)
+        if fa is not None:
+            r.add_separator()
+            r.add_command(label="🤖 Brancher ma carte Arduino / ESP (assistant)…", command=self.cards_wizard)
         t = new_menu(m); m.add_cascade(label="Thème", menu=t)
         self.v_theme = tk.StringVar(value=self.cfg.data.get("theme", "norton"))
         for k, lab in THEME_LABELS.items():
@@ -3492,7 +3895,30 @@ class FacteurApp(tk.Tk):
     # ---- rafraichissement ---------------------------------------------
     def _tick(self):
         self.refresh_dash()
+        if getattr(self, "cards", None) is not None:
+            try:
+                self.cards.refresh()
+            except Exception:
+                pass
         self.after(2000, self._tick)
+
+    def cards_wizard(self):
+        if fa is None or self.engine.auto is None:
+            messagebox.showwarning(APP_NAME, "Le module des cartes (facteur_automates.py) est absent.", parent=self)
+            return
+        fa.wizard(self)
+
+    def _cards_badge(self) -> str:
+        a = self.engine.auto
+        if a is None:
+            return ""
+        parts = []
+        ws = a.wifi.state
+        if ws != "arrêté":
+            parts.append({"ok": "📶🟢", "connexion": "📶🟡", "erreur": "📶🔴"}.get(ws, ""))
+        for _p, port in list(a.usb.ports.items()):
+            parts.append({"ok": "🔌🟢", "connexion": "🔌🟡", "erreur": "🔌🔴"}.get(port.state, ""))
+        return ("  ·  cartes " + " ".join(x for x in parts if x)) if parts else ""
 
     def refresh_all(self):
         self.refresh_rules(); self.refresh_folders(); self.refresh_log(); self.refresh_boites(); self.refresh_dash()
@@ -3509,7 +3935,8 @@ class FacteurApp(tk.Tk):
         pause = "⏸ PAUSE" if self.cfg.data.get("pause_globale") else "▶ Actif"
         wd = "watchdog" if self.engine.observer else "sondage"
         self.lbl_status.configure(text=f"{pause}  ·  {wd}  ·  {len(self.cfg.folders())} dossier(s)  ·  "
-                                       f"{sum(1 for r in self.cfg.rules() if r.get('actif'))} règle(s) active(s)")
+                                       f"{sum(1 for r in self.cfg.rules() if r.get('actif'))} règle(s) active(s)"
+                                       + self._cards_badge())
         self.lbl_foot.configure(text=f"Données {Paths.data}  ·  journal {Paths.log()}")
         self.tree_next.delete(*self.tree_next.get_children())
         for e in self.engine.next_checks():
@@ -3523,8 +3950,11 @@ class FacteurApp(tk.Tk):
         for r in self.cfg.rules():
             acts = ", ".join(a.get("type", "?") for a in r.get("actions") or [])
             iv = r.get("intervalle") or "—"
+            note = (r.get("note") or "")[:80]
+            if not is_file_rule(r) and fa is not None:
+                note = fa.describe_trigger(rule_trigger(r))[:60] + ("  ·  " + note if note else "")
             self.tree_rules.insert("", "end", iid=r["id"],
-                                   values=("✓" if r.get("actif") else "·", r.get("nom"), iv, acts, (r.get("note") or "")[:80]))
+                                   values=("✓" if r.get("actif") else "·", r.get("nom"), iv, acts, note))
 
     def refresh_folders(self):
         self.tree_folders.delete(*self.tree_folders.get_children())
@@ -3653,6 +4083,8 @@ class FacteurApp(tk.Tk):
                         selectforeground=C["ON_SEL"], activestyle="none")
         lb.pack(fill="both", expand=True, padx=10, pady=10)
         tpls = rule_templates()
+        if fa is not None:
+            tpls = tpls + fa.automate_templates(_rule)
         for t in tpls:
             lb.insert("end", f"{t['nom']} — {t.get('note', '')[:60]}")
         def add():
@@ -4132,6 +4564,23 @@ DOUCEUR POUR TON PC
  batterie est faible ou si le PC est occupé. « Pause globale » en haut
  arrête tout d'un clic.
 
+MES CARTES (Arduino, ESP…) - nouveau
+ Onglet « 🤖 Mes cartes » : Facteur écoute tes petites cartes électroniques
+ et peut leur répondre.
+  - 📶 Ma carte Wi-Fi (ESP8266, ESP32) : elle dépose ses messages dans la
+    « boîte aux lettres » (le Raspberry Pi de la maison).
+  - 🔌 Ma carte branchée en USB (Arduino Uno, Nano…) : rien à régler.
+ Clique « ✨ Brancher ma carte » : un assistant te guide pas à pas, avec des
+ images. Le bouton « 🔍 Tester ma carte » te dit clairement si ça marche.
+ Dans une règle, « Qu'est-ce qui déclenche la règle ? » propose maintenant :
+ un fichier, ma carte Wi-Fi, ma carte USB, ou une heure. Une carte peut donc
+ ranger un fichier, envoyer au Grimoire, noter une mesure dans un fichier
+ Excel… et un fichier ou une heure peut envoyer un message à une carte.
+ Sécurité : une carte ne choisit jamais l'action (c'est toi, dans la règle) ;
+ une commande ou une suppression déclenchée par une carte demande toujours
+ ta permission ; Facteur n'écrit jamais sur la télécommande (buggy/#).
+ Croquis tout prêts : dossier facteur_automates (LISEZMOI.txt).
+
 MODE AVANCÉ (facultatif - la plupart des gens n'en ont pas besoin)
  Options > « Mode avancé » affiche deux onglets de plus :
   - Commandes à distance : piloter ce PC depuis ton site web.
@@ -4276,6 +4725,36 @@ def run_smoke(app: "FacteurApp") -> int:
             w["dialog"].destroy()
         except Exception:
             pass
+        # cartes : onglet, assistant (sans attendre), règle déclenchée par un message simulé
+        if fa is not None and app.engine.auto is not None:
+            app.cards_wizard(); aw = app._auto_wiz
+            for kind in ("usb", "wifi"):
+                aw["kind"].set(kind)
+                for _ in range(4):
+                    aw["go"](1); app.update()
+                for _ in range(4):
+                    aw["go"](-1); app.update()
+            try:
+                aw["dialog"].destroy()
+            except Exception:
+                pass
+            d = RuleDialog(app, app, _rule("smoke carte", False, declencheur={"type": "wifi",
+                           "sujet": "padawan/salon/bouton", "filtre": ""},
+                           actions=[{"type": "journal", "texte": "smoke {valeur}"}]))
+            app.update()
+            r_ = d._collect(); d.destroy()
+            if not r_ or (r_.get("declencheur") or {}).get("type") != "wifi":
+                errors.append("éditeur : déclencheur carte perdu")
+            d2 = RuleDialog(app, app, _rule("smoke fichier", False, extensions=["pdf"],
+                            actions=[{"type": "notifier", "message": "x"}]))
+            app.update(); r2 = d2._collect(); d2.destroy()
+            if not r2 or "declencheur" in r2:
+                errors.append("éditeur : règle de fichier modifiée")
+            ev = {"source": "wifi", "sujet": "padawan/salon/bouton", "carte": "salon", "chose": "bouton", "message": "appui"}
+            lines = app.engine.test_event_rule(r_, ev, execute=False)
+            if not any("smoke appui" in x for x in lines):
+                errors.append("simulation carte : " + " | ".join(lines))
+            print("SMOKE cartes : onglet + assistant + éditeur OK")
         if os.path.abspath(Paths.data) == os.path.abspath(DEFAULT_DATA_DIR):
             print("SMOKE : donnees reelles, tests de signature sautes (aucune cle creee)")
             raise StopIteration
@@ -4330,6 +4809,9 @@ def cli_check(_args) -> int:
         f"Grimoire : {find_script('grimoire1.py') or 'ABSENT'}",
         f"Archiveur: {find_script('archiveur5.py','archiveur4.py') or 'ABSENT'}",
         f"Arsenal  : {find_script('arsenal1.py') or 'ABSENT'}",
+        f"Cartes   : {'module OK' if fa else 'facteur_automates.py ABSENT'}"
+        + (f" (Wi-Fi/paho-mqtt {'OK' if fa.deps_status()['wifi'] else 'à installer'}, "
+           f"USB/pyserial {'OK' if fa.deps_status()['usb'] else 'à installer'})" if fa else ""),
     ]
     if os.path.isfile(Paths.config()):
         cfg = Config().load()
@@ -4353,6 +4835,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--cache", action="store_true", help="démarrer masqué (lancé par le tray Padawan)")
     ap.add_argument("--make-icons", action="store_true", help="génère facteur1.ico/.png puis sortie")
     ap.add_argument("--montrer", action="store_true", help="ramène la fenêtre si déjà ouvert")
+    ap.add_argument("--test-automates", action="store_true", help="auto-test des cartes (sans interface) puis sortie")
+    ap.add_argument("--broker", default="", help="avec --test-automates : adresse d'une boîte aux lettres MQTT de test")
+    ap.add_argument("--broker-port", type=int, default=1883)
+    ap.add_argument("--serie", default="", help="avec --test-automates : port série de test (ex. COM5, loop://)")
+    ap.add_argument("--shot-tab", default="", help="avec --shot : onglet à montrer (ex. cartes)")
     args = ap.parse_args(argv)
     if args.data:
         Paths.set(args.data)
@@ -4370,6 +4857,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(generate_app_icons(BASE, force=True)); return 0
     if args.check:
         return cli_check(args)
+    if args.test_automates:
+        if fa is None:
+            print("facteur_automates.py absent"); return 1
+        fa.bind(sys.modules[__name__])
+        return fa.selftest(args.broker, args.broker_port, args.serie)
     if tk is None:
         print("tkinter requis"); return 1
     special = args.smoke or bool(args.shot)
@@ -4401,6 +4893,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         app.quit_app(); return code
     if args.shot:
         app.update(); time.sleep(0.5)
+        if args.shot_tab == "cartes" and getattr(app, "cards", None) is not None:
+            app.nb.select(app.tab_cards); app.update(); time.sleep(0.3)
         take_shot(app, args.shot)
         app.quit_app(); return 0
     app.mainloop()

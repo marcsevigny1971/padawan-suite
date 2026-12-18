@@ -10,9 +10,9 @@ import os, sys, re, json, time, zipfile, threading, queue, subprocess, webbrowse
 import urllib.request
 
 APP = "Tableau de bord"
-VERSION = "1.10.0"
-SUITE_VERSION = "2026.12.09"   # comparaison texte avec padawan_version.json (toujours AAAA.MM.JJ)
-SUITE_LABEL = "1.10.0"
+VERSION = "1.11.0"
+SUITE_VERSION = "2026.12.18"   # comparaison texte avec padawan_version.json (toujours AAAA.MM.JJ)
+SUITE_LABEL = "1.11.0"
 SUITE_AFFICHE = f"{SUITE_LABEL} ({SUITE_VERSION})"
 HERE = os.path.dirname(os.path.abspath(__file__))
 IS_WIN = os.name == "nt"
@@ -30,7 +30,7 @@ PROGS = [  # (fichier, nom, description)
     ("padawan39.py", "Padawan", "Assistant IA local (Ollama) + icône du tray"),
     ("recherche_padawan.py", "Recherche Padawan", "Une recherche pour toute la suite (Ctrl+Alt+R)"),
     ("retro1.py", "Rétro", "C64 · DOS · Win98, jeux et atelier BASIC"),
-    ("facteur1.py", "Facteur", "Range Téléchargements tout seul (règles) + commandes à distance signées"),
+    ("facteur1.py", "Facteur", "Range Téléchargements tout seul (règles) + cartes Arduino/ESP (onglet Mes cartes) + commandes à distance signées"),
     ("coffre_padawan.py", "Coffre Padawan", "Sauvegarde / restauration de toutes tes donn\u00e9es"),
     ("gestionnaire_fichiers5.py", "Gestionnaire de fichiers", "Fichiers à deux panneaux, style Norton Commander (clavier + souris)"),
     ("premiers_pas.py", "Premiers pas", "Guide de d\u00e9marrage en 5 minutes (sc\u00e9narios pas \u00e0 pas)"),

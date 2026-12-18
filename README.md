@@ -28,6 +28,15 @@ Une IA qui tourne sur ton PC, un archiveur de vidéos et de pages web, un journa
 > **Tes outils, ton PC, tes données. Gratuit, en français, sans compte et sans abonnement, pour toujours.**
 
 
+## ✨ Nouveautés (v1.11.0 — 18 décembre 2026)
+
+- 🤖 **Facteur et tes cartes Arduino / ESP.** Un nouvel onglet « Mes cartes » pour tes cartes branchées en USB ou reliées par le Wi-Fi.
+- ✨ **Assistant pour débutants en 5 étapes**, avec des images, pour brancher ta carte sans mot technique.
+- 🔍 **« Tester ma carte »** : un bouton qui te dit clairement si ça marche, et sinon quoi faire.
+- 🖱️ **Règles en cliquant** et modèles prêts à l'emploi (bouton, lumière, mesures notées dans un fichier…).
+- 📄 **Programmes de base inclus** : les croquis des cartes, déjà commentés, sont dans le dossier `facteur_automates`.
+- Tes anciennes règles de Facteur marchent comme avant.
+
 ## ✨ Nouveautés (v1.10.0 — 9 décembre 2026)
 
 - 🎬 **La Régie 2.0, studio de création.** Fais un film sur n'importe quel sujet et partage-le à tes amis, 100 % sur ton PC, sans IA ni compte.
@@ -64,7 +73,7 @@ Une IA qui tourne sur ton PC, un archiveur de vidéos et de pages web, un journa
 
 - 🎬 **Vidéos de l'Archiveur dans le Grimoire.** « Envoyer au Grimoire » copie maintenant la vidéo (ou le son) dans le dossier du sujet, avec la vignette et ta note. Un gros bouton **▶ Jouer** lance la vidéo dans le Grimoire. Les fiches déjà envoyées sont mises à jour au prochain lancement.
 
-Le détail de cette version est plus bas, à partir de [Nouveautés v1.10.0](#-nouveautés-v1100--la-régie-20-studio-de-création-9-décembre-2026) (La Régie 2.0). Les nouveautés de la [v1.9.1](#-nouveautés-v191--correctif-le-grimoire-souvre-de-nouveau-7-décembre-2026). Les nouveautés de la [v1.9.0](#-nouveautés-v190--la-régie-studio-de-montage-local-7-décembre-2026) (La Régie) restent incluses. Les nouveautés de la [v1.8.0](#-nouveautés-v180--coureurs-détoiles-mode-jeu-immersif-et-vrais-moteurs-daventure-1er-décembre-2026) (mode Jeu immersif, Coureurs d'étoiles, Polar, dés) restent d'actualité.
+Le détail de cette version est plus bas, à partir de [Nouveautés v1.11.0](#-nouveautés-v1110--facteur-et-tes-cartes-arduino--esp-18-décembre-2026) (Facteur et tes cartes Arduino / ESP). Les nouveautés de la [v1.10.0](#-nouveautés-v1100--la-régie-20-studio-de-création-9-décembre-2026) (La Régie 2.0) restent incluses. Les nouveautés de la [v1.9.1](#-nouveautés-v191--correctif-le-grimoire-souvre-de-nouveau-7-décembre-2026). Les nouveautés de la [v1.9.0](#-nouveautés-v190--la-régie-studio-de-montage-local-7-décembre-2026) (La Régie) restent incluses. Les nouveautés de la [v1.8.0](#-nouveautés-v180--coureurs-détoiles-mode-jeu-immersif-et-vrais-moteurs-daventure-1er-décembre-2026) (mode Jeu immersif, Coureurs d'étoiles, Polar, dés) restent d'actualité.
 
 ## ✨ Nouveautés de la v1.8.0 (1er décembre 2026)
 
@@ -238,12 +247,21 @@ Au premier lancement, Windows peut afficher un écran bleu « **Windows a proté
 - 📖 **Le code est ouvert** : tout ce que fait l'installateur est lisible dans ce dépôt ([`installer/`](installer/), [`INSTALLER.bat`](INSTALLER.bat)).
 - 🗜️ **Plan B sans .exe** : `Padawan-Projet.zip`, à extraire puis `INSTALLER.bat`.
 
-| Fichier (version 1.10.0) | SHA256 |
+| Fichier (version 1.11.0) | SHA256 |
 |---|---|
-| `Padawan-Setup.exe` | `3D69650A07A0F5BDCB5058E91EB6BF800D074D44BD9A6BE4819FDBAD8B3A63A4` |
-| `Padawan-Projet.zip` | `EB20412F6969C9CD45D56CCF9B61A83723DD8CDBA2149226564D91604485B402` |
+| `Padawan-Setup.exe` | `D6FF1DDACB6828D4E8B29AAEBD9ED4199EA786E137333F218CEACF235D91F9D6` |
+| `Padawan-Projet.zip` | `B8B0B94B53339821352695D8B751E5AA15414E5BFB0534770B12299DC14505ED` |
 
 <sub>Les empreintes changent à chaque nouvelle version ; celles de la version la plus récente sont aussi indiquées dans les notes de la release.</sub>
+
+## ✨ Nouveautés v1.11.0 : Facteur et tes cartes Arduino / ESP (18 décembre 2026)
+- 🤖 Nouvel onglet **Mes cartes** dans Facteur : Facteur écoute tes cartes Arduino et ESP (USB ou Wi-Fi) et peut leur répondre.
+- ✨ **Assistant pour débutants en 5 étapes**, avec des images, pour brancher ta carte. Aucun mot technique à connaître.
+- 🔍 Bouton **Tester ma carte** : il dit clairement si ça marche, et sinon quoi faire.
+- 🖱️ Tu crées tes règles **en cliquant** : « quand ma carte envoie quelque chose », « à telle heure » ou « quand un fichier arrive ». Des **modèles prêts** sont proposés.
+- 📄 Les **programmes de base** des cartes (croquis commentés) sont inclus dans le dossier `facteur_automates`. Celui de la carte USB n'a rien à remplir ; celui de la carte Wi-Fi a seulement 2 lignes à remplir.
+- Tes anciennes règles de Facteur marchent comme avant.
+- Facteur v2, Tableau de bord 1.11.0.
 
 ## ✨ Nouveautés v1.10.0 : La Régie 2.0, studio de création (9 décembre 2026)
 - 🎬 La Régie passe de « studio de montage » à **studio de création** : tu peux faire un film sur n'importe quel sujet et le partager à tes amis. Tout reste sur ton appareil, sans IA.
@@ -383,7 +401,7 @@ Au premier lancement, Windows peut afficher un écran bleu « **Windows a proté
 | 🧰 **Arsenal** | Des centaines d'outils, commandes et raccourcis Windows, à un clic. |
 | 🗂️ **Gestionnaire de fichiers** | Deux panneaux, tout au clavier, à la Norton Commander. |
 | 💬 **Messager** | L'esprit MSN Messenger entre les gens qui ont la suite. Un pseudo, pas de mot de passe. |
-| 📬 **Facteur** | Range tout seul les nouveaux fichiers (Téléchargements…) selon tes règles. Rien n'est effacé. |
+| 📬 **Facteur** | Range tout seul les nouveaux fichiers (Téléchargements…) selon tes règles. Rien n'est effacé. Onglet **Mes cartes** pour tes cartes Arduino / ESP (USB ou Wi-Fi). |
 | 🏗️ **Chantier** | Un petit serveur (web, base de données, FTP…) sur ton PC, seulement si tu le demandes. |
 | 🕹️ **Rétro** | Commodore 64, MS-DOS et Windows 98, avec des jeux gratuits et légaux, et un atelier BASIC. |
 
