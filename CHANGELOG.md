@@ -1,5 +1,19 @@
 # Journal des versions — Padawan Suite
 
+## v1.12.0 — 2026.12.18 — 🎬 La Régie 2.1 : studio de création complet
+- La Régie passe en **version 2.1** : un studio de création vidéo complet, gratuit, en français et 100 % local.
+- Affichage net à 150 % (DPI), fenêtre ouverte maximisée, libellés raccourcis pour éviter les textes coupés.
+- Lecture **Lire** dans l'aperçu avec tous les calques visibles par-dessus la vidéo (textes, bulles, bandeaux, chapitres, éléments Par-dessus).
+- Boutons **⏸ Pause** et **⏹ Arrêter** : le son s'arrête toujours complètement (plus de son en arrière-plan). En fin de lecture, **Lire** rejoue depuis le début ; un projet ouvert affiche sa première image avec ses éléments.
+- Édition directe sur la scène pour tous les éléments : cadre de sélection, poignée dorée au coin bas-droite pour agrandir ou rétrécir, glisser pour déplacer avec repères de centrage, molette sur l'élément choisi.
+- Panneau **Calque choisi** : **➖ Plus petit** / **➕ Plus grand**, taille affichée, **🎯 Centrer**, début, durée, **🗑 Supprimer ce calque**. Le panneau droit suit maintenant l'agrandissement de l'affichage, pour ne plus couper ses boutons à 150 %.
+- Nouveaux styles animés : **Bulle à pointe**, **Bandeau Présentateur** (glisse depuis la gauche), **Carton Chapitre** (fondu doux).
+- **Diaporama express**, **Vignette** 1280×720, **Voix écrite** (narration française hors ligne avec les voix de Windows, fr-CA en premier), **Son propre** (nettoyage du son et des silences).
+- **Carte de lien** : aperçu public d'un lien (YouTube, Wikipédia, article…), champs modifiables, capture d'écran collable, aperçu en direct, ajout sur la piste Par-dessus. **Ctrl+V** intelligent et bouton **Coller capture**.
+- Barres de progression animées pendant les travaux longs et petit ✓ discret quand une action réussit.
+- Les anciens projets de La Régie s'ouvrent toujours.
+- La Régie 2.1, Tableau de bord 1.12.0 (suite 1.12.0, 2026.12.18).
+
 ## v1.11.0 — 2026.12.18 — 🤖 Facteur et tes cartes Arduino / ESP
 - Nouvel onglet « Mes cartes » dans Facteur : Facteur peut écouter tes cartes Arduino et ESP et leur répondre, qu'elles soient branchées en USB ou reliées par le Wi-Fi.
 - Assistant pour débutants en 5 étapes, avec des images : il te guide pour brancher ta carte, sans mot technique.

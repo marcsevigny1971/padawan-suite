@@ -7,7 +7,8 @@ Ce paquet installe toute la famille Padawan sur un PC Windows 10 ou 11 :
   - Archiveur : vidéos et pages web en MP4 lisibles partout
   - Arsenal : lanceur de favoris, programmes, commandes et outils
   - Grimoire : carnet de recherche par sujets (base de départ incluse)
-  - La Régie : studio de montage local (couper, assembler, titres, export)
+  - La Régie 2.1 : studio de création vidéo local (montage, diaporama, voix,
+    textes, cartes de lien, export)
   - Facteur : surveillant de dossiers, Boîte SQL, notifications, voix Windows,
     démarrage automatique (pastille verte/jaune dans le tray Padawan)
   - Messager : clavardage entre utilisateurs Padawan (Salon public, privés,
@@ -15,6 +16,27 @@ Ce paquet installe toute la famille Padawan sur un PC Windows 10 ou 11 :
     modifiable dans ses Réglages
 
 Aucun droit administrateur n'est nécessaire.
+
+NOUVEAU DANS LA VERSION 1.12.0 (18 décembre 2026)
+-------------------------------------------------
+  - La Régie 2.1, un studio de création vidéo complet, net même à 150 %.
+  - Lecture en direct avec tous les calques visibles (textes, bulles,
+    bandeaux, éléments par-dessus). Boutons Lire / Pause et Arrêter :
+    le son s'arrête vraiment, et à la fin on peut rejouer dès le début.
+  - Déplacer et redimensionner chaque élément à la souris : glisse-le,
+    tire le coin doré, tourne la molette, ou utilise les boutons
+    « Plus petit » / « Plus grand » et « Centrer » du panneau Calque choisi.
+  - Nouveaux styles animés : Bulle à pointe, Bandeau Présentateur,
+    Carton Chapitre.
+  - Diaporama express : des photos deviennent un film avec fondus.
+  - Vignette 1280x720 pour présenter ta vidéo.
+  - Voix écrite : une narration en français (fr-CA) fabriquée hors-ligne
+    par les voix de Windows.
+  - Son propre : nettoyage du son et des silences.
+  - Cartes de lien : colle un lien (YouTube, Wikipédia, article...) et
+    La Régie fabrique une belle carte. Ctrl+V colle une capture d'écran
+    ou un lien directement dans ta vidéo.
+  - La Régie 2.1, Tableau de bord 1.12.0.
 
 NOUVEAU DANS LA VERSION 1.11.0 (18 décembre 2026)
 -------------------------------------------------

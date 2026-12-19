@@ -3,7 +3,9 @@
 # 🧰 Padawan Suite
 
 **Ta trousse d'outils Windows, 100 % locale, gratuite et en français.**
-Une IA qui tourne sur ton PC, un archiveur de vidéos et de pages web, un journal de bord privé, des jeux illustrés… derrière une seule petite icône.
+Une IA qui tourne sur ton PC, un archiveur de vidéos et de pages web, un journal de bord privé, un studio vidéo (La Régie), un assistant pour tes cartes Arduino / ESP (Facteur), des jeux illustrés… derrière une seule petite icône.
+
+**À quoi ça sert ?** Padawan Suite rassemble, en un seul endroit et en français, les outils du quotidien d'une personne curieuse : écrire son journal, garder ses notes et ses recherches, sauvegarder des vidéos, monter ou créer une petite vidéo pour expliquer quelque chose, parler à une IA sans rien envoyer sur Internet, bricoler avec une carte électronique, ranger ses fichiers. **Gratuit, 100 % local, sans nuage et sans abonnement**, pensé pour les curieux, les bricoleurs et les créateurs.
 
 *A free, local-first Windows toolkit in French: offline AI assistant (Ollama), video & web archiver, private journal, illustrated games, coding workshop. No account, no subscription.*
 
@@ -27,6 +29,45 @@ Une IA qui tourne sur ton PC, un archiveur de vidéos et de pages web, un journa
 
 > **Tes outils, ton PC, tes données. Gratuit, en français, sans compte et sans abonnement, pour toujours.**
 
+
+## ✨ Nouveautés (v1.12.0 — 18 décembre 2026)
+
+**🎬 La Régie 2.1 : un studio de création vidéo complet, simple et local.**
+
+- 🖥️ **Net à 150 %** : l'interface est nette sur les écrans Windows en affichage agrandi, et la fenêtre s'ouvre maximisée.
+- ▶️ **Lecture en direct avec les calques** : pendant que tu cliques sur **Lire**, tu vois la vidéo **et** tous les éléments posés dessus (textes, bulles, bandeaux, images par-dessus).
+- ⏸ **Pause** et ⏹ **Arrêter** : le son s'arrête vraiment, tout de suite. À la fin de la vidéo, un clic sur **Lire** la rejoue depuis le début.
+- ✋ **Déplacer et redimensionner à la souris** : clique un élément, glisse-le où tu veux, tire le **coin doré** pour l'agrandir ou le rétrécir, ou tourne la molette. Dans le panneau **Calque choisi** : **➖ Plus petit**, **➕ Plus grand**, **🎯 Centrer**, début, durée et **🗑 Supprimer**.
+- 💬 **Bulle à pointe**, 🎙️ **Bandeau Présentateur** (il glisse depuis la gauche) et 🎬 **Carton Chapitre** (fondu doux), animés dans la vidéo exportée.
+- 🖼️ **Diaporama express** : tes photos deviennent un film, avec des fondus et un léger mouvement.
+- 🏷️ **Vignette 1280×720** : une image d'aperçu soignée pour présenter ta vidéo.
+- 🗣️ **Voix écrite** : écris ton texte, et une voix française (fr-CA en premier) le lit, hors ligne, avec les voix de Windows.
+- 🔊 **Son propre** : nettoyage du son et des silences.
+- 🔗 **Cartes de lien** : colle un lien (YouTube, Wikipédia, article…) et La Régie fabrique une belle carte avec le titre, l'extrait et l'image. **Ctrl+V** colle aussi une capture d'écran ou un lien directement dans ta vidéo.
+- Tes anciens projets de La Régie s'ouvrent toujours.
+
+## 🧩 Tous les outils de la suite
+
+| Outil | À quoi il sert |
+|---|---|
+| 🧭 **Tableau de bord** | La vue d'ensemble : tous les programmes, leur version, ce qui est en marche, les mises à jour et un bouton « Rapport de problème ». |
+| 🤖 **Padawan IA** | Une IA qui tourne sur ton PC (Ollama). Réponses développées et sourcées, lecture à voix haute, et des jeux, un Atelier de code et un Studio d'images intégrés. |
+| 📓 **Journal de bord** | Ton journal de capitaine : texte, liens permanents, images, mémos vocaux, recherche éclair, « Ce jour-là », entrées scellées et partage d'un seul passage. `Ctrl+Alt+J` |
+| 🎞️ **Archiveur** | Garde une copie des vidéos et des pages web (YouTube, X, Facebook…) en MP4 ou HTML lisible partout. |
+| 📚 **Grimoire** | Ton deuxième cerveau : notes, liens, PDF, images, vidéos et mémos vocaux classés par sujets. |
+| 🎬 **La Régie 2.1** | Le studio de création vidéo complet : couper et assembler, diaporama, voix écrite, textes, bulles, bandeaux, cartons, images par-dessus, cartes de lien, musique, effets, vignette et export MP4, WebM, GIF ou MP3. Tout se place et se redimensionne à la souris. |
+| 📬 **Facteur v2** | Range tout seul les nouveaux fichiers (Téléchargements…) selon tes règles. Rien n'est effacé. Onglet **Mes cartes** pour tes cartes **Arduino / ESP**, en **USB ou Wi-Fi** : assistant débutant, « Tester ma carte », règles en cliquant et programmes de base inclus. |
+| 💬 **Messager** | L'esprit MSN Messenger entre les gens qui ont la suite. Un pseudo, pas de mot de passe. |
+| 🧰 **Arsenal** | Des centaines d'outils, commandes et raccourcis Windows, à un clic. |
+| 🔎 **Recherche Padawan** | `Ctrl+Alt+R` : cherche partout à la fois (Grimoire, archives, Arsenal, dossiers). |
+| 🕹️ **Jeux rétro** | Commodore 64, MS-DOS et Windows 98, avec des jeux gratuits et légaux, et un atelier BASIC. Et dans Padawan IA, des jeux illustrés (Fallout, Galaxie 42, La Légende s'écrit…). |
+| 🗄️ **Coffre Padawan** | Toutes tes données dans un seul .zip daté, et la remise en place sur un autre PC. |
+| 🎥 **CaptureScreen** | Enregistre ton écran (écran, fenêtre ou zone) avec le son, pour enseigner. `Ctrl+Maj+R` |
+| 🗂️ **Gestionnaire de fichiers** | Deux panneaux, tout au clavier, à la Norton Commander. |
+| 🏗️ **Chantier** | Un petit serveur (web, base de données, FTP…) sur ton PC, seulement si tu le demandes. |
+| 🚀 **Premiers pas** | Un guide de 5 minutes, avec des boutons qui ouvrent le bon outil au bon endroit. |
+
+Pour tout voir en détail, avec des exemples concrets : **[la présentation](https://marcsevigny1971.github.io/padawan-suite/)**.
 
 ## ✨ Nouveautés (v1.11.0 — 18 décembre 2026)
 
@@ -73,7 +114,7 @@ Une IA qui tourne sur ton PC, un archiveur de vidéos et de pages web, un journa
 
 - 🎬 **Vidéos de l'Archiveur dans le Grimoire.** « Envoyer au Grimoire » copie maintenant la vidéo (ou le son) dans le dossier du sujet, avec la vignette et ta note. Un gros bouton **▶ Jouer** lance la vidéo dans le Grimoire. Les fiches déjà envoyées sont mises à jour au prochain lancement.
 
-Le détail de cette version est plus bas, à partir de [Nouveautés v1.11.0](#-nouveautés-v1110--facteur-et-tes-cartes-arduino--esp-18-décembre-2026) (Facteur et tes cartes Arduino / ESP). Les nouveautés de la [v1.10.0](#-nouveautés-v1100--la-régie-20-studio-de-création-9-décembre-2026) (La Régie 2.0) restent incluses. Les nouveautés de la [v1.9.1](#-nouveautés-v191--correctif-le-grimoire-souvre-de-nouveau-7-décembre-2026). Les nouveautés de la [v1.9.0](#-nouveautés-v190--la-régie-studio-de-montage-local-7-décembre-2026) (La Régie) restent incluses. Les nouveautés de la [v1.8.0](#-nouveautés-v180--coureurs-détoiles-mode-jeu-immersif-et-vrais-moteurs-daventure-1er-décembre-2026) (mode Jeu immersif, Coureurs d'étoiles, Polar, dés) restent d'actualité.
+Le détail de cette version est plus bas, à partir de [Nouveautés v1.12.0](#-nouveautés-v1120--la-régie-21-studio-de-création-complet-18-décembre-2026) (La Régie 2.1). Les nouveautés de la [v1.11.0](#-nouveautés-v1110--facteur-et-tes-cartes-arduino--esp-18-décembre-2026) (Facteur et tes cartes Arduino / ESP). Les nouveautés de la [v1.10.0](#-nouveautés-v1100--la-régie-20-studio-de-création-9-décembre-2026) (La Régie 2.0) restent incluses. Les nouveautés de la [v1.9.1](#-nouveautés-v191--correctif-le-grimoire-souvre-de-nouveau-7-décembre-2026). Les nouveautés de la [v1.9.0](#-nouveautés-v190--la-régie-studio-de-montage-local-7-décembre-2026) (La Régie) restent incluses. Les nouveautés de la [v1.8.0](#-nouveautés-v180--coureurs-détoiles-mode-jeu-immersif-et-vrais-moteurs-daventure-1er-décembre-2026) (mode Jeu immersif, Coureurs d'étoiles, Polar, dés) restent d'actualité.
 
 ## ✨ Nouveautés de la v1.8.0 (1er décembre 2026)
 
@@ -247,12 +288,25 @@ Au premier lancement, Windows peut afficher un écran bleu « **Windows a proté
 - 📖 **Le code est ouvert** : tout ce que fait l'installateur est lisible dans ce dépôt ([`installer/`](installer/), [`INSTALLER.bat`](INSTALLER.bat)).
 - 🗜️ **Plan B sans .exe** : `Padawan-Projet.zip`, à extraire puis `INSTALLER.bat`.
 
-| Fichier (version 1.11.0) | SHA256 |
-|---|---|
-| `Padawan-Setup.exe` | `D6FF1DDACB6828D4E8B29AAEBD9ED4199EA786E137333F218CEACF235D91F9D6` |
-| `Padawan-Projet.zip` | `B8B0B94B53339821352695D8B751E5AA15414E5BFB0534770B12299DC14505ED` |
+| Fichier (version 1.12.0) | Taille | SHA256 |
+|---|---|---|
+| `Padawan-Setup.exe` | 4 647 305 octets (4,43 Mo) | `76017120AE779D69348524AD5ECFA1F1C0DB68DFDBD888892CDA38C643B1D96B` |
+| `Padawan-Projet.zip` | 2 620 755 octets (2,50 Mo) | `BC08D42E0E031D0491BC03BA30F4ED35CFA0CFB9C3AC1C756176979135823193` |
 
 <sub>Les empreintes changent à chaque nouvelle version ; celles de la version la plus récente sont aussi indiquées dans les notes de la release.</sub>
+
+## ✨ Nouveautés v1.12.0 : La Régie 2.1, studio de création complet (18 décembre 2026)
+- 🎬 La Régie devient la **version 2.1** : un studio de création vidéo complet, gratuit et 100 % local, pour faire une vidéo qui explique, présente ou raconte.
+- 🖥️ Affichage net sur les écrans à 150 %, fenêtre ouverte maximisée, libellés raccourcis pour ne plus être coupés.
+- ▶️ Lecture **Lire** directement dans l'aperçu, avec tous les calques visibles par-dessus la vidéo. Bouton **⏸ Pause** et bouton **⏹ Arrêter** (retour au début) ; le son s'arrête toujours complètement. En fin de lecture, **Lire** repart du début.
+- ✋ Édition directe sur la scène pour tous les éléments (titres, bulles, bandeaux, chapitres, encadrés Source, flèches, images, vidéos, badges, cartes de lien) : cadre de sélection, poignée dorée au coin pour la taille, glisser pour déplacer avec repères de centrage, molette pour la taille.
+- 🧰 Panneau **Calque choisi** : **➖** / **➕**, taille affichée (« 46 px » ou « 35 % »), **🎯 Centrer**, début, durée, **🗑 Supprimer ce calque**.
+- 💬 Nouveaux styles : **Bulle à pointe**, **Bandeau Présentateur** (entrée en glissant depuis la gauche), **Carton Chapitre** (fondu doux).
+- 🖼️ **Diaporama express**, 🏷️ **Vignette** 1280×720, 🗣️ **Voix écrite** (narration française hors ligne, voix Windows, fr-CA d'abord), 🔊 **Son propre**.
+- 🔗 **Carte de lien** (onglet Média et tiroir Mes sources) : aperçu public du lien (titre, extrait, image), champs modifiables, capture d'écran collable, aperçu en direct, puis ajout sur la piste Par-dessus. Si un site bloque l'aperçu, tu peux remplir la carte toi-même.
+- 📋 **Ctrl+V** intelligent et bouton **Coller capture** : une image du presse-papiers devient un élément par-dessus ; un lien ouvre la Carte de lien.
+- Barres de progression animées pendant les travaux longs, et un petit ✓ discret quand une action réussit.
+- La Régie 2.1, Tableau de bord 1.12.0 (suite 1.12.0, 2026.12.18).
 
 ## ✨ Nouveautés v1.11.0 : Facteur et tes cartes Arduino / ESP (18 décembre 2026)
 - 🤖 Nouvel onglet **Mes cartes** dans Facteur : Facteur écoute tes cartes Arduino et ESP (USB ou Wi-Fi) et peut leur répondre.
@@ -379,33 +433,6 @@ Au premier lancement, Windows peut afficher un écran bleu « **Windows a proté
 - 📓 **Journal de bord** : le journal du capitaine, privé par défaut. `Ctrl+V` colle n'importe quoi (texte, lien, image, capture, fichier), `Ctrl+Alt+K` envoie ce que tu viens de copier dans l'entrée du jour, les liens deviennent permanents, les mémos vocaux se glissent dans les entrées, et tu partages seulement le passage que tu choisis.
 - 🗣️ **Padawan plus vivant** : des réponses plus développées, en sections, qui finissent par **💡 Pour aller plus loin**. Nouveau cerveau par défaut : **dolphin3:8b**, et le menu **Style : Court / Équilibré / Développé**.
 - 🔎 La Recherche Padawan trouve aussi tes entrées du journal, et le Tableau de bord, Premiers pas et le menu de l'icône connaissent le nouvel outil.
-
-## 🧩 Ce qu'il y a dans la suite
-
-| Outil | En deux mots |
-|---|---|
-| 🤖 **Padawan IA** | Un assistant vivant qui discute avec toi grâce à une IA installée sur ton PC (Ollama, dolphin3:8b par défaut). Réponses courtes, équilibrées ou développées, avec un « 💡 Pour aller plus loin ». Tes questions restent chez toi. |
-| 🎮 **Jeux illustrés** | Fallout, Donjon, Polar, Galaxie 42, La Légende s'écrit, Coureurs d'étoiles : mode plein écran, images en couleur à chaque action, combats, cartes, Chronique HTML. Banques d'images incluses ; ComfyUI optionnel. |
-| 💻 **Atelier** | `Ctrl+K` : éditeur de code, aperçu web, Python, déploiement (`C:\py`, web local, FTP/SFTP), 🖼→ANSI, copier-coller partout. |
-| 🎨 **Studio d'images** | `Ctrl+G` : images générées en local (ComfyUI + SD-Turbo), 6 styles, galerie. Optionnel, ComfyUI à part. |
-| 🧠 **Modèles** | `Ctrl+M` : ce que ton PC peut faire tourner, installation et activation Ollama en un clic, banc d'essai. |
-| 📜 **Prompts** | `Ctrl+P` : tes prompts favoris, un prompt actif par rôle. |
-| 🧭 **Tableau de bord** | La vue d'ensemble : ce qui tourne, les mises à jour et un bouton « Rapport de problème ». |
-| 🚀 **Premiers pas** | Un guide de 5 minutes, avec des boutons qui ouvrent le bon outil au bon endroit. |
-| 🔎 **Recherche Padawan** | `Ctrl+Alt+R` : cherche partout à la fois (Grimoire, archives, Arsenal, dossiers). |
-| 🗄️ **Coffre Padawan** | Toutes tes données dans un seul .zip daté, et la remise en place sur un autre PC. |
-| 🎞️ **Archiveur** | Garde une copie des vidéos et pages web (YouTube, X, Facebook…) en MP4 lisible partout. |
-| 🎥 **CaptureScreen** | Enregistre ton écran (écran, fenêtre ou zone) avec le son, pour enseigner : dessin, loupe, repères, coupe rapide. `Ctrl+Maj+R` |
-| 📓 **Journal de bord** | Ton journal de capitaine : texte, liens permanents, images, mémos vocaux, recherche éclair, « Ce jour-là », entrées scellées et partage d'un seul passage. `Ctrl+Alt+J` |
-| 📚 **Grimoire** | Ton deuxième cerveau : notes, liens, PDF, images et mémos vocaux classés par sujets. |
-| 🧰 **Arsenal** | Des centaines d'outils, commandes et raccourcis Windows, à un clic. |
-| 🗂️ **Gestionnaire de fichiers** | Deux panneaux, tout au clavier, à la Norton Commander. |
-| 💬 **Messager** | L'esprit MSN Messenger entre les gens qui ont la suite. Un pseudo, pas de mot de passe. |
-| 📬 **Facteur** | Range tout seul les nouveaux fichiers (Téléchargements…) selon tes règles. Rien n'est effacé. Onglet **Mes cartes** pour tes cartes Arduino / ESP (USB ou Wi-Fi). |
-| 🏗️ **Chantier** | Un petit serveur (web, base de données, FTP…) sur ton PC, seulement si tu le demandes. |
-| 🕹️ **Rétro** | Commodore 64, MS-DOS et Windows 98, avec des jeux gratuits et légaux, et un atelier BASIC. |
-
-Pour tout voir en détail, avec des exemples concrets : **[la présentation](https://marcsevigny1971.github.io/padawan-suite/)**.
 
 ## ❓ FAQ
 
