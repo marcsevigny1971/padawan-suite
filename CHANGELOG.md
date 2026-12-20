@@ -175,3 +175,8 @@
 
 ## v1.1 — 2026.10.24 — Journal de bord
 - Nouveau Journal de bord, Padawan plus vivant (dolphin3:8b), recherche dans le journal.
+
+## v1.0 — 2026.10.24 — Première version publique
+- Première publication de la Padawan Suite : une trousse d'outils Windows gratuite, en français, réunie derrière une seule icône près de l'horloge.
+- Au menu : Padawan IA (IA locale avec Ollama), Tableau de bord, Premiers pas, Recherche Padawan (`Ctrl+Alt+R`), Coffre Padawan, Archiveur, Grimoire, Arsenal, Gestionnaire de fichiers, Messager, Facteur, Chantier et Rétro.
+- Installateur `Padawan-Setup.exe` sans droits d'administrateur ni compte, et version `Padawan-Projet.zip` (même contenu).

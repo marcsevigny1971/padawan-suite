@@ -3,652 +3,249 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Padawan Suite — assistant IA local gratuit pour Windows en français</title>
-<meta name="description" content="Padawan Suite : assistant IA local gratuit pour Windows en français. Ollama hors ligne, archiveur vidéo, jeux illustrés, journal privé. Sans compte.">
+<title>Padawan Suite — outils Windows locaux et gratuits, en français (v1.12.0)</title>
+<meta name="description" content="Padawan Suite v1.12.0 : trousse d'outils Windows 100 % locale, gratuite et en français. IA locale, studio vidéo La Régie 2.1, Facteur pour Arduino / ESP, Archiveur, Grimoire, Journal de bord. Téléchargement et installation.">
 <meta name="author" content="Marc Sévigny">
+<meta name="theme-color" content="#0b1020">
+<meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://marcsevigny1971.github.io/padawan-suite/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:site_name" content="Padawan Suite">
-<meta property="og:title" content="Padawan Suite — assistant IA local gratuit pour Windows en français">
-<meta property="og:description" content="Padawan Suite : assistant IA local gratuit pour Windows en français. Ollama hors ligne, archiveur vidéo, jeux illustrés, journal privé. Sans compte.">
+<meta property="og:title" content="Padawan Suite v1.12.0 — outils Windows locaux et gratuits, en français">
+<meta property="og:description" content="IA locale, studio vidéo La Régie 2.1, Facteur pour Arduino / ESP, Archiveur, Grimoire et Journal de bord. Gratuit, sans compte.">
 <meta property="og:url" content="https://marcsevigny1971.github.io/padawan-suite/">
 <meta property="og:image" content="https://marcsevigny1971.github.io/padawan-suite/img/og-image.png">
-<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Padawan Suite : trousse d'outils Windows 100 % locale et gratuite, en français, avec IA locale Ollama, archiveur vidéo et journal de bord.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Padawan Suite — assistant IA local gratuit pour Windows en français">
-<meta name="twitter:description" content="Padawan Suite : assistant IA local gratuit pour Windows en français. Ollama hors ligne, archiveur vidéo, jeux illustrés, journal privé. Sans compte.">
 <meta name="twitter:image" content="https://marcsevigny1971.github.io/padawan-suite/img/og-image.png">
-<meta name="twitter:image:alt" content="Padawan Suite : trousse d'outils Windows 100 % locale et gratuite, en français.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Padawan Suite",
-  "description": "Trousse d'outils Windows 100 % locale et gratuite, en français : assistant IA local (Ollama), archiveur vidéo, jeux illustrés, journal privé.",
   "url": "https://marcsevigny1971.github.io/padawan-suite/",
-  "image": "https://marcsevigny1971.github.io/padawan-suite/img/og-image.png",
-  "operatingSystem": "Windows",
+  "operatingSystem": "Windows 10, Windows 11",
   "applicationCategory": "UtilitiesApplication",
-  "applicationSubCategory": "DesktopApplication",
   "softwareVersion": "1.12.0",
+  "dateModified": "2026-12-19",
   "inLanguage": "fr",
   "isAccessibleForFree": true,
-  "downloadUrl": "https://github.com/marcsevigny1971/padawan-suite/releases/latest",
+  "downloadUrl": "https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.12.0/Padawan-Setup.exe",
   "license": "https://github.com/marcsevigny1971/padawan-suite/blob/main/LICENSE",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "CAD"
-  },
-  "author": {
-    "@type": "Person",
-    "name": "Marc Sévigny"
-  }
+  "author": {"@type": "Person", "name": "Marc Sévigny"}
 }
 </script>
 <style>
-:root{--bg:#070b1a;--bg2:#0d1430;--card:#111a3d;--line:#24336b;--ink:#eef3ff;--mut:#a9b6dd;--teal:#2ee6d6;--gold:#ffd23f;--pink:#ff5fa2;--blue:#4f8cff;--green:#3ddc84}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font:16px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 80% -10%,#1b2a6b 0,transparent 60%),radial-gradient(900px 500px at -10% 20%,#0f4d5a 0,transparent 55%),var(--bg)}
-a{color:var(--teal)}
-.wrap{max-width:1180px;margin:auto;padding:0 22px}
-header.hero{padding:90px 0 60px;text-align:center;position:relative;overflow:hidden}
-.badge{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:99px;color:var(--gold);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;background:#0b1233aa}
-h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.05;margin:18px 0 10px;background:linear-gradient(90deg,var(--teal),var(--blue),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:1.25rem;color:var(--mut);max-width:780px;margin:0 auto 28px}
-.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.btn{padding:13px 22px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:#14204d}
-.btn.main{background:linear-gradient(90deg,var(--teal),var(--blue));color:#04101f;border:0}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:46px auto 0;max-width:900px}
-.stat{background:#0e1738cc;border:1px solid var(--line);border-radius:16px;padding:16px}
-.stat b{display:block;font-size:2rem;color:var(--gold)}.stat span{color:var(--mut);font-size:.9rem}
-nav.toc{position:sticky;top:0;z-index:5;background:#070b1ae6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 22px;white-space:nowrap}
-nav.toc a{color:var(--mut);text-decoration:none;padding:6px 12px;border-radius:8px;font-size:.92rem}
-nav.toc a:hover{background:#16224f;color:var(--ink)}
-section{padding:70px 0 20px}
-h2{font-size:clamp(1.7rem,3.5vw,2.5rem);margin:0 0 8px}
-h2 small{display:block;font-size:1rem;color:var(--teal);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-.sub{color:var(--mut);max-width:820px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:26px}
-.mini{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.mini h3{margin:6px 0;font-size:1.1rem}.mini p{margin:0;color:var(--mut)}
-.ico{font-size:1.8rem}
-.tool{background:linear-gradient(180deg,#111a3d,#0c1431);border:1px solid var(--line);border-radius:22px;padding:30px;margin-top:26px;position:relative;overflow:hidden}
-.tool:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c,var(--teal))}
-.tool header{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.tool .big{font-size:2.6rem;width:70px;height:70px;display:grid;place-items:center;border-radius:18px;background:#0a1028;border:1px solid var(--line)}
-.tool h3{margin:0;font-size:1.6rem}.tool .tag{color:var(--c,var(--teal));font-weight:600}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:18px}
-.cols h4{margin:0 0 6px;color:var(--gold);font-size:.95rem;text-transform:uppercase;letter-spacing:.06em}
-ul{margin:0;padding-left:20px}li{margin:3px 0}
-.uc li::marker{content:"➜  ";color:var(--c,var(--teal))}
-kbd{background:#0a1028;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 6px;font:600 .85em Consolas,monospace;color:var(--gold)}
-.pill{display:inline-block;font-size:.78rem;padding:2px 9px;border-radius:99px;background:#0a1028;border:1px solid var(--line);color:var(--mut);margin:2px}
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:24px}
-.why div{padding:22px;border-radius:18px;background:linear-gradient(135deg,#13225a,#0d1638);border:1px solid var(--line)}
-.why b{font-size:1.15rem;display:block;margin-bottom:6px}
-table{width:100%;border-collapse:collapse;margin-top:20px;font-size:.95rem}
-th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{color:var(--gold)}
-.steps{counter-reset:s;display:grid;gap:14px;margin-top:20px}
-.steps div{counter-increment:s;padding:18px 18px 18px 70px;position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px}
-.steps div:before{content:counter(s);position:absolute;left:18px;top:16px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#04101f;font-weight:800}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:12px}
-summary{cursor:pointer;font-weight:700}details p{color:var(--mut);margin:10px 0 0}
-.norton{font-family:Consolas,monospace;background:#0000aa;color:#fff;border:2px solid #00aaaa;border-radius:6px;padding:14px;margin-top:20px;overflow-x:auto;font-size:.9rem}
-.norton .y{color:#ffff55}.norton .c{color:#55ffff}
-footer{padding:50px 0;text-align:center;color:var(--mut);border-top:1px solid var(--line);margin-top:70px}
-@media print{nav.toc{display:none}body{background:#fff;color:#000}.tool,.mini,.why div,details,.steps div,.stat{background:#fff;color:#000}}
+:root{--bg:#0b1020;--card:#121a30;--card2:#0f1628;--line:#24304f;--ink:#e8edf8;--mut:#a3aecb;--acc:#38d4c4;--gold:#f2c94c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:var(--acc)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:10;background:#0b1020ee;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+header.top .wrap{display:flex;align-items:center;gap:18px;min-height:54px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;margin-right:auto}
+nav.nav{display:flex;gap:4px 14px;flex-wrap:wrap}
+nav.nav a{color:var(--mut);text-decoration:none;font-size:.95rem;padding:4px 0}
+nav.nav a:hover{color:var(--ink)}
+.hero{padding:48px 0 28px}
+.hero h1{font-size:clamp(2rem,5vw,3rem);margin:0 0 10px;line-height:1.15}
+.hero .lead{font-size:1.12rem;max-width:760px;margin:0 0 22px}
+.chips{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:.9rem;color:var(--mut)}
+.dl{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch}
+.btn{display:inline-flex;flex-direction:column;justify-content:center;padding:12px 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600}
+.btn small{font-weight:400;color:var(--mut)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#06201d}
+.btn.pri small{color:#0b3a35}
+.btn:hover{filter:brightness(1.08)}
+.meta{margin:14px 0 0;color:var(--mut);font-size:.92rem}
+code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.86em;word-break:break-all;color:#d7e3ff}
+section{padding:34px 0;border-top:1px solid var(--line)}
+h2{font-size:1.6rem;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 20px}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px 16px 54px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#06201d;font-weight:700;display:grid;place-items:center}
+.note{margin-top:16px;padding:12px 16px;border-left:3px solid var(--gold);background:var(--card2);border-radius:6px;color:var(--mut)}
+.tools{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.tool h3{margin:0 0 6px;font-size:1.05rem}
+.tool p{margin:0;color:var(--mut);font-size:.95rem}
+.ver:not(:empty)::before{content:"v"}
+.ver{color:var(--acc);font-size:.85rem;font-weight:600}
+ul.more{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px 22px;grid-template-columns:repeat(3,1fr);color:var(--mut);font-size:.95rem}
+ul.more b{color:var(--ink)}
+.shots{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
+figure.shot{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure.shot img{width:100%;border-bottom:1px solid var(--line)}
+figcaption{padding:10px 14px;color:var(--mut);font-size:.93rem}
+figcaption b{color:var(--ink)}
+table.files{width:100%;border-collapse:collapse;margin-top:8px;font-size:.95rem}
+table.files th,table.files td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.files th{color:var(--mut);font-weight:600}
+.releases{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+.rel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.rel.cur{border-color:var(--acc)}
+.rel h3{margin:0 0 8px;font-size:1.1rem}
+.rel ul{margin:0;padding-left:20px;color:var(--mut)}
+.dt{color:var(--mut);font-weight:400;font-size:.9rem}
+details.hist{margin-top:16px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 16px}
+details.hist summary{cursor:pointer;font-weight:600}
+details.hist ol,details.hist ul{padding-left:18px}
+details.hist li{margin:8px 0}
+.mut{color:var(--mut)}
+.faq details{border-bottom:1px solid var(--line);padding:10px 0}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{color:var(--mut);margin:8px 0 0}
+.mirror{color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);font-size:.93rem}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:.85em;background:var(--card2)}
+@media (max-width:860px){.tools,.steps,ul.more{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.tools,.steps,ul.more,.shots,.releases{grid-template-columns:1fr}.hero{padding-top:30px}table.files{font-size:.85rem}}
 </style>
 </head>
-<body>
+<body id="haut">
+<header class="top"><div class="wrap">
+ <a class="brand" href="#haut">🧰 Padawan Suite</a>
+ <nav class="nav" aria-label="Sections de la page">
+  <a href="#telecharger">Télécharger</a>
+  <a href="#outils">Outils</a>
+  <a href="#captures">Captures</a>
+  <a href="#installer">Installer</a>
+  <a href="#nouveautes">Nouveautés</a>
+  <a href="#faq">FAQ</a>
+ </nav>
+</div></header>
 
-<header class="hero">
- <div class="wrap">
-  <span class="badge">Projet Padawan · Suite 1.12.0 (2026.12.18) · Fait au Québec</span>
-  <h1>Padawan Suite</h1>
-  <p class="lead">Une seule icône près de l'horloge. Derrière elle : un assistant IA 100&nbsp;% local, un archiveur de vidéos et de pages web, un carnet de recherche, un journal de bord privé, des jeux illustrés générés en couleur, un tiroir de 669 outils Windows, une messagerie d'équipe, des serveurs web à la demande, une machine à remonter le temps (C64, DOS, Win98)… et tout ça <b>gratuit, en français, sans compte et sans droits d'administrateur</b>.</p>
-  <div class="cta"><a class="btn main" href="#telecharger">⬇ Télécharger</a><a class="btn" href="#outils">Voir les outils</a><a class="btn" href="#pourquoi">Pourquoi c'est un must</a></div>
-  <div class="stats">
-   <div class="stat"><b>11</b><span>programmes intégrés</span></div>
-   <div class="stat"><b>1</b><span>seule icône dans le tray</span></div>
-   <div class="stat"><b>669</b><span>outils prêts dans Arsenal</span></div>
-   <div class="stat"><b>0 $</b><span>logiciels libres et légaux</span></div>
-   <div class="stat"><b>0</b><span>mot de passe à retenir</span></div>
-  </div>
+<div class="hero" id="telecharger"><div class="wrap">
+ <h1>Padawan Suite</h1>
+ <p class="lead">Une trousse d'outils pour Windows, 100 % locale, gratuite et en français : une IA sur ton PC, un studio vidéo, un archiveur, des carnets de notes et des outils pour Arduino / ESP.<br>Aucun compte, aucun abonnement, aucun droit d'administrateur.</p>
+ <ul class="chips"><li>Windows 10 / 11</li><li>Version <span>1.12.0</span> · 18 décembre 2026</li><li>Licence MIT</li></ul>
+ <div class="dl">
+  <a class="btn pri" href="https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.12.0/Padawan-Setup.exe" download>⬇️ Télécharger Padawan-Setup.exe<small>v1.12.0 · <span>4,43 MiB</span> · <span>4 647 305 octets</span></small></a>
+  <a class="btn" href="https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.12.0/Padawan-Projet.zip" download>🗜️ Version zip : Padawan-Projet.zip<small><span>2,50 MiB</span> · <span>2 620 755 octets</span></small></a>
  </div>
-</header>
+ <p class="meta">SHA256 de <code>Padawan-Setup.exe</code> : <code>76017120AE779D69348524AD5ECFA1F1C0DB68DFDBD888892CDA38C643B1D96B</code><br>
+ SHA256 de <code>Padawan-Projet.zip</code> : <code>BC08D42E0E031D0491BC03BA30F4ED35CFA0CFB9C3AC1C756176979135823193</code></p>
+   <p class="mirror">Mêmes fichiers sur le site de Marc : <a href="https://marcsevigny.ca/padawan/">marcsevigny.ca/padawan/</a></p>
+</div></div>
 
-<nav class="toc"><div class="wrap">
- <a href="#pourqui">Pour qui ?</a><a href="#apercu">Aperçu</a><a href="#captures">Captures</a><a href="#premiers-pas">Premiers pas</a><a href="#nouveautes">Nouveautés</a><a href="#padawan">Padawan IA</a><a href="#jeux">Jeux</a><a href="#atelier">Atelier</a><a href="#studio">Studio</a><a href="#regie">La Régie</a><a href="#tableau">Tableau de bord</a><a href="#archiveur">Archiveur</a><a href="#grimoire">Grimoire</a><a href="#journal">Journal</a><a href="#arsenal">Arsenal</a><a href="#gestionnaire">Fichiers</a><a href="#messager">Messager</a><a href="#facteur">Facteur</a><a href="#chantier">Chantier</a><a href="#retro">Rétro</a><a href="#ensemble">Ensemble</a><a href="#pourquoi">Pourquoi</a><a href="#installer">Installer</a><a href="#faq">FAQ</a><a href="#telecharger">Télécharger</a><a href="#ressources">GitHub</a>
-</div></nav>
+<section id="installer"><div class="wrap">
+ <h2>Installer en 3 étapes</h2>
+ <p class="sub">Quelques minutes suffisent, même sur un PC neuf.</p>
+ <ol class="steps">
+  <li>Télécharge <b>Padawan-Setup.exe</b> (depuis GitHub) et double-clique dessus.</li>
+  <li>Si Windows affiche « Windows a protégé votre ordinateur », clique <b>« Informations complémentaires »</b>, puis <b>« Exécuter quand même »</b>.</li>
+  <li>Suis les étapes. À la fin, l'icône Padawan apparaît près de l'horloge : un clic droit ouvre tous les outils.</li>
+ </ol>
+ <p class="note">Le message de Windows (SmartScreen) est normal pour un installateur récent qui n'est pas signé. Pour vérifier le fichier, compare son empreinte : dans PowerShell, <code>Get-FileHash .\Padawan-Setup.exe</code> doit donner le SHA256 ci-dessus.</p>
+ <p class="meta">Version zip : clic droit sur <code>Padawan-Projet.zip</code> &gt; « Extraire tout », puis double-clic sur <code>INSTALLER.bat</code>. Mise à jour : réinstalle la nouvelle version par-dessus, tes données restent en place.</p>
+</div></section>
 
-<main class="wrap">
-
-<section id="pourqui">
- <h2><small>Pour qui ?</small>Tes outils, ton PC, tes données</h2>
- <p class="sub"><b>Gratuit, en français, sans compte et sans abonnement, pour toujours.</b> Padawan est fait pour toi si :</p>
- <div class="grid">
-  <div class="mini"><span class="ico">🔒</span><h3>Ta vie privée compte</h3><p>Tu ne veux pas que tes questions, tes notes ou ton journal partent sur les serveurs de quelqu'un d'autre. L'IA tourne sur ton PC (Ollama).</p></div>
-  <div class="mini"><span class="ico">🎞️</span><h3>Tu veux garder ce que tu aimes</h3><p>Une vidéo ou une page web risque de disparaître ? L'Archiveur en garde une copie chez toi, avec un simple Ctrl+V.</p></div>
-  <div class="mini"><span class="ico">📓</span><h3>Tu veux un carnet à toi</h3><p>Le Journal de bord et le Grimoire sont privés par défaut, dans des fichiers sur ton disque.</p></div>
-  <div class="mini"><span class="ico">🧰</span><h3>Tu aimes les bons outils Windows</h3><p>Gestionnaire à la Norton Commander, Arsenal d'outils Windows, Facteur qui range tes téléchargements.</p></div>
-  <div class="mini"><span class="ico">🕹️</span><h3>Tu as la nostalgie du rétro</h3><p>Commodore 64, MS-DOS et Windows 98, avec des jeux gratuits et légaux seulement.</p></div>
-  <div class="mini"><span class="ico">🇨🇦</span><h3>Tu veux du français</h3><p>Interface, aide F1 et guides en français, faits au Québec. Pas besoin d'être programmeur ni d'avoir un compte GitHub.</p></div>
+<section id="outils"><div class="wrap">
+ <h2>Qu'est-ce qu'on peut faire avec ?</h2>
+ <p class="sub">Les outils de la version 1.12.0, en bref.</p>
+ <div class="tools">
+  <article class="tool"><h3><span aria-hidden="true">🤖</span> Padawan (IA locale)</h3><p>Discuter avec une IA qui tourne sur ton PC (Ollama), sans rien envoyer sur Internet. Gestionnaire de modèles et prompts inclus.</p></article>
+  <article class="tool"><h3><span aria-hidden="true">🎬</span> La Régie 2.1 (studio vidéo)</h3><p>Monter ou créer une vidéo éducative ou explicative : clips ou diaporama, voix écrite fr-CA hors ligne, titres, bulles et bandeaux animés, cartes de liens publics. Chaque élément se déplace et se redimensionne directement sur l'écran. Miniature 1280×720 et nettoyage du son.</p></article>
+  <article class="tool"><h3><span aria-hidden="true">📬</span> Facteur v2 (« Mes cartes » Arduino / ESP)</h3><p>Piloter et tester des cartes Arduino / ESP en USB ou par Wi-Fi / MQTT, avec un assistant débutant en 5 étapes et des croquis prêts. Facteur range aussi les fichiers de tes dossiers selon tes règles.</p></article>
+  <article class="tool"><h3><span aria-hidden="true">🎞️</span> Archiveur</h3><p>Sauvegarder sur ton PC des vidéos et des pages web : colle un lien avec <kbd>Ctrl</kbd>+<kbd>V</kbd>. Formats ouverts (MP4, HTML).</p></article>
+  <article class="tool"><h3><span aria-hidden="true">📚</span> Grimoire</h3><p>Carnet de notes et de recherches classé par sujets, avec lecture intégrée des vidéos archivées.</p></article>
+  <article class="tool"><h3><span aria-hidden="true">📓</span> Journal de bord</h3><p>Journal privé, gardé sur ton PC, avec recherche.</p></article>
+  <article class="tool"><h3><span aria-hidden="true">💻</span> Atelier (<kbd>Ctrl</kbd>+<kbd>K</kbd>) et 🎨 Studio d'images (<kbd>Ctrl</kbd>+<kbd>G</kbd>)</h3><p>Éditeur de code assisté par l'IA, et génération ou retouche d'images sur ton PC.</p></article>
+  <article class="tool"><h3><span aria-hidden="true">🎥</span> CaptureScreen</h3><p>Capturer ou enregistrer l'écran, avec le son, par exemple pour montrer une manipulation.</p></article>
+  <article class="tool"><h3><span aria-hidden="true">🧭</span> Tableau de bord</h3><p>La vue d'ensemble : tous les outils, leurs versions, les mises à jour et un « Rapport de problème ».</p></article>
  </div>
- <p class="sub" style="margin-top:14px">Padawan est un projet <b>bénévole</b> et encore jeune : tes premiers essais et tes commentaires sont précieux (<a href="https://github.com/marcsevigny1971/padawan-suite/issues">dis-moi ce que tu en penses</a>).</p>
-</section>
+ <ul class="more">
+   <li><b><span aria-hidden="true">🧰</span> Arsenal</b> — Raccourcis, commandes et outils Windows rangés à un seul endroit.</li>
+   <li><b><span aria-hidden="true">🗂️</span> Gestionnaire de fichiers</b> — Deux panneaux, tout au clavier.</li>
+   <li><b><span aria-hidden="true">💬</span> Messager</b> — Clavardage entre personnes qui ont la suite, avec un pseudo.</li>
+   <li><b><span aria-hidden="true">🏗️</span> Chantier</b> — Petit serveur local (web, base de données, FTP), démarré seulement sur demande.</li>
+   <li><b><span aria-hidden="true">🕹️</span> Rétro</b> — Commodore 64, MS-DOS et Windows 98, avec des jeux gratuits et légaux.</li>
+   <li><b><span aria-hidden="true">🎮</span> Jeux illustrés</b> — Jeux d'aventure illustrés dans Padawan IA.</li>
+   <li><b><span aria-hidden="true">🔎</span> Recherche Padawan</b> — <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> : cherche partout en même temps.</li>
+   <li><b><span aria-hidden="true">🗄️</span> Coffre Padawan</b> — Toutes tes données dans un seul .zip daté, pour sauvegarder ou changer de PC.</li>
+   <li><b><span aria-hidden="true">🚀</span> Premiers pas</b> — Un guide de 5 minutes qui ouvre le bon outil au bon endroit.</li>
+ </ul>
+</div></section>
 
-<section id="apercu">
- <h2><small>Vue d'ensemble</small>C'est quoi, au juste ?</h2>
- <p class="sub">La Padawan Suite est une famille d'applications Windows écrites en Python, pensées pour travailler <b>ensemble</b>. Elles partagent le même style (le célèbre thème bleu « Norton Commander », plus Sombre et Clair), les mêmes réflexes clavier (<kbd>F1</kbd> aide, <kbd>F2</kbd> renommer, <kbd>Ctrl</kbd>+<kbd>V</kbd> intelligent, glisser-déposer partout) et la même philosophie : <b>tes données restent sur ton PC, dans des formats ouverts</b>.</p>
- <div class="norton">┌─────────── <span class="y">Icône Padawan (zone de notification)</span> ───────────┐<br>
-│ <span class="c">Padawan</span> - Ouvrir / Afficher        │ <span class="c">Messager…</span>                    │<br>
-│ <span class="c">Tableau de bord de la suite…</span>    │ <span class="c">Chantier (serveurs)…</span>         │<br>
-│ <span class="c">Gestionnaire de fichiers…</span>       │ <span class="c">Rétro (C64 / DOS / Win98)…</span>   │<br>
-│ <span class="c">Archiveur…  Arsenal…  Grimoire…</span> │ <span class="c">Facteur</span> (pastille verte/jaune)│<br>
-│ ☑ Démarrer avec Windows          │ Quitter Padawan              │<br>
-└──────────────────────────────────────────────────────────────┘</div>
- <div class="grid">
-  <div class="mini"><span class="ico">🔒</span><h3>Local d'abord</h3><p>L'IA tourne sur ta machine (Ollama). Tes archives, notes et fichiers ne partent nulle part.</p></div>
-  <div class="mini"><span class="ico">🧩</span><h3>Des outils qui se parlent</h3><p>Une archive de l'Archiveur s'envoie au Grimoire d'un clic droit ; Facteur et le Tableau de bord surveillent le tout.</p></div>
-  <div class="mini"><span class="ico">🪶</span><h3>Discret</h3><p>Une seule icône, des lancements silencieux sans console, une seule instance par programme.</p></div>
-  <div class="mini"><span class="ico">🇨🇦</span><h3>En français, d'ici</h3><p>Interface, aide et voix (fr-CA en priorité) pensées pour nous.</p></div>
+<section id="captures"><div class="wrap">
+ <h2>Captures d'écran</h2>
+ <p class="sub">Clique sur une image pour l'agrandir.</p>
+ <div class="shots">
+  <figure class="shot"><a href="img/regie21.png" target="_blank" rel="noopener"><img src="img/regie21.png" width="1440" height="740" alt="La Régie 2.1 : La scène avec ses textes et son bandeau, le panneau « Calque choisi » pour la taille, et la timeline." loading="eager"></a><figcaption><b>La Régie 2.1</b> — La scène avec ses textes et son bandeau, le panneau « Calque choisi » pour la taille, et la timeline.</figcaption></figure>
+  <figure class="shot"><a href="img/facteur-mes-cartes.png" target="_blank" rel="noopener"><img src="img/facteur-mes-cartes.png" width="1440" height="892" alt="Facteur v2 — Mes cartes : Les cartes Wi-Fi et USB, le bouton « Tester ma carte » et l&#x27;assistant pour brancher sa carte." loading="lazy"></a><figcaption><b>Facteur v2 — Mes cartes</b> — Les cartes Wi-Fi et USB, le bouton « Tester ma carte » et l'assistant pour brancher sa carte.</figcaption></figure>
+  <figure class="shot"><a href="img/padawan-ia.png" target="_blank" rel="noopener"><img src="img/padawan-ia.png" width="1256" height="760" alt="Padawan (IA locale) : Une réponse de l&#x27;IA locale, avec les sources utilisées." loading="lazy"></a><figcaption><b>Padawan (IA locale)</b> — Une réponse de l'IA locale, avec les sources utilisées.</figcaption></figure>
+  <figure class="shot"><a href="img/archiveur.png" target="_blank" rel="noopener"><img src="img/archiveur.png" width="1280" height="700" alt="Archiveur : La liste des archives à gauche, le lecteur à droite." loading="lazy"></a><figcaption><b>Archiveur</b> — La liste des archives à gauche, le lecteur à droite.</figcaption></figure>
+  <figure class="shot"><a href="img/grimoire.png" target="_blank" rel="noopener"><img src="img/grimoire.png" width="1280" height="659" alt="Grimoire : Les sujets à gauche, les fiches au centre." loading="lazy"></a><figcaption><b>Grimoire</b> — Les sujets à gauche, les fiches au centre.</figcaption></figure>
+  <figure class="shot"><a href="img/journal-recherche.png" target="_blank" rel="noopener"><img src="img/journal-recherche.png" width="1280" height="657" alt="Journal de bord : Une entrée avec un lien, une image et la liste des entrées." loading="lazy"></a><figcaption><b>Journal de bord</b> — Une entrée avec un lien, une image et la liste des entrées.</figcaption></figure>
  </div>
-</section>
+</div></section>
 
-<section id="captures">
- <h2><small>Captures</small>À quoi ça ressemble</h2>
- <p class="sub">De vraies captures des programmes, avec des données de démonstration. Clique une image pour l'agrandir.</p>
- <p style="text-align:center;margin:0 0 16px"><img src="img/padawan-tour.gif" alt="Tour rapide de la Padawan Suite" loading="lazy" style="max-width:100%;width:800px;border-radius:10px;border:1px solid rgba(56,212,196,.45)"></p>
- <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
-  <figure style="margin:0"><a href="img/padawan-ia.png" target="_blank" rel="noopener"><img src="img/padawan-ia.png" alt="Padawan IA : une vraie réponse de dolphin3:8b, avec ses sources" loading="lazy" style="width:100%;border-radius:8px;border:1px solid rgba(255,255,255,.12)"></a><figcaption style="font-size:.85em;opacity:.8;margin-top:4px">Padawan IA : une vraie réponse de dolphin3:8b, avec ses sources</figcaption></figure>
-  <figure style="margin:0"><a href="img/jeu-fallout.jpg" target="_blank" rel="noopener"><img src="img/jeu-fallout.jpg" alt="Fallout : image couleur générée à chaque action, Pip-Boy et Autre action" loading="lazy" style="width:100%;border-radius:8px;border:1px solid rgba(255,255,255,.12)"></a><figcaption style="font-size:.85em;opacity:.8;margin-top:4px">Fallout : une image générée à chaque action</figcaption></figure>
-  <figure style="margin:0"><a href="img/jeu-galaxie42.jpg" target="_blank" rel="noopener"><img src="img/jeu-galaxie42.jpg" alt="Galaxie 42 : accostage à la starbase et ordinateur de bord" loading="lazy" style="width:100%;border-radius:8px;border:1px solid rgba(255,255,255,.12)"></a><figcaption style="font-size:.85em;opacity:.8;margin-top:4px">Galaxie 42 : starbase, jauges et carte stellaire</figcaption></figure>
-  <figure style="margin:0"><a href="img/jeu-legende.jpg" target="_blank" rel="noopener"><img src="img/jeu-legende.jpg" alt="La Légende s'écrit : auberge illustrée, feuille d'aventure et Chronique" loading="lazy" style="width:100%;border-radius:8px;border:1px solid rgba(255,255,255,.12)"></a><figcaption style="font-size:.85em;opacity:.8;margin-top:4px">La Légende s'écrit : auberge, carte et Chronique</figcaption></figure>
-  <figure style="margin:0"><a href="img/atelier.jpg" target="_blank" rel="noopener"><img src="img/atelier.jpg" alt="Atelier : chat à gauche, éditeur à droite, aperçu, ANSI et déploiement" loading="lazy" style="width:100%;border-radius:8px;border:1px solid rgba(255,255,255,.12)"></a><figcaption style="font-size:.85em;opacity:.8;margin-top:4px">Atelier : éditeur de code, aperçu, 🖼→ANSI et déploiement</figcaption></figure>
-  <figure style="margin:0"><a href="img/journal-entree.png" target="_blank" rel="noopener"><img src="img/journal-entree.png" alt="Journal de bord : lien rendu permanent et image" loading="lazy" style="width:100%;border-radius:8px;border:1px solid rgba(255,255,255,.12)"></a><figcaption style="font-size:.85em;opacity:.8;margin-top:4px">Journal de bord : lien rendu permanent et image</figcaption></figure>
-  <figure style="margin:0"><a href="img/archiveur.png" target="_blank" rel="noopener"><img src="img/archiveur.png" alt="Archiveur : historique et lecteur intégré" loading="lazy" style="width:100%;border-radius:8px;border:1px solid rgba(255,255,255,.12)"></a><figcaption style="font-size:.85em;opacity:.8;margin-top:4px">Archiveur : historique et lecteur intégré</figcaption></figure>
-  <figure style="margin:0"><a href="img/journal-recherche.png" target="_blank" rel="noopener"><img src="img/journal-recherche.png" alt="Journal de bord : la recherche éclair" loading="lazy" style="width:100%;border-radius:8px;border:1px solid rgba(255,255,255,.12)"></a><figcaption style="font-size:.85em;opacity:.8;margin-top:4px">Journal de bord : la recherche éclair</figcaption></figure>
-  <figure style="margin:0"><a href="img/regie.png" target="_blank" rel="noopener"><img src="img/regie.png" alt="La Régie : studio de montage local, timeline et aperçu" loading="lazy" style="width:100%;border-radius:8px;border:1px solid rgba(255,255,255,.12)"></a><figcaption style="font-size:.85em;opacity:.8;margin-top:4px">La Régie : studio de montage, tout reste sur ton appareil</figcaption></figure>
-  <figure style="margin:0"><a href="img/regie-export.jpg" target="_blank" rel="noopener"><img src="img/regie-export.jpg" alt="Export de La Régie : image dans un cadre 16:9, titre en bas, sans recadrage" loading="lazy" style="width:100%;border-radius:8px;border:1px solid rgba(255,255,255,.12)"></a><figcaption style="font-size:.85em;opacity:.8;margin-top:4px">Un export de La Régie : cadre 16:9, titre, image entière</figcaption></figure>
-  <figure style="margin:0"><a href="img/grimoire.png" target="_blank" rel="noopener"><img src="img/grimoire.png" alt="Grimoire : notes, liens et médias par sujets" loading="lazy" style="width:100%;border-radius:8px;border:1px solid rgba(255,255,255,.12)"></a><figcaption style="font-size:.85em;opacity:.8;margin-top:4px">Grimoire : notes, liens et médias par sujets</figcaption></figure>
-  <figure style="margin:0"><a href="img/arsenal.png" target="_blank" rel="noopener"><img src="img/arsenal.png" alt="Arsenal : des centaines d’outils Windows" loading="lazy" style="width:100%;border-radius:8px;border:1px solid rgba(255,255,255,.12)"></a><figcaption style="font-size:.85em;opacity:.8;margin-top:4px">Arsenal : des centaines d’outils Windows</figcaption></figure>
-  <figure style="margin:0"><a href="img/journal-calendrier.png" target="_blank" rel="noopener"><img src="img/journal-calendrier.png" alt="Journal de bord : le calendrier" loading="lazy" style="width:100%;border-radius:8px;border:1px solid rgba(255,255,255,.12)"></a><figcaption style="font-size:.85em;opacity:.8;margin-top:4px">Journal de bord : le calendrier</figcaption></figure>
-  <figure style="margin:0"><a href="img/premiers-pas.png" target="_blank" rel="noopener"><img src="img/premiers-pas.png" alt="Premiers pas : le guide de 5 minutes" loading="lazy" style="width:100%;border-radius:8px;border:1px solid rgba(255,255,255,.12)"></a><figcaption style="font-size:.85em;opacity:.8;margin-top:4px">Premiers pas : le guide de 5 minutes</figcaption></figure>
-  <figure style="margin:0"><a href="img/retro-atelier.png" target="_blank" rel="noopener"><img src="img/retro-atelier.png" alt="Rétro : l’Atelier DOS" loading="lazy" style="width:100%;border-radius:8px;border:1px solid rgba(255,255,255,.12)"></a><figcaption style="font-size:.85em;opacity:.8;margin-top:4px">Rétro : l’Atelier DOS</figcaption></figure>
+<section id="nouveautes"><div class="wrap">
+ <h2>Nouveautés</h2>
+ <p class="sub">Réinstaller par-dessus garde tes données.</p>
+ <div class="releases">
+  <div class="rel cur"><h3>v1.12.0 <span class="dt">· 18 décembre 2026</span></h3>
+   <ul>
+    <li><b>La Régie 2.1</b> : studio de création vidéo complet, affichage net à 150 %.</li>
+    <li>Lecture avec tous les calques visibles ; boutons Pause et Arrêter.</li>
+    <li>Déplacement et redimensionnement de chaque élément à la souris.</li>
+    <li>Bulle à pointe, Bandeau Présentateur, Carton Chapitre.</li>
+    <li>Diaporama express, Vignette 1280×720, Voix écrite fr-CA hors ligne, Son propre.</li>
+    <li>Cartes de lien et collage Ctrl+V.</li>
+   </ul></div>
+  <div class="rel"><h3>v1.11.0 <span class="dt">· 18 décembre 2026</span></h3>
+   <ul>
+    <li><b>Facteur</b> : nouvel onglet « Mes cartes » pour Arduino / ESP, en USB ou par Wi-Fi.</li>
+    <li>Assistant débutant en 5 étapes, avec des images.</li>
+    <li>Bouton « Tester ma carte ».</li>
+    <li>Règles créées en cliquant, modèles prêts, croquis des cartes inclus.</li>
+   </ul></div>
  </div>
-</section>
+ <details class="hist"><summary>Voir l'historique complet des versions précédentes</summary>
+  <ul>
+   <li><b>1.10.0</b> <span class="dt">9 décembre 2026</span> — 🎬 La Régie 2.0, studio de création<br><span class="mut">Une image, une vidéo ou ta webcam par-dessus le film, des textes placés où tu veux, un bouton Enregistrer avec décompte, des styles, des effets et des sons, un tiroir « Mes sources » et un aperçu de 10 secondes.</span></li>
+   <li><b>1.9.2</b> <span class="dt">7 décembre 2026</span> — 🛠 Grimoire et son de la timeline<br><span class="mut">Le Grimoire copie de nouveau les anciennes vidéos de l'Archiveur, sans planter. Dans La Régie, « Extraire le son » suit la timeline.</span></li>
+   <li><b>1.9.1</b> <span class="dt">7 décembre 2026</span> — 🛠 Le Grimoire s'ouvre de nouveau<br><span class="mut">Correctif : un numéro de version mal écrit empêchait le Grimoire de démarrer.</span></li>
+   <li><b>1.9.0</b> <span class="dt">7 décembre 2026</span> — 🎬 La Régie, studio de montage<br><span class="mut">Coupe, assemblage, titres et fondus, volume de chaque piste, export en MP4, WebM, GIF ou MP3.</span></li>
+   <li><b>1.8.3</b> <span class="dt">7 décembre 2026</span> — 🖼 L'image du lecteur ne grossit plus<br><span class="mut">Dans le lecteur du Grimoire et la Grande fenêtre de l'Archiveur, l'image garde ses proportions et les boutons du bas restent visibles.</span></li>
+   <li><b>1.8.2</b> <span class="dt">5 décembre 2026</span> — 🎛 Un vrai lecteur dans le Grimoire<br><span class="mut">Lecture, pause, arrêt, ±10 s, barre de position, volume et plein écran.</span></li>
+   <li><b>1.8.1</b> <span class="dt">5 décembre 2026</span> — 🎬 Les vidéos de l'Archiveur vont au Grimoire<br><span class="mut">« Envoyer au Grimoire » copie la vidéo dans le sujet, avec sa vignette, et un bouton ▶ Jouer la lance.</span></li>
+   <li><b>1.8.0</b> <span class="dt">1er décembre 2026</span> — 🛰 Mode Jeu immersif et Coureurs d'étoiles<br><span class="mut">Jeux en plein écran, nouveau jeu Coureurs d'étoiles, Polar, Fallout et Donjon avec de vrais dés.</span></li>
+   <li><b>1.7.0</b> <span class="dt">24 novembre 2026</span> — 🎮 Jeux illustrés, Galaxie 42 et La Légende s'écrit<br><span class="mut">Des jeux d'aventure illustrés, avec des images générées sur ton PC ou tirées des banques d'images incluses.</span></li>
+   <li><b>1.6.0</b> <span class="dt">23 novembre 2026</span> — 🎨 Studio d'images, ANSI et Atelier 1.4<br><span class="mut">Le Studio d'images (Ctrl+G) transforme une idée en image, sur ton PC.</span></li>
+   <li><b>1.5.0</b> <span class="dt">18 novembre 2026</span> — 💻 Atelier du programmeur<br><span class="mut">L'Atelier (Ctrl+K) : chat à gauche, éditeur de code à droite, aperçu et exécution.</span></li>
+   <li><b>1.4.0</b> <span class="dt">17 novembre 2026</span> — 📜 Prompts, jeux et briefings<br><span class="mut">Prompts favoris, premiers jeux et briefings avec sources.</span></li>
+   <li><b>1.3.0</b> <span class="dt">11 novembre 2026</span> — 🎥 CaptureScreen<br><span class="mut">Enregistrer l'écran avec le son, pour enseigner.</span></li>
+   <li><b>1.2.5</b> <span class="dt">5 novembre 2026</span> — Archiveur : contrôles dans la Grande fenêtre<br><span class="mut">Lecture, position, volume et plein écran dans la Grande fenêtre.</span></li>
+   <li><b>1.2.4</b> <span class="dt">5 novembre 2026</span> — Archiveur : barre Collections plus compacte<br><span class="mut">La barre des collections s'ajuste toute seule.</span></li>
+   <li><b>1.2.3</b> <span class="dt">5 novembre 2026</span> — Les thèmes partout<br><span class="mut">Les thèmes de couleurs du Journal dans toute la suite.</span></li>
+   <li><b>1.2</b> <span class="dt">31 octobre 2026</span> — Cartes, liens permanents et curseur vivant<br><span class="mut">Vue en cartes, aperçus de liens et liens permanents.</span></li>
+   <li><b>1.1</b> <span class="dt">24 octobre 2026</span> — 📓 Journal de bord<br><span class="mut">Nouveau Journal de bord, avec recherche.</span></li>
+   <li><b>1.0</b> <span class="dt">24 octobre 2026</span> — Première version publique<br><span class="mut">Padawan IA, Tableau de bord, Archiveur, Grimoire, Arsenal, Messager, Facteur, Chantier et Rétro, derrière une seule icône.</span></li>
+  </ul>
+  <p class="mut">Détail de chaque version : <a href="https://github.com/marcsevigny1971/padawan-suite/blob/main/CHANGELOG.md">CHANGELOG.md</a> · <a href="https://github.com/marcsevigny1971/padawan-suite/releases">toutes les versions publiées</a></p>
+ </details>
+</div></section>
 
-<section id="premiers-pas">
- <h2><small>Premiers pas</small>Opérationnel en 5 minutes</h2>
- <p class="sub">Au premier démarrage, un guide s'ouvre tout seul (case « Ne plus afficher » en bas). Chaque étape a un bouton qui ouvre directement le bon outil. Pour le revoir : icône Padawan → <b>🚀 Premiers pas</b>. Le même guide existe en texte : <code>LISEZMOI-PREMIERS-PAS.txt</code>.</p>
- <div class="steps">
-  <div><b>L'icône Padawan</b> près de l'horloge : clic droit, et chaque outil de la suite est là.</div>
-  <div><b>Le Tableau de bord</b> : ce qui tourne, tes serveurs, les mises à jour, le « Rapport de problème ».</div>
-  <div><b>Trouver n'importe quoi</b> : <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> ouvre Recherche Padawan, qui fouille toute la suite d'un coup.</div>
-  <div><b>Garder ce qui compte</b> : l'Archiveur copie les vidéos et les pages web, le Grimoire range tes notes par sujets.</div>
-  <div><b>Tes outils en un clic</b> : Arsenal, avec des centaines d'outils Windows et tes favoris.</div>
-  <div><b>Ton journal de bord</b> : <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>J</kbd> ouvre une nouvelle entrée, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd> y colle ce que tu viens de copier. Privé par défaut.</div>
-  <div><b>Dormir tranquille</b> : Coffre Padawan met toutes tes données dans un seul .zip daté.</div>
- </div>
- <table style="margin-top:18px">
-  <tr><th colspan="2">Scénario type : archiver une vidéo YouTube et la retrouver dans le Grimoire</th></tr>
-  <tr><td>1</td><td>Copie le lien de la vidéo (<kbd>Ctrl</kbd>+<kbd>C</kbd>).</td></tr>
-  <tr><td>2</td><td><b>Archiveur</b> → « Coller et archiver » (ou <kbd>Ctrl</kbd>+<kbd>V</kbd>) : la vidéo, l'image, la description et le texte sont gardés.</td></tr>
-  <tr><td>3</td><td>Clic droit sur l'archive → « Envoyer au Grimoire » : une fiche est créée dans « À classer ».</td></tr>
-  <tr><td>4</td><td>Trois mois plus tard : <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd>, un mot du titre, et <b>Recherche Padawan</b> te montre l'archive et la fiche. Double-clic : c'est ouvert.</td></tr>
- </table>
-</section>
+<section id="faq" class="faq"><div class="wrap">
+ <h2>FAQ</h2>
+ <details><summary>Mes données partent-elles quelque part ?</summary><p>Non. Les outils travaillent sur ton PC. Seul le Messager passe par un serveur, et tu peux utiliser le tien.</p></details>
+ <details><summary>Faut-il l'IA pour utiliser le reste ?</summary><p>Non. Ollama est facultatif : tous les autres outils fonctionnent sans.</p></details>
+ <details><summary>Windows bloque-t-il l'installation ?</summary><p>Il peut afficher un avertissement SmartScreen, parce que l'installateur n'est pas signé. « Informations complémentaires », puis « Exécuter quand même ». Tu peux vérifier le SHA256 avant.</p></details>
+ <details><summary>Comment sauvegarder mes données ?</summary><p>Avec le Coffre Padawan : tout tient dans un seul .zip daté, que tu peux remettre en place sur un autre PC.</p></details>
+ <details><summary>Comment désinstaller ?</summary><p>Paramètres &gt; Applications &gt; « Projet Padawan », ou <code>Desinstaller.bat</code> dans le dossier du programme. Tes données sont gardées, sauf si tu demandes le contraire.</p></details>
+ <details><summary>Un problème ?</summary><p>Tableau de bord &gt; « Rapport de problème ». Chaque programme a une aide avec <kbd>F1</kbd>. Idées et questions : <a href="https://github.com/marcsevigny1971/padawan-suite/issues">GitHub Issues</a>.</p></details>
+</div></section>
 
-<section id="nouveautes">
- <h2><small>Nouveautés</small>La suite devient vraiment une suite</h2>
- <div class="grid">
-  <div class="mini" style="border-color:var(--teal)"><span class="ico">🎬</span><h3>La Régie 2.1, studio de création complet <span class="pill">v1.12.0</span></h3><p>La Régie devient un <b>studio de création complet</b>, net à 150 %. Pendant <b>Lire</b>, tu vois la vidéo et tous les calques. <b>Pause</b> et <b>Arrêter</b> coupent vraiment le son. Tu <b>déplaces</b> et <b>redimensionnes</b> chaque élément à la souris (coin doré, molette, boutons ➖ ➕, Centrer). Nouveautés : <b>Bulle à pointe</b>, <b>Bandeau Présentateur</b>, <b>Carton Chapitre</b>, <b>Diaporama express</b>, <b>Vignette</b> 1280×720, <b>Voix écrite</b> française hors ligne, <b>Son propre</b>, <b>Cartes de lien</b> et <b>Ctrl+V</b>.</p></div>
-  <div class="mini" style="border-color:var(--teal)"><span class="ico">🤖</span><h3>Facteur et tes cartes Arduino / ESP <span class="pill">v1.11.0</span></h3><p>Facteur a un nouvel onglet <b>Mes cartes</b> pour tes cartes Arduino et ESP, branchées en USB ou reliées par le Wi-Fi. Un <b>assistant pour débutants en 5 étapes</b>, avec des images, te guide, et le bouton <b>Tester ma carte</b> te dit clairement si ça marche. Tu crées tes règles en cliquant, avec des <b>modèles prêts</b> à l'emploi. Les <b>programmes de base</b> des cartes (croquis commentés) sont inclus. Tes anciennes règles de Facteur marchent comme avant.</p></div>
-  <div class="mini" style="border-color:var(--teal)"><span class="ico">🎬</span><h3>La Régie 2.0, studio de création <span class="pill">v1.10.0</span></h3><p>Fais un film sur n'importe quel sujet et partage-le à tes amis : une image, une vidéo ou ta webcam <b>par-dessus</b> le film, des <b>textes placés</b> où tu veux, un bouton rouge <b>Enregistrer</b> avec décompte, des styles, des effets et des sons, un tiroir <b>Mes sources</b> et un aperçu de 10 secondes. Tes anciens projets s'ouvrent toujours.</p></div>
-  <div class="mini" style="border-color:var(--teal)"><span class="ico">🛠</span><h3>Réparation du Grimoire et son de la timeline <span class="pill">v1.9.2</span></h3><p>Le Grimoire copie de nouveau les anciennes vidéos de l'Archiveur, sans planter. Dans <b>La Régie</b>, « Extraire le son » suit la timeline, et tu peux glisser un média dans la zone Média.</p></div>
-  <div class="mini" style="border-color:var(--teal)"><span class="ico">🛠</span><h3>Correctif : le Grimoire s'ouvre de nouveau <span class="pill">v1.9.1</span></h3><p>Le Grimoire ne démarrait plus : son numéro de version était écrit sans guillemets, ce qui empêchait le programme de démarrer. C'est corrigé (Grimoire 1.7.3).</p></div>
-  <div class="mini" style="border-color:var(--teal)"><span class="ico">🎬</span><h3>La Régie, studio de montage <span class="pill">v1.9.0</span></h3><p>Un vrai <b>studio de montage local</b> : tu coupes et tu assembles tes vidéos, tu ajoutes des titres et des fondus, tu règles le volume de chaque piste, tu exportes en MP4, WebM, GIF ou MP3. Tout reste sur ton appareil. Tu l'ouvres depuis l'Archiveur, le Grimoire, le Tableau de bord ou l'icône Padawan.</p></div>
-  <div class="mini" style="border-color:var(--teal)"><span class="ico">🖼</span><h3>L'image du lecteur ne grossit plus <span class="pill">v1.8.3</span></h3><p>Quand tu avances de 10 s ou que tu te déplaces dans la barre, l'image <b>reste dans sa zone</b> (ratio conservé, pas de recadrage) et les boutons du bas restent toujours visibles. Même correctif dans la Grande fenêtre de l'Archiveur.</p></div>
-  <div class="mini" style="border-color:var(--teal)"><span class="ico">🎛</span><h3>Lecteur avec contrôles dans le Grimoire <span class="pill">v1.8.2</span></h3><p>Quand tu joues une vidéo, une <b>vraie fenêtre de lecteur</b> s'ouvre (comme dans l'Archiveur) : Lecture / Pause, Arrêt, ±10 s, barre de position, volume, plein écran. Plus de fenêtre noire sans boutons, ni console derrière.</p></div>
-  <div class="mini" style="border-color:var(--teal)"><span class="ico">🎬</span><h3>Vidéos de l'Archiveur dans le Grimoire <span class="pill">v1.8.1</span></h3><p>« Envoyer au Grimoire » <b>copie maintenant la vidéo</b> (ou le son) dans le dossier du sujet, avec la vignette et ta note. Un gros bouton <b>▶ Jouer</b> lance la vidéo dans le Grimoire. Les fiches déjà envoyées sont mises à jour toutes seules au prochain lancement.</p></div>
-  <div class="mini" style="border-color:var(--teal)"><span class="ico">🛰</span><h3>Mode Jeu immersif et Coureurs d'étoiles <span class="pill">v1.8.0</span></h3><p>Une partie se joue maintenant en <b>plein écran sans distraction</b> (grande image entière, gros choix 1-4, <kbd>Échap</kbd> = pause + sauvegarde). Nouveau jeu : <b>Coureurs d'étoiles — la Traite du Fleuve galactique</b>, du commerce interstellaire façon BBS des années 90, à la québécoise. <b>Polar — Montréal 1947</b> devient une vraie enquête, et <b>Fallout</b> et <b>Donjon</b> ont de vrais dés et une quête en 5 chapitres : Padawan tient les comptes, le modèle raconte seulement. Français plus soigné (« tu », présent), images plus fiables, et l'Archiveur télécharge de nouveau YouTube.</p></div>
-  <div class="mini" style="border-color:#b48cff"><span class="ico">🎮</span><h3>Jeux illustrés <span class="pill">v1.7.0</span></h3><p>Dans <b>Fallout</b>, une image en couleur est générée <b>à chaque action</b> sur ton PC (ComfyUI + SD-Turbo), avec le menu 🖼 pour choisir le mode, l'« Autre action » libre et une fenêtre de jeu maximisée. Deux nouveaux jeux : <b>Galaxie 42</b>, une aventure spatiale humoristique avec carte stellaire, et <b>La Légende s'écrit</b>, une aventure médiévale-fantastique aux dés avec carte des royaumes, quêtes, compagnons et <b>📖 Chronique</b> (ta partie en livre illustré).</p><p style="margin-top:8px">Les images générées demandent <b>ComfyUI installé sur ton PC</b> (non inclus). Sans lui, les jeux utilisent leur banque d'images incluse.</p></div>
-  <div class="mini" style="border-color:var(--teal)"><span class="ico">💻</span><h3>Atelier du programmeur <span class="pill">Ctrl+K</span></h3><p>Un vrai coin pour coder dans Padawan : le chat à gauche, l'<b>éditeur de code</b> à droite (onglets, numéros de ligne, couleurs). Aperçu web qui se recharge, Python exécuté dans un panneau, déploiement vers le dossier Python (<code>C:\py</code> s'il existe), un dossier web local, ou FTP / FTPS / SFTP. Les changements de l'IA passent par un <b>diff</b> (Appliquer / Refuser) et une copie <code>.bak</code>. Bouton <b>📋 Copier le code</b>, outil <b>🖼→ANSI</b>.</p></div>
-  <div class="mini" style="border-color:var(--pink)"><span class="ico">🎨</span><h3>Studio d'images <span class="pill">Ctrl+G</span></h3><p>Ton idée en français devient une image générée <b>sur ton PC</b> (ComfyUI + SD-Turbo, optionnel). 6 styles, variations, galerie, et la version ANSI à côté. ComfyUI n'est pas inclus dans le setup : sans lui, le reste de la suite fonctionne normalement.</p></div>
-  <div class="mini" style="border-color:var(--blue)"><span class="ico">🧠</span><h3>Modèles et prompts <span class="pill">Ctrl+M · Ctrl+P</span></h3><p><b>Gestionnaire de modèles</b> : ce que ton PC peut faire tourner, tes modèles Ollama, installation et activation en un clic, banc d'essai. <b>Panneau Prompts</b> : tes prompts favoris, un prompt actif par rôle. Un jeu ou un prompt peut avoir son propre modèle.</p></div>
-  <div class="mini" style="border-color:var(--gold)"><span class="ico">📓</span><h3>Journal de bord</h3><p>« Journal de bord du capitaine, date stellaire… » Un journal <b>privé</b> où tout est permis : texte enrichi, <b>mémos vocaux</b>, images, fichiers et liens. Colle n'importe quoi avec <kbd>Ctrl</kbd>+<kbd>V</kbd>, il devient la bonne pièce. Un lien peut devenir <b>permanent</b> : la page est copiée sur ton PC (page, capture, PDF), le lien d'origine reste à côté.</p><p style="margin-top:8px"><b>Partager, seulement ce que tu choisis</b> : une entrée ou un simple passage en page HTML autonome, PDF, .zip ou texte, ou vers le Grimoire. Un partage n'emporte jamais les autres entrées. Code facultatif, entrées <b>scellées</b> (chiffrées) en mode avancé.</p></div>
-  <div class="mini" style="border-color:var(--teal)"><span class="ico">🔎</span><h3>Recherche Padawan</h3><p>Une seule barre de recherche pour le <b>Grimoire</b> (lu sans jamais être modifié), les <b>archives</b> de l'Archiveur (titres, descriptions, transcriptions), l'<b>Arsenal</b> et les <b>dossiers</b> de ton choix. Les résultats sont regroupés, sans tenir compte des accents, et un double-clic ouvre le bon outil. Raccourci <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd>.</p><p style="margin-top:8px"><b>🤖 Demander à Padawan</b> : si l'IA locale (Ollama) est installée, elle résume ce qui a été trouvé dans tes données. Sans Ollama, la recherche marche quand même.</p></div>
-  <div class="mini" style="border-color:var(--gold)"><span class="ico">🗄</span><h3>Coffre Padawan</h3><p>Toutes tes données en un seul .zip daté : le Grimoire avec ses médias, les fiches, images et textes de l'Archiveur (vidéos en option, car c'est lourd), l'Arsenal, les réglages de Padawan, les règles de Facteur et la bibliothèque de Rétro.</p><p style="margin-top:8px"><b>Restaurer</b> sur le même PC ou un nouveau : rien n'est effacé, et ce qui est remplacé est d'abord copié en sécurité. Tes mots de passe restent sur ton PC, ils ne vont pas dans le coffre.</p></div>
-  <div class="mini" style="border-color:var(--green)"><span class="ico">🎁</span><h3>Paquets à partager</h3><p><b>Arsenal</b> et <b>Facteur</b> importent et exportent des « paquets » (.json) d'outils ou de règles, à s'échanger entre collègues. Rien ne se lance tout seul à l'import : les outils reçus te demandent un petit OK la première fois, et les règles Facteur arrivent en pause avec un aperçu. Des paquets d'exemple sont fournis dans le dossier <code>paquets</code>.</p></div>
-  <div class="mini" style="border-color:#b48cff"><span class="ico">🚀</span><h3>Guide Premiers pas</h3><p>Une fenêtre de bienvenue avec 7 étapes et 7 scénarios concrets : archiver, faire une recherche, ranger Téléchargements, monter sa boîte à outils, utiliser l'IA hors ligne, tenir son journal de bord, changer de PC. Chaque bouton ouvre le bon outil.</p></div>
-  <div class="mini" style="border-color:var(--gold)"><span class="ico">💬</span><h3>Padawan plus vivant</h3><p>L'assistant développe vraiment ses réponses : une accroche, des explications avec des exemples concrets, des astuces ou des précautions, et toujours une conclusion <b>💡 Pour aller plus loin</b> (une idée connexe, une question à explorer ou une prochaine étape). Le réglage <b>Style</b> choisit entre <b>Court</b>, <b>Équilibré</b> et <b>Développé</b> (par défaut). Sans internet, Padawan répond quand même avec ses connaissances locales au lieu d'afficher un échec.</p></div>
- </div>
-</section>
-
-<section id="outils">
- <h2><small>Les outils</small>Toute la suite, un programme à la fois</h2>
- <p class="sub">Chaque carte explique à quoi sert l'outil, ce qu'il sait faire et comment on s'en sert vraiment, au bureau comme à la maison.</p>
-
- <article class="tool" id="padawan" style="--c:var(--teal)">
-  <header><div class="big">🤖</div><div><h3>Padawan — l'assistant IA local</h3><div class="tag">Ton « cousin local de Grok », qui tourne sur ton PC</div></div></header>
-  <div class="cols">
-   <div><h4>Fonctions</h4><ul>
-    <li>Discussion avec un modèle IA local via <b>Ollama</b> (ex. dolphin3:8b) : aucune donnée envoyée en ligne.</li>
-    <li>Démarrage automatique d'Ollama, installation et téléchargement du modèle avec ton accord, voyant d'état (vérification → chargement → prêt).</li>
-    <li><b>Chasse</b> : recherche web multi-sources (web, Québec, tech, nouvelles, Arduino, nature), profondeur réglable, « Creuser top 3 ».</li>
-    <li>Conclusions structurées « En bref / À retenir / Sources » avec liens cliquables.</li>
-    <li>Mémoire, tâches et missions ; notifications Windows ; défilement intelligent.</li>
-    <li>Thèmes Norton / Sombre / Clair, plein écran ; <kbd>Échap</kbd> ou X = cacher dans le tray.</li>
-    <li><b>💻 Atelier</b> (<kbd>Ctrl</kbd>+<kbd>K</kbd>) : mode programmeur avec éditeur à onglets coloré, aperçu web auto-rechargé, Python exécuté, diff avant d'écraser (+ .bak) et déploiement dossier / FTP / SFTP. 📋 Copier/coller partout.</li>
-    <li><b>🧠 Modèles</b> (<kbd>Ctrl</kbd>+<kbd>M</kbd>) : diagnostic du PC, catalogue, installation en un clic et banc d'essai des modèles Ollama.</li>
-    <li><b>📜 Prompts</b> (<kbd>Ctrl</kbd>+<kbd>P</kbd>) : tes prompts favoris, un prompt actif par rôle (remplacer ou ajouter).</li>
-    <li><b>🎮 Jouer</b> : Fallout, Galaxie 42, La Légende s'écrit, Polar, Donjon, et Créer un jeu — voir la carte <a href="#jeux">Jeux illustrés</a>.</li>
-   </ul></div>
-   <div><h4>Cas d'usage</h4><ul class="uc">
-    <li>Rédiger ou reformuler un courriel délicat sans coller de contenu confidentiel dans un service en ligne.</li>
-    <li>Faire une recherche rapide sur un sujet et obtenir un résumé sourcé.</li>
-    <li>Expliquer un message d'erreur, un script, une commande.</li>
-    <li>Fonctionne même sans Internet une fois le modèle téléchargé.</li>
-   </ul></div>
-  </div>
- </article>
-
-
- <article class="tool" id="jeux" style="--c:#b48cff">
-  <header><div class="big">🎮</div><div><h3>Jeux illustrés</h3><div class="tag">Des aventures en couleur, générées sur ton PC, à chaque action</div></div></header>
-  <p class="sub" style="margin-top:14px">Dans le menu <b>Jouer</b> de Padawan. Les images générées demandent ComfyUI + SD-Turbo (non inclus). Sans eux, chaque jeu utilise sa banque d'images incluse.</p>
-  <p style="margin:16px 0 0"><a href="img/jeu-fallout.jpg" target="_blank" rel="noopener"><img src="img/jeu-fallout.jpg" alt="Fallout : image couleur générée à chaque action" loading="lazy" style="width:100%;max-width:900px;border-radius:12px;border:1px solid var(--line)"></a></p>
-  <div class="cols">
-   <div><h4>🖼 Fallout</h4><ul>
-    <li>Une <b>image en couleur à chaque action</b> (choix cliqué ou action libre, gros plan quand tu examines un objet), dessinée en local (ComfyUI + SD-Turbo).</li>
-    <li>Menu <b>🖼</b> : Générées / Banque / Fixes / NON, à chaque action ou au changement de scène. <kbd>F8</kbd> redessine. Fenêtre maximisée.</li>
-    <li><b>✍️ Autre action</b> : tu écris ce que tu veux faire, en plus des choix. Inventaire et jauges (PV, radiations, faim, soif) qui se mettent à jour.</li>
-   </ul></div>
-   <div><h4>🚀 Galaxie 42</h4><ul>
-    <li>Aventure spatiale humoristique, ordinateur de bord (coque, carburant, oxygène, énergie), missions des starbases au journal.</li>
-    <li><b>Carte stellaire</b> (<kbd>F9</kbd>) avec coût de saut et effet d'hyperespace, ciel étoilé animé, thème bleu nuit.</li>
-   </ul></div>
-   <div><h4>📜 La Légende s'écrit</h4><ul>
-    <li>Aventure médiévale-fantastique continue, <b>sans numéros de page</b> : tu écris ce que tu fais, le maître du jeu raconte.</li>
-    <li>Feuille d'aventure tirée aux dés (HABILETÉ, ENDURANCE, CHANCE, MAGIE), <b>combats aux dés</b> (assaut, chance, sort, potion, parlementer, fuir), magie à coût.</li>
-    <li><b>Carte des royaumes</b> (<kbd>F9</kbd>) avec brouillard, voyages, quêtes d'auberge, réputation, compagnons, un monde qui se souvient.</li>
-    <li><b>📖 Chronique</b> : ta partie devient un livre illustré en HTML, à garder ou à partager.</li>
-   </ul></div>
-  </div>
-  <p class="sub" style="margin-top:12px">Aussi dans le menu Jouer : <b>Polar</b>, <b>Donjon</b>, et <b>Créer un jeu</b>. Les parties se sauvegardent.</p>
- </article>
-
- <article class="tool" id="atelier" style="--c:var(--teal)">
-  <header><div class="big">💻</div><div><h3>Atelier</h3><div class="tag">Le mode programmeur de Padawan — Ctrl+K</div></div></header>
-  <p style="margin:16px 0 0"><a href="img/atelier.jpg" target="_blank" rel="noopener"><img src="img/atelier.jpg" alt="Atelier : éditeur de code, aperçu, ANSI et déploiement" loading="lazy" style="width:100%;max-width:900px;border-radius:12px;border:1px solid var(--line)"></a></p>
-  <div class="cols">
-   <div><h4>Coder</h4><ul>
-    <li>Chat à gauche, <b>éditeur</b> à droite : onglets, numéros de ligne, couleurs pour HTML, CSS, JavaScript, Python, PHP, Arduino, JSON.</li>
-    <li>Le modèle de code s'active le temps de l'Atelier, puis le modèle d'avant revient.</li>
-    <li><b>Aperçu</b> : page web rechargée toute seule, Python exécuté dans un panneau, PHP local s'il est présent, 🩺 « Corriger l'erreur ».</li>
-    <li>« Change le fond en rouge » <b>modifie vraiment le fichier</b> : diff Appliquer / Refuser, copie <code>.bak</code> avant d'écrire.</li>
-   </ul></div>
-   <div><h4>Publier et copier</h4><ul>
-    <li><b>Déploiement</b> vers le dossier Python (<code>C:\py</code> s'il existe, sinon un dossier <code>py</code> dans ton profil), un dossier web local, ou FTP / FTPS / SFTP (mot de passe chiffré par Windows).</li>
-    <li>📋 <b>Copier le code</b> sous chaque bloc des réponses, clic droit dans les zones de texte, 📎 insérer un fichier (<kbd>Ctrl</kbd>+<kbd>I</kbd> ou glisser-déposer).</li>
-    <li>🖼→<b>ANSI</b> : convertisseur d'image vers ANSI / ASCII (16 couleurs DOS, truecolor, Pip-Boy…).</li>
-   </ul></div>
-   <div><h4>Cas d'usage</h4><ul class="uc">
-    <li>Écrire ou corriger un petit script Python et le sauver dans <code>C:\py</code>.</li>
-    <li>Préparer une page web et la prévisualiser tout de suite, puis la déployer en local ou sur un serveur.</li>
-    <li>Transformer une image en art ANSI pour un projet rétro.</li>
-   </ul></div>
-  </div>
- </article>
-
- <article class="tool" id="studio" style="--c:var(--pink)">
-  <header><div class="big">🎨</div><div><h3>Studio d'images</h3><div class="tag">Des images générées sur ton PC — Ctrl+G, optionnel</div></div></header>
-  <div class="cols">
-   <div><h4>Fonctions</h4><ul>
-    <li>Ton idée en français est tournée en prompt, puis l'image est générée <b>en local</b> (ComfyUI + SD-Turbo, démarré à la demande sur 127.0.0.1 seulement).</li>
-    <li>6 styles, graine, variations, image et art ANSI côte à côte, export .png / .ans / .html, galerie.</li>
-    <li>Styles des jeux (BD Fallout, SF rétro, peinture fantasy années 80).</li>
-   </ul></div>
-   <div><h4>À savoir</h4><ul>
-    <li><b>Optionnel.</b> ComfyUI et les modèles d'images ne sont <b>pas inclus</b> dans le setup. Le Studio te guide s'ils sont absents.</li>
-    <li>Sans ComfyUI, le reste de la suite — y compris les jeux avec leur banque d'images — fonctionne normalement.</li>
-    <li>Le moteur d'images démarre seulement quand il sert, et partage la mémoire de la carte graphique avec Ollama.</li>
-   </ul></div>
-  </div>
- </article>
-
- <article class="tool" id="regie" style="--c:var(--teal)">
-  <header><div class="big">🎬</div><div><h3>La Régie 2.1</h3><div class="tag">Studio de création vidéo complet, local</div></div></header>
-  <div class="cols">
-   <div>
-    <p>Un studio de montage <b>100 % local et gratuit</b>, en français, dans l'esprit de la suite. Aucun compte, aucun téléversement : tout reste sur ton appareil. ffmpeg (déjà installé avec l'Archiveur) fait le travail.</p>
-    <ul>
-     <li>Onglets <b>Média</b>, <b>Sources</b>, <b>Enreg.</b>, <b>Texte</b>, <b>Outils</b>, <b>Audio</b>, <b>Fondus</b>, <b>Effets</b>. La fenêtre s'adapte, du petit écran au plein écran.</li>
-     <li>Aperçu au centre, avec lecture, plans précédent / suivant, code temporel, ratio, volume et plein écran. L'image reste dans une <b>zone fixe</b> (ratio conservé, pas de recadrage) et la barre de contrôles reste visible.</li>
-     <li>Panneau <b>Scène</b> : 16:9 YouTube, 9:16 Reels/TikTok, 1:1, 4:5 Instagram, 4:3, 21:9, ou une taille perso, plus la couleur d'arrière-plan.</li>
-     <li>Timeline à six pistes (Texte, <b>Par-dessus</b>, Vidéo, Son, Musique, Effets), chacune avec muet. Couper, supprimer, annuler, rétablir, zoom.</li>
-     <li><b>Par-dessus</b> : une image, une vidéo ou ta webcam au-dessus du film, en rond ou en carré, déplacée et agrandie à la souris. <b>Textes placés</b> : tu cliques dans l'aperçu, tu écris, tu glisses (police, taille, couleur, contour).</li>
-     <li>Bouton rouge <b>Enregistrer</b> avec décompte 3-2-1 : ta voix et ta webcam se placent toutes seules ; la musique peut baisser quand tu parles.</li>
-     <li>Boîte à outils : styles de texte (gros titre, bulle, flèche, encadré Source avec lien), effets (zoom, flash, secousse), sons (bip, whoosh, ding, pop) et tiroir <b>Mes sources</b> (Grimoire en lecture seule, fichiers, liens). Aperçu complet de 10 secondes.</li>
-     <li>Vitesse, rotation, recadrage, filtres couleur, fondus, titres, volume par plan, extraction du son, capture d'écran ou webcam.</li>
-     <li>Export en <b>MP4, WebM, GIF ou MP3</b>, avec une barre de progression qui t'encourage jusqu'au bout. Tu peux ensuite <b>envoyer le film au Grimoire</b>.</li>
-     <li><b>Nouveautés 2.1</b> : affichage net à 150 %, lecture avec tous les calques visibles, boutons <b>Pause</b> et <b>Arrêter</b>, déplacement et redimensionnement de chaque élément à la souris (poignée dorée, molette, boutons ➖ ➕ et 🎯 Centrer).</li>
-     <li><b>Nouveautés 2.1</b> : Bulle à pointe, Bandeau Présentateur et Carton Chapitre animés, Diaporama express, Vignette 1280×720, Voix écrite française hors ligne, Son propre, Cartes de lien et collage <b>Ctrl+V</b> d'une capture ou d'un lien.</li>
-     <li>Gros boutons, bulles d'aide, raccourcis clavier et souris. Les réglages plus techniques sont rangés dans le mode avancé.</li>
-    </ul>
-   </div>
-  </div>
-  <p style="margin:16px 0 0"><a href="img/regie.png" target="_blank" rel="noopener"><img src="img/regie.png" alt="La Régie : studio de montage local" loading="lazy" style="width:100%;max-width:900px;border-radius:12px;border:1px solid var(--line)"></a></p>
-  <p style="margin:16px 0 0"><a href="img/regie-export.jpg" target="_blank" rel="noopener"><img src="img/regie-export.jpg" alt="Export 16:9 avec titre, sans recadrage" loading="lazy" style="width:100%;max-width:900px;border-radius:12px;border:1px solid var(--line)"></a></p>
- </article>
-
- <article class="tool" id="tableau" style="--c:var(--gold)">
-  <header><div class="big">🧭</div><div><h3>Tableau de bord 1.12.0</h3><div class="tag">La tour de contrôle de la suite</div></div></header>
-  <div class="cols">
-   <div><h4>Fonctions</h4><ul>
-    <li>Liste des programmes de la suite, leur version et s'ils sont en marche.</li>
-    <li>Serveurs du PC détectés (lecture seule) et liens rapides.</li>
-    <li>Vérification des mises à jour qui ne plante jamais hors ligne.</li>
-    <li><b>Rapport de problème</b> : zip des journaux avec les secrets automatiquement masqués.</li>
-    <li><kbd>F1</kbd> aide · <kbd>F5</kbd> rafraîchir · <kbd>F10</kbd> quitter.</li>
-   </ul></div>
-   <div><h4>Cas d'usage</h4><ul class="uc">
-    <li>Voir d'un coup d'œil si tout roule après une mise à jour.</li>
-    <li>Envoyer un rapport de bogue propre à la personne qui t'aide, sans risquer d'y laisser un mot de passe.</li>
-   </ul></div>
-  </div>
- </article>
-
- <article class="tool" id="archiveur" style="--c:var(--pink)">
-  <header><div class="big">🎞️</div><div><h3>Archiveur 5</h3><div class="tag">Ce qui est en ligne aujourd'hui peut disparaître demain. Pas chez toi.</div></div></header>
-  <div class="cols">
-   <div><h4>Archiver</h4><ul>
-    <li><b>Coller et archiver</b> : <kbd>Ctrl</kbd>+<kbd>V</kbd> d'un lien et c'est parti (YouTube, X, Facebook, TikTok, Instagram…).</li>
-    <li><b>N'importe quelle page web</b> : version lecture propre, page complète hors ligne, PDF, capture, texte.</li>
-    <li>Posts X : texte, images, vidéo, auteur et fil de discussion.</li>
-    <li>Vidéos en <b>MP4 H.264 + AAC</b> (lisibles partout), conversion auto des formats exotiques.</li>
-    <li>Qualité (meilleure, 720p, 480p, audio MP3), sous-titres FR/EN, lots de liens, détection des doublons, surveillance du presse-papiers.</li>
-   </ul></div>
-   <div><h4>Exploiter</h4><ul>
-    <li><b>Lecteur intégré</b> (image + son, ±10 s, volume, grande fenêtre).</li>
-    <li><b>Transcription horodatée</b> cliquable ; Whisper local en option ; la recherche fouille aussi les transcriptions.</li>
-    <li>Outils média : capture d'image, extrait vidéo, MP3, GIF animé.</li>
-    <li>Tags, notes, favoris, collections, renommer, recherche, statistiques.</li>
-    <li>Vérifier/réparer les archives, savoir si l'original est encore en ligne, export ZIP, catalogue CSV (Excel), index global HTML.</li>
-    <li>Envoi au Grimoire d'un clic droit.</li>
-   </ul></div>
-   <div><h4>Cas d'usage</h4><ul class="uc">
-    <li>Garder la preuve d'une publication avant qu'elle soit effacée.</li>
-    <li>Conserver une formation ou un tutoriel vidéo pour le revoir hors ligne.</li>
-    <li>Retrouver la phrase exacte dite à la 14<sup>e</sup> minute d'une vidéo grâce à la transcription.</li>
-    <li>Partager un dossier d'archives avec un collègue en un ZIP.</li>
-   </ul></div>
-  </div>
- </article>
-
- <article class="tool" id="grimoire" style="--c:#b48cff">
-  <header><div class="big">📚</div><div><h3>Grimoire</h3><div class="tag">Ton deuxième cerveau, classé par sujets</div></div></header>
-  <div class="cols">
-   <div><h4>Tout y va</h4><ul>
-    <li>Notes en texte riche (titres, listes, cases à cocher, citations), liens entre fiches <code>[[titre]]</code> et rétroliens.</li>
-    <li>Liens web (titre et miniature récupérés), vidéos, images, PDF, Word, sons, <b>mémos vocaux</b>, citations avec source, captures de pages complètes.</li>
-    <li>Arbre de sujets et sous-sujets : couleur, icône, épingles, fusion, corbeille avec restauration.</li>
-    <li>Modèles de fiches (source, protocole, plante, recette…), import d'un dossier entier.</li>
-   </ul></div>
-   <div><h4>Retrouver</h4><ul>
-    <li>Recherche plein texte instantanée <kbd>Ctrl</kbd>+<kbd>F</kbd> (sans souci des accents) dans les titres, notes, texte des PDF, <b>OCR des images</b> et transcriptions.</li>
-    <li>Vues liste, cartes, chronologie ; mode lecture ; filtres et surlignage.</li>
-    <li>Export HTML autonome ou ZIP, sauvegardes automatiques, <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</li>
-   </ul></div>
-   <div><h4>Cas d'usage</h4><ul class="uc">
-    <li>Centraliser la doc d'un dossier ou d'un projet (liens, captures, PDF, notes de réunion).</li>
-    <li>Monter une base de connaissances : procédures, astuces, contacts de fournisseurs.</li>
-    <li>À la maison : recettes, jardin, rénovations, lectures à faire.</li>
-   </ul></div>
-  </div>
- </article>
-
- <article class="tool" id="journal" style="--c:var(--gold)">
-  <header><div class="big">📓</div><div><h3>Journal de bord</h3><div class="tag">Le journal du capitaine : privé par défaut, facile à partager quand TU le décides</div></div></header>
-  <div class="cols">
-   <div><h4>Fonctions</h4><ul>
-    <li>Entrées avec <b>date stellaire</b>, date et heure, titre, lieu, étiquettes, humeur et météo ; tout s'enregistre tout seul.</li>
-    <li><b>Coller n'importe quoi</b> (<kbd>Ctrl</kbd>+<kbd>V</kbd>) : texte, texte enrichi, adresse web, capture d'écran, image, fichiers copiés dans l'Explorateur.</li>
-    <li><b>Mémos vocaux</b> avec lecture dans l'entrée ; images, fichiers et liens glissés-déposés.</li>
-    <li><b>Liens permanents</b> : la page est copiée sur ton PC (HTML, capture, PDF ; vidéos via l'Archiveur), le lien d'origine reste à côté. Wayback Machine en option.</li>
-    <li>Chronologie, calendrier, recherche, filtres par étiquette et humeur, et « <b>Ce jour-là</b> » pour retrouver tes souvenirs des autres années.</li>
-    <li><b>Copier ce passage</b> en texte, en texte enrichi avec images ou en mini-page : rien d'autre ne suit.</li>
-    <li>Partage d'une entrée en HTML autonome, PDF, .zip ou texte, ou envoi au Grimoire.</li>
-    <li>IA locale (facultative) : <b>résumé de ta semaine</b> et « <b>Pose une question à ton journal</b> ».</li>
-    <li>S'ouvre en grand ; <kbd>F11</kbd> plein écran, <kbd>Échap</kbd> pour revenir. Animations (saut en distorsion, sceau de cire…) légères et désactivables.</li>
-   </ul></div>
-   <div><h4>Cas d'usage</h4><ul class="uc">
-    <li>Noter la journée en deux minutes, avec un mémo vocal quand écrire est trop long.</li>
-    <li>Garder pour de bon la page d'une recette, d'un article ou d'une facture, même si le site disparaît.</li>
-    <li>Envoyer à quelqu'un un seul passage de ton journal, sans jamais lui montrer le reste.</li>
-    <li>Sceller une entrée très personnelle : elle est chiffrée et n'apparaît ni dans la recherche ni dans les partages.</li>
-   </ul></div>
-  </div>
- </article>
-
- <article class="tool" id="arsenal" style="--c:var(--green)">
-  <header><div class="big">🧰</div><div><h3>Arsenal</h3><div class="tag">669 outils, commandes et raccourcis Windows, à un clic</div></div></header>
-  <div class="cols">
-   <div><h4>Le tiroir</h4><ul>
-    <li>Catégories prêtes : Sécurité (Defender, pare-feu), Réparation (sfc, DISM, chkdsk), Nettoyage, Réseau (Mon IP), Système, Processus et services, Périphériques, Disques (BitLocker, SMART), GodMode, Paramètres, Consoles, Développement, raccourcis clavier, aide-mémoire…</li>
-    <li>Liens, programmes, dossiers, scripts .bat/.ps1/.py, commandes CMD et PowerShell.</li>
-   </ul></div>
-   <div><h4>Le confort</h4><ul>
-    <li>Recherche instantanée : tape, c'est trouvé. Palette <kbd>Ctrl</kbd>+<kbd>Espace</kbd> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd> de partout).</li>
-    <li>Résultat des commandes affiché dans la fenêtre (copiable), lancement admin avec la commande exacte montrée, une petite confirmation avant les actions délicates.</li>
-    <li>Ajout par assistant avec bouton Tester, favoris, glisser-déposer, <kbd>Ctrl</kbd>+<kbd>Z</kbd>, import des signets Chrome/Edge, export JSON/HTML.</li>
-   </ul></div>
-   <div><h4>Cas d'usage</h4><ul class="uc">
-    <li>Dépanner un poste sans chercher la bonne commande sur Google.</li>
-    <li>Lancer un scan Defender, vider les fichiers temporaires, voir son IP en deux secondes.</li>
-    <li>Regrouper les sites et outils de l'équipe au même endroit.</li>
-   </ul></div>
-  </div>
- </article>
-
- <article class="tool" id="gestionnaire" style="--c:#55ffff">
-  <header><div class="big">🗂️</div><div><h3>Gestionnaire de fichiers</h3><div class="tag">Le Norton Commander d'antan, version moderne</div></div></header>
-  <div class="cols">
-   <div><h4>Fonctions</h4><ul>
-    <li>Deux panneaux : dossiers à gauche, fichiers à droite.</li>
-    <li>Tout au clavier : <kbd>Tab</kbd>, flèches, <kbd>Inser</kbd> nouveau dossier, <kbd>Suppr</kbd>/<kbd>F8</kbd>, <kbd>Espace</kbd> sélection multiple, <kbd>Ctrl</kbd>+<kbd>C</kbd>/<kbd>X</kbd>/<kbd>V</kbd>.</li>
-    <li>Souris aussi : Ctrl/Maj+clic, double-clic, menu clic droit.</li>
-   </ul></div>
-   <div><h4>Cas d'usage</h4><ul class="uc">
-    <li>Trier rapidement un gros dossier de téléchargements.</li>
-    <li>Pour les nostalgiques du clavier : tout faire sans lâcher les touches.</li>
-   </ul></div>
-  </div>
- </article>
-
- <article class="tool" id="messager" style="--c:var(--blue)">
-  <header><div class="big">💬</div><div><h3>Messager v2</h3><div class="tag">L'esprit MSN Messenger, pour les gens qui ont la suite</div></div></header>
-  <div class="cols">
-   <div><h4>Fonctions</h4><ul>
-    <li><b>Aucun mot de passe</b> : tu choisis un pseudo, une clé secrète protégée par Windows fait le reste.</li>
-    <li><b>Salon général</b> public + conversations <b>privées</b> (bande verte = tout le monde, orange = privé).</li>
-    <li>Statuts (Disponible, Absent, Occupé, Invisible), « X écrit… », pastilles de non-lus, notifications Windows.</li>
-    <li>Réactions, réponses citées, modifier/supprimer ses messages, emojis, recherche.</li>
-    <li>Images, vidéos, PDF, fichiers (15 Mo), <b>messages vocaux</b>, aperçus de liens et lecture des vidéos sans quitter l'appli.</li>
-    <li>Fréquence de vérification réglable ; possibilité d'héberger <b>son propre serveur</b> (déployable avec Chantier).</li>
-   </ul></div>
-   <div><h4>Cas d'usage</h4><ul class="uc">
-    <li>Un canal rapide entre collègues, sans compte infonuagique à créer.</li>
-    <li>Envoyer une capture ou un vocal en deux secondes.</li>
-    <li>Le bouton « Supprimer mon compte » efface ton compte et tes messages.</li>
-   </ul></div>
-  </div>
- </article>
-
- <article class="tool" id="facteur" style="--c:#ff9f43">
-  <header><div class="big">📬</div><div><h3>Facteur</h3><div class="tag">Ton assistant de rangement, et maintenant tes cartes Arduino / ESP</div></div></header>
-  <p class="sub" style="margin:6px 0 14px">Imagine un facteur qui passe dans ton dossier Téléchargements : chaque nouveau fichier est trié et mis à la bonne place, sans que tu y penses. Rien n'est effacé pour de vrai : au pire, un fichier est mis de côté dans <code>_Traités</code>, d'où tu peux le reprendre.</p>
-  <div class="cols">
-   <div><h4>Ma première règle, en 3 étapes</h4><ul>
-    <li><b>1. Quel dossier ?</b> Téléchargements, ou un autre de ton choix.</li>
-    <li><b>2. Quels fichiers ?</b> PDF, images, vidéos, vieux fichiers… un simple choix.</li>
-    <li><b>3. Quoi en faire ?</b> Les ranger dans un dossier, les envoyer au Grimoire ou à l'Archiveur, ou les mettre de côté après quelques jours.</li>
-    <li>Un <b>aperçu</b> te montre ce qui serait fait avant d'activer quoi que ce soit.</li>
-   </ul></div>
-   <div><h4>Quand tu veux aller plus loin</h4><ul>
-    <li>Onglet Règles : horaires, intervalles, taille ou âge des fichiers, plusieurs actions à la suite.</li>
-    <li>Bibliothèque de modèles prêts (trier par type, archiver les vieux fichiers…).</li>
-    <li>Paquets de règles à partager entre collègues : ils arrivent en pause, tu les actives quand tu veux.</li>
-    <li><b>Nouveau, onglet « Mes cartes »</b> : Facteur écoute tes cartes Arduino et ESP (USB ou Wi-Fi) et peut leur répondre. Assistant débutant en 5 étapes avec des images, bouton <b>Tester ma carte</b>, règles en cliquant et modèles prêts. Les programmes de base (croquis) sont inclus dans le dossier <code>facteur_automates</code>.</li>
-    <li>Doux pour ton PC : priorité basse, pause si la batterie est faible ou le PC occupé, « Pause globale » d'un clic.</li>
-   </ul></div>
-   <div><h4>Cas d'usage</h4><ul class="uc">
-    <li>Les factures PDF vont toutes seules dans « Documents\Factures ».</li>
-    <li>Les vidéos téléchargées partent à l'Archiveur.</li>
-    <li>Téléchargements ne déborde plus : ce qui traîne depuis 30 jours est mis de côté.</li>
-   </ul></div>
-  </div>
-  <p class="sub" style="margin-top:12px"><b>Mode avancé (facultatif)</b> : pour ceux qui ont leur propre site web, Facteur peut aussi recevoir des commandes à distance. C'est caché par défaut dans Options, et tant que ce mode est éteint, Facteur ne reçoit rien de l'extérieur. La plupart des gens n'en ont jamais besoin.</p>
- </article>
-
- <article class="tool" id="chantier" style="--c:#ffd23f">
-  <header><div class="big">🏗️</div><div><h3>Chantier 1.1</h3><div class="tag">Un serveur complet sur ton PC… seulement si tu le demandes</div></div></header>
-  <div class="cols">
-   <div><h4>Services à la demande</h4><ul>
-    <li><b>Web</b> : Apache (Apache Lounge) ou Caddy, + PHP officiel.</li>
-    <li><b>SQL</b> : MariaDB portable, base et utilisateur créés en un clic (mot de passe généré, jamais affiché).</li>
-    <li><b>FTP</b> : pyftpdlib portable ou FileZilla Server. <b>MQTT</b> : Mosquitto pour NodeMCU/ESP.</li>
-    <li><b>Docker</b> : WSL2 + Docker Desktop (si la virtualisation est permise).</li>
-    <li>Téléchargements depuis les sources officielles, SHA-256 vérifié.</li>
-   </ul></div>
-   <div><h4>Sans rien casser</h4><ul>
-    <li>Ne touche <b>jamais</b> un port déjà utilisé ni un serveur existant (XAMPP, MySQL…) : ils apparaissent « déjà installé ». Propose 8080/3307 au besoin.</li>
-    <li>Voyants clairs, <kbd>F6</kbd> état des ports, thème Norton avec <kbd>F1</kbd>–<kbd>F10</kbd>.</li>
-    <li>« Déployer les outils web » : pages génériques du Messager et de la Boîte Facteur, configs gardées hors du dossier public.</li>
-    <li>Bouton « Préparer un PC » : Rufus, ISO Windows 11, guide court.</li>
-   </ul></div>
-   <div><h4>Cas d'usage</h4><ul class="uc">
-    <li>Monter un serveur Messager privé pour l'équipe sur le réseau local.</li>
-    <li>Apprendre PHP/SQL ou tester un site sans rien installer de permanent.</li>
-    <li>Brancher des capteurs ESP/Arduino via MQTT.</li>
-   </ul></div>
-  </div>
- </article>
-
- <article class="tool" id="retro" style="--c:#ff5fa2">
-  <header><div class="big">🕹️</div><div><h3>Rétro 1.4</h3><div class="tag">Commodore 64 · MS-DOS · Windows 98 — et un vrai atelier de programmation d'époque</div></div></header>
-  <div class="cols">
-   <div><h4>Lanceur et bibliothèque</h4><ul>
-    <li>Émulateurs installés à la demande depuis les sources officielles : <b>VICE</b> (C64), <b>DOSBox-X</b> (DOS), <b>86Box</b> (Win98). Assistant « Tout installer » en un clic.</li>
-    <li>Glisser-déposer des jeux (.d64, .prg, .exe, .iso, .img…), pochettes générées façon boîte des années 80, temps de jeu, favoris, collections.</li>
-    <li>Jeux <b>gratuits et légaux</b> : démos (Second Reality), shareware (Commander Keen, Wolfenstein 3D ép. 1, DOOM ép. 1, Duke Nukem II), homebrew C64.</li>
-    <li>Écran « READY. » animé, bruits de disquette, filtre CRT, manette Xbox, gros bouton « Fermer le jeu » (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Q</kbd>).</li>
-   </ul></div>
-   <div><h4>L'Atelier DOS « comme dans le temps »</h4><ul>
-    <li>PC DOS persistant avec menu ANSI en français : Volkov Commander, Dos Navigator, DOS Shell, EDIT, archiveurs ZIP/7-Zip/ARJ…</li>
-    <li><b>Le vrai GW-BASIC</b>, construit depuis le code source publié par Microsoft sous licence MIT (empreinte SHA-256 vérifiée), plus Bywater BASIC.</li>
-    <li><b>FreeBASIC</b> (mode QB) pour compiler en .EXE, <b>Free Pascal</b> (IDE façon Turbo Pascal), <b>DJGPP GCC 12 + RHIDE</b> (façon Turbo C).</li>
-    <li>Librairies avec exemples : Allegro 4.2, mini-librairie VGA, GRAPH/CRT, routines BASIC.</li>
-    <li>« Taper comme dans le temps » : recopier un listing de magazine avec sommes de contrôle ligne par ligne. 14 classiques prêts (Super Star Trek, Lunar Lander, Hammurabi…).</li>
-    <li><b>Importer</b> tes vieux .BAS, .prg, .d64 (conversion d'encodage automatique) et <b>exporter</b> en .zip, .bas, .prg ou .d64.</li>
-   </ul></div>
-   <div><h4>Cas d'usage</h4><ul class="uc">
-    <li>Faire découvrir la programmation aux jeunes comme on l'a apprise.</li>
-    <li>Ressusciter tes programmes BASIC des années 80.</li>
-    <li>Une pause dîner sur Commander Keen entre deux réunions 😉</li>
-    <li>100 % légal : aucun ROM ni logiciel commercial fourni.</li>
-   </ul></div>
-  </div>
- </article>
-</section>
-
-<section id="ensemble">
- <h2><small>La magie</small>Ensemble, ils valent plus que la somme des parties</h2>
- <table>
-  <tr><th>Scénario</th><th>Comment la suite s'en occupe</th></tr>
-  <tr><td>Une vidéo importante circule</td><td><b>Archiveur</b> la sauvegarde en MP4 + transcription → clic droit « Envoyer au <b>Grimoire</b> » dans le bon sujet → partage via <b>Messager</b>.</td></tr>
-  <tr><td>Un poste fait des siennes</td><td><b>Arsenal</b> lance sfc/DISM/Defender → <b>Tableau de bord</b> produit un rapport de problème sans secrets.</td></tr>
-  <tr><td>L'équipe veut sa messagerie privée</td><td><b>Chantier</b> installe Apache + PHP + MariaDB → « Déployer les outils web » → chacun pointe son <b>Messager</b> dessus.</td></tr>
-  <tr><td>Un moment à ne pas oublier</td><td><b>Journal de bord</b> : <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd> colle la page ou la photo dans l'entrée du jour, le lien devient permanent → un passage se partage d'un clic ou part au <b>Grimoire</b>.</td></tr>
-  <tr><td>Un document arrive par courriel</td><td><b>Facteur</b> le range automatiquement et peut te l'annoncer à voix haute.</td></tr>
-  <tr><td>Une question technique</td><td><b>Padawan</b> fait la chasse aux sources et résume ; le résultat va dans le <b>Grimoire</b>.</td></tr>
- </table>
-</section>
-
-<section id="pourquoi">
- <h2><small>L'argumentaire</small>Pourquoi c'est un must</h2>
- <div class="why">
-  <div><b>💸 Gratuit, vraiment</b>Pas d'abonnement, pas de version « Pro ». Uniquement des composants libres ou officiels.</div>
-  <div><b>🔐 Confidentiel</b>IA locale, archives locales, notes locales. Tes données restent chez toi.</div>
-  <div><b>🛡️ Sans admin</b>Installation par utilisateur. Rien ne touche au système sans ta permission explicite (UAC affiché avec la commande exacte).</div>
-  <div><b>⚡ Gain de temps</b>669 outils indexés, recherche instantanée partout, raccourcis clavier cohérents d'un programme à l'autre.</div>
-  <div><b>🧱 Formats ouverts</b>MP4, JPG, HTML, TXT, JSON, SQLite : tes données te survivent, même sans la suite.</div>
-  <div><b>🔄 Sauvegarde automatique</b>Index et bases sauvegardés avec rotation, <kbd>Ctrl</kbd>+<kbd>Z</kbd> presque partout, corbeille avec restauration.</div>
-  <div><b>🌐 Fonctionne hors ligne</b>Rien ne plante sans Internet : les installations sont simplement reportées.</div>
-  <div><b>🎨 Agréable</b>Thème Norton nostalgique, Sombre ou Clair, et partout les thèmes du Journal (Cosmos, Papier, Nuit douce, Forêt) : menu 🎨 Thème ou <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>T</kbd>, ou toute la suite d'un coup depuis le Tableau de bord. Taille du texte réglable, adapté aux petits écrans.</div>
- </div>
-</section>
-
-<section id="installer">
- <h2><small>Installation</small>Prêt en deux minutes, sans droits d'administrateur</h2>
- <div class="steps">
-  <div><b>Télécharge</b> (liens dans la section <a href="#telecharger">Téléchargement</a>) <code>Padawan-Setup.exe</code> (installateur un fichier, recommandé) ou <code>Padawan-Projet.zip</code> (version de secours : décompresser puis lancer <code>INSTALLER.bat</code>).</div>
-  <div><b>Double-clique.</b> Si Windows affiche « Windows a protégé votre ordinateur » : clique « Informations complémentaires » → « Exécuter quand même ». Ça ne veut pas dire que le fichier est dangereux : Windows affiche ce message pour tout programme récent et non signé (un certificat coûte cher pour un projet gratuit). <a href="#verifier">Comment vérifier le fichier</a>.</div>
-  <div><b>Réponds aux questions</b> : Python et les dépendances s'installent, ffmpeg est vérifié, les raccourcis Bureau sont créés. Options : Ollama + modèle IA, transcription locale (faster-whisper), lecteur VLC.</div>
-  <div><b>C'est fait !</b> L'icône Padawan apparaît près de l'horloge. Clic → choisis ton outil. Chantier et Rétro n'installent rien tant que tu ne le demandes pas.</div>
- </div>
- <p class="sub" style="margin-top:18px">Désinstallation : <code>Desinstaller.bat</code> retire raccourcis et démarrage automatique sans toucher à tes données. Configuration conseillée : Windows 10/11, 8 Go de RAM (16 Go pour l'IA locale confortable).</p>
- <div id="verifier" class="sub" style="margin-top:14px"><b>🛡️ Vérifier le fichier avant de l'ouvrir (bon réflexe !)</b><br>
- 🔍 Dépose-le sur <a href="https://www.virustotal.com/">VirusTotal</a> pour le faire analyser par des dizaines d'antivirus.<br>
- 🔑 Dans PowerShell : <code>Get-FileHash .\Padawan-Setup.exe</code>, puis compare l'empreinte SHA256 (version 1.12.0) :<br>
- <code>Padawan-Setup.exe</code> : <code style="word-break:break-all">76017120AE779D69348524AD5ECFA1F1C0DB68DFDBD888892CDA38C643B1D96B</code><br>
- <code>Padawan-Projet.zip</code> : <code style="word-break:break-all">BC08D42E0E031D0491BC03BA30F4ED35CFA0CFB9C3AC1C756176979135823193</code><br>
- 📖 Le code de l'installateur est ouvert et lisible <a href="https://github.com/marcsevigny1971/padawan-suite">sur GitHub</a>.</div>
-</section>
-
-<section id="faq">
- <h2><small>FAQ</small>Questions fréquentes</h2>
- <details><summary>Est-ce que ça ralentit mon PC ?</summary><p>Non. Seuls l'icône et Facteur (en pause d'un clic) tournent en arrière-plan. Les serveurs de Chantier ne démarrent jamais tout seuls.</p></details>
- <details><summary>Mes données sont-elles envoyées quelque part ?</summary><p>Non. L'IA, l'Archiveur, le Grimoire et Rétro travaillent localement. Seul le Messager communique avec un serveur, et tu peux héberger le tien.</p></details>
- <details><summary>Dois-je créer un compte ou retenir un mot de passe ?</summary><p>Non. Le Messager utilise une clé générée et protégée par Windows ; tu choisis seulement un pseudo.</p></details>
- <details><summary>Windows Defender va-t-il bloquer l'installation ?</summary><p>Comme l'installateur n'est pas signé, SmartScreen peut demander une confirmation la première fois (« Informations complémentaires » → « Exécuter quand même »). Tu peux le <a href="#verifier">vérifier toi-même</a> avec VirusTotal et son empreinte SHA256.</p></details>
- <details><summary>Je ne suis pas très techno. Est-ce pour moi ?</summary><p>Oui. Un installateur, une icône près de l'horloge, un guide « Premiers pas » de 5 minutes et l'aide F1 partout. L'IA est optionnelle : tout le reste marche sans.</p></details>
- <details><summary>Il me faut l'IA pour utiliser le reste ?</summary><p>Non. Ollama est optionnel ; tous les autres outils fonctionnent sans.</p></details>
- <details><summary>Les jeux et logiciels de Rétro, c'est légal ?</summary><p>Oui : uniquement des logiciels libres, du code publié par Microsoft sous licence MIT (GW-BASIC) et des jeux gratuits/shareware autorisés. Aucun ROM commercial n'est inclus ; tu fournis les tiens si tu en possèdes.</p></details>
- <details><summary>Je fais comment pour sauvegarder ?</summary><p>Ouvre <b>Coffre Padawan</b> (icône Padawan → Coffre) → « Exporter » : tout tient dans un seul .zip daté, que tu copies où tu veux. Pour revenir en arrière ou changer de PC : « Restaurer ». Grimoire, Archiveur et Arsenal gardent en plus leurs propres sauvegardes automatiques.</p></details>
- <details><summary>Mon journal de bord est-il vraiment privé ?</summary><p>Oui : il reste sur ton PC, rien n'est envoyé nulle part. Tu peux ajouter un petit code à l'ouverture, et en mode avancé <b>sceller</b> une entrée (elle est chiffrée avec ta phrase secrète). Quand tu partages, seule l'entrée ou le passage choisi part ; les entrées scellées ne sont jamais partagées ni affichées par la recherche.</p></details>
-<details><summary>Comment retrouver quelque chose quand je ne sais plus dans quel outil c'est ?</summary><p><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> : Recherche Padawan cherche partout en même temps (Grimoire, archives, Arsenal, tes dossiers).</p></details>
- <details><summary>Je peux partager mes outils ou mes règles avec un collègue ?</summary><p>Oui, avec un paquet .json : Arsenal → Exporter → Sélection en JSON, ou Facteur → Fichier → Exporter les règles. Ton collègue l'importe ; rien ne s'exécute à l'import, et les règles arrivent désactivées.</p></details>
- <details><summary>Un problème ?</summary><p>Ouvre le Tableau de bord → « Rapport de problème », et envoie le zip (les secrets y sont masqués). Chaque programme a aussi son aide <kbd>F1</kbd>.</p></details>
-</section>
-
-<section id="telecharger">
- <h2><small>Téléchargement</small>Prends-la maintenant</h2>
- <div class="grid">
-  <div class="mini" style="border-color:var(--teal)"><span class="ico">⬇️</span><h3>Padawan-Setup.exe <span class="pill">recommandé</span></h3><p>Installateur Windows, par utilisateur, sans droits admin.<br>4,43 Mo (4 647 305 octets) · version 1.12.0 du 18 déc. 2026</p><p style="margin-top:12px"><a class="btn main" href="https://github.com/marcsevigny1971/padawan-suite/releases/latest/download/Padawan-Setup.exe" download>Télécharger l'installateur</a></p><p style="font-size:.75rem;word-break:break-all;margin-top:10px">SHA256 : 76017120AE779D69348524AD5ECFA1F1C0DB68DFDBD888892CDA38C643B1D96B</p></div>
-  <div class="mini"><span class="ico">🗜️</span><h3>Padawan-Projet.zip <span class="pill">secours</span></h3><p>Même contenu : « Extraire tout » puis <code>INSTALLER.bat</code>.<br>2,50 Mo (2 620 755 octets) · version 1.12.0 du 18 déc. 2026</p><p style="margin-top:12px"><a class="btn" href="https://github.com/marcsevigny1971/padawan-suite/releases/latest/download/Padawan-Projet.zip" download>Télécharger le ZIP</a></p><p style="font-size:.75rem;word-break:break-all;margin-top:10px">SHA256 : BC08D42E0E031D0491BC03BA30F4ED35CFA0CFB9C3AC1C756176979135823193</p></div>
-  <div class="mini"><span class="ico">🌐</span><h3>Le site</h3><p>Tout le reste des projets est sur <a href="https://marcsevigny.ca/">marcsevigny.ca</a>. La suite Padawan se trouve <b>tout en bas de la page, dans la section Padawan</b>.</p><p style="margin-top:12px"><a class="btn" href="https://marcsevigny.ca/">Visiter marcsevigny.ca</a></p></div>
- </div>
- <p class="sub" style="margin-top:14px">Les mêmes fichiers sont aussi offerts sur <a href="https://marcsevigny.ca/FTP_HOME/SECTION%20PYTHON/Projet%20Padawan/PRESENTATION-PADAWAN.html">marcsevigny.ca</a>.<!--mirror--></p>
- <p class="sub" style="margin-top:6px">Vérifier l'empreinte (facultatif) : dans PowerShell, <code>Get-FileHash .\Padawan-Setup.exe</code> doit afficher le même SHA256.</p>
-</section>
-
-<section id="ressources">
- <h2><small>Ressources</small>📚 La Padawan Suite sur GitHub</h2>
- <p class="sub">Le projet a aussi sa page publique sur GitHub : le code, les nouvelles versions et une boîte à suggestions. Pas besoin de compte pour télécharger.</p>
- <div class="grid">
-  <div class="mini" style="border-color:var(--teal)"><span class="ico">🏠</span><h3>Page du projet</h3><p>Le code source, le guide et l'historique des changements.</p><p style="margin-top:12px"><a class="btn main" href="https://github.com/marcsevigny1971/padawan-suite">Ouvrir sur GitHub</a></p></div>
-  <div class="mini"><span class="ico">⬆️</span><h3>Mises à jour</h3><p>La dernière version de l'installateur est toujours ici. Réinstaller par-dessus garde tes données.</p><p style="margin-top:12px"><a class="btn" href="https://github.com/marcsevigny1971/padawan-suite/releases/latest">Voir les versions</a></p></div>
-  <div class="mini"><span class="ico">💡</span><h3>Idées et petits soucis</h3><p>Une idée, une question, quelque chose qui accroche ? Écris-le simplement, en français (compte GitHub gratuit requis pour écrire).</p><p style="margin-top:12px"><a class="btn" href="https://github.com/marcsevigny1971/padawan-suite/issues">Suggestions</a></p></div>
- </div>
-</section>
-</main>
-<footer><a href="https://marcsevigny.ca/">marcsevigny.ca</a> (section Padawan, tout en bas) · <a href="https://github.com/marcsevigny1971/padawan-suite">GitHub</a> · Padawan Suite · version 1.12.0 (2026.12.18) · conçue par Marc Sevigny, au Québec · Que la Force soit avec ton PC ✨</footer>
+<footer><div class="wrap">
+ <p><b>Padawan Suite</b> · version <span>1.12.0</span> (2026.12.18) · conçue par Marc Sevigny, au Québec</p>
+ <p><a href="https://marcsevigny.ca/">marcsevigny.ca</a> · <a href="https://marcsevigny.ca/padawan/">Page sur marcsevigny.ca</a> · <a href="https://github.com/marcsevigny1971/padawan-suite">Code source sur GitHub</a> · <a href="https://github.com/marcsevigny1971/padawan-suite/blob/main/CHANGELOG.md">Historique des versions</a></p>
+</div></footer>
 </body>
 </html>
