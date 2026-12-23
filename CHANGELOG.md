@@ -1,5 +1,17 @@
 # Journal des versions — Padawan Suite
 
+## v1.13.0 — 2026.12.22 — 🧑‍🚀 L'Apprenti 2.0 et Grimoire : traduction locale
+- **L'Apprenti 2.0**, « one with everything » : Facteur et L'Apprenti sont réunis dans une seule fenêtre, avec 5 espaces : 🏠 Accueil, 🤖 Mes routines, ⚡ Automates & Déclencheurs, 🧠 Assistant IA local et ⚙️ Mode Avancé.
+- **Mes routines** : créer une routine, la montrer à l'écran (« Montre-moi ») ou la demander à l'IA locale (Ollama). Rien ne s'exécute sans ton approbation ; le bouton STOP (Ctrl+Alt+Échap) arrête tout. Les champs de mot de passe, les banques et les pages de connexion sont toujours ignorés.
+- **Automates & Déclencheurs** : les règles de Facteur et les déclencheurs (heure, fichier, cartes Arduino / ESP) sont réunis, avec un interrupteur pour chacun. L'assistant « Nouvel automate » crée toujours un automate éteint. La veille automatique reste en pause tant que tu ne l'actives pas.
+- **Mode Avancé** : contrôle du moteur d'arrière-plan, diagnostic (Ollama, MQTT, sécurité), journaux et accès à l'ancienne fenêtre de Facteur (onglet « Mes cartes »).
+- Un ancien raccourci de Facteur ouvre maintenant L'Apprenti 2.0.
+- **Grimoire** : bouton « 🌍 Traduire » qui affiche une fiche dans la langue de ton choix, hors ligne, avec l'IA locale Ollama. La traduction est gardée, l'original n'est jamais modifié, et « Voir l'original » revient en arrière. La traduction peut contenir des erreurs : vérifie avec l'original, surtout pour les noms et les chiffres.
+- **Menu de l'icône Padawan épuré** : une seule entrée « L'Apprenti (routines et automates) » et la bascule « L'Apprenti : actif / passif ». Rétro, Arsenal, Messager, Coffre, Gestionnaire de fichiers et Chantier sont rangés dans « Autres outils ».
+- Tableau de bord et Premiers pas mis à jour pour L'Apprenti 2.0.
+- La Régie 2.1 (studio vidéo) est inchangée.
+- L'Apprenti 2.0, Tableau de bord 1.13.0 (suite 1.13.0, 2026.12.22).
+
 ## v1.12.0 — 2026.12.18 — 🎬 La Régie 2.1 : studio de création complet
 - La Régie passe en **version 2.1** : un studio de création vidéo complet, gratuit, en français et 100 % local.
 - Affichage net à 150 % (DPI), fenêtre ouverte maximisée, libellés raccourcis pour éviter les textes coupés.

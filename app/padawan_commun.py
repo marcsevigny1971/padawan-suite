@@ -277,6 +277,7 @@ PROGRAMMES = {  # cle : (fichier, nom)
     "journal": ("journal_bord.py", "Journal de bord"),
     "arsenal": ("arsenal1.py", "Arsenal"),
     "facteur": ("facteur1.py", "Facteur"),
+    "apprenti": ("facteur_apprenti.py", "L'Apprenti"),
     "gestionnaire": ("gestionnaire_fichiers5.py", "Gestionnaire de fichiers"),
     "messager": ("messager2.py", "Messager"),
     "chantier": ("chantier1.py", "Chantier"),

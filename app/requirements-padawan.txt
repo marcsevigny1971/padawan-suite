@@ -26,3 +26,5 @@ soundcard>=0.4.3   # CaptureScreen : son de l'ordinateur (WASAPI) + micro
 # Facteur - Mes cartes (Arduino/ESP) : paho-mqtt (carte Wi-Fi), pyserial (carte USB). Facultatifs : Facteur marche sans.
 paho-mqtt>=2.0
 pyserial>=3.5
+# L'Apprenti (facteur_apprenti.py) : uiautomation (Apache-2.0, installe comtypes MIT). Facultatif : Facteur marche sans.
+uiautomation>=2.0; sys_platform == 'win32'

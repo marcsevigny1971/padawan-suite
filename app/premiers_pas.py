@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Premiers pas 1.0 - Projet Padawan
+Premiers pas 1.1 - Projet Padawan (guide a jour pour la suite 1.13.0)
 Guide « Premiers pas en 5 minutes » : la suite en 7 etapes et 6 scenarios concrets, chacun avec
 un bouton qui ouvre le bon outil. S'affiche au premier lancement (case « Ne plus afficher au demarrage »),
 toujours accessible depuis l'icone Padawan > Premiers pas.
@@ -10,7 +10,7 @@ import os, sys
 import padawan_commun as pc
 
 APP = "Premiers pas - Padawan"
-VERSION = "1.0"
+VERSION = "1.1"
 SETTINGS = "premiers_pas.json"
 
 ETAPES = [
@@ -27,7 +27,9 @@ ETAPES = [
     ("6", "Ton journal de bord", "Le journal du capitaine : tes pens\u00e9es, m\u00e9mos vocaux, photos et liens "
      "rendus permanents. Priv\u00e9 par d\u00e9faut, facile \u00e0 partager quand tu veux. Ctrl+Alt+J pour \u00e9crire, "
      "Ctrl+Alt+K pour y coller ce que tu viens de copier.", "journal"),
-    ("7", "Dormir tranquille", "Coffre Padawan met toutes tes donn\u00e9es dans un seul .zip dat\u00e9, "
+    ("7", "Créer une vidéo", "La Régie 2.1, le studio vidéo : monte tes clips ou fais un diaporama, "
+     "ajoute des titres, des bulles et une voix écrite française, puis exporte ta vidéo. Tout reste sur ton PC.", "regie"),
+    ("8", "Dormir tranquille", "Coffre Padawan met toutes tes donn\u00e9es dans un seul .zip dat\u00e9, "
      "et sait les remettre en place sur un autre PC.", "coffre"),
 ]
 
@@ -44,11 +46,13 @@ SCENARIOS = [
       "Ajoute des \u00e9tiquettes pour relier les fiches entre sujets."],
      [("Ouvrir Grimoire", "grimoire")]),
     ("\U0001f4ec Ranger T\u00e9l\u00e9chargements tout seul",
-     ["Ouvre Facteur : le bouton \u00ab Ma premi\u00e8re r\u00e8gle \u00bb te guide en 3 \u00e9tapes (quel dossier, quels fichiers, quoi en faire).",
+     ["Ouvre L'Apprenti 2.0 (page \u00ab \u26a1 Automates & D\u00e9clencheurs \u00bb) : le bouton \u00ab Ma premi\u00e8re r\u00e8gle \u00bb te guide en 3 \u00e9tapes (quel dossier, quels fichiers, quoi en faire).",
       "Un aper\u00e7u te montre ce qui serait fait, sans rien toucher.",
       "Clique \u00ab Cr\u00e9er et activer \u00bb : Facteur range les nouveaux fichiers tout seul.",
-      "Envie d'id\u00e9es ? R\u00e8gles > Biblioth\u00e8que de mod\u00e8les."],
-     [("Ouvrir Facteur", "facteur")]),
+      "Envie d'id\u00e9es ? R\u00e8gles > Biblioth\u00e8que de mod\u00e8les.",
+      "L'ancienne fen\u00eatre de Facteur (Mode Avanc\u00e9) a aussi l'onglet \u00ab Mes cartes \u00bb : branche une carte Arduino ou ESP en USB, ou relie-la en Wi-Fi, "
+      "puis suis l'assistant d\u00e9butant en 5 \u00e9tapes. \u00ab Tester ma carte \u00bb v\u00e9rifie qu'elle r\u00e9pond, et des programmes de base (croquis) sont inclus."],
+     [("Ouvrir L'Apprenti 2.0", "apprenti")]),
     ("\U0001f9f0 Installer ta bo\u00eete \u00e0 outils",
      ["Ouvre Arsenal et tape ce que tu cherches (\u00ab r\u00e9seau \u00bb, \u00ab disque \u00bb, \u00ab capture \u00bb\u2026).",
       "\u00c9toile tes favoris, ils restent en haut.",
@@ -72,6 +76,18 @@ SCENARIOS = [
       "Pour partager : s\u00e9lectionne un passage > \u00ab Copier ce passage \u00bb, ou Partager > Page web / PDF. "
       "Seul ce que tu choisis part, jamais le reste du journal."],
      [("Ouvrir le Journal", "journal")]),
+    ("\U0001f3ac Monter ou cr\u00e9er une vid\u00e9o avec La R\u00e9gie 2.1",
+     ["Ouvre La R\u00e9gie 2.1 (ic\u00f4ne Padawan > \u00ab La R\u00e9gie 2.1 (studio vid\u00e9o) \u00bb), ou depuis l'Archiveur ou le Grimoire.",
+      "Ajoute tes clips, ou fais un diaporama avec le \u00ab Diaporama express \u00bb.",
+      "Ajoute des titres, une bulle, un bandeau pr\u00e9sentateur ou un carton chapitre, puis d\u00e9place-les et redimensionne-les \u00e0 la souris.",
+      "Pour une narration, \u00e9cris ton texte : la voix fran\u00e7aise est cr\u00e9\u00e9e sur ton PC, sans Internet.",
+      "Exporte en MP4, et cr\u00e9e une vignette 1280x720 si tu veux."],
+     [("Ouvrir La R\u00e9gie 2.1", "regie")]),
+    ("\U0001f4ac Jaser avec Messager",
+     ["Ouvre Messager : une petite messagerie conviviale, fa\u00e7on MSN.",
+      "Choisis un pseudo (sans mot de passe), puis \u00e9cris dans le salon ou en priv\u00e9 \u00e0 une personne en ligne.",
+      "Tu peux envoyer des images, des fichiers, des liens et des messages vocaux, et r\u00e9agir avec des emojis."],
+     [("Ouvrir Messager", "messager")]),
     ("\U0001f5c4 Changer de PC sans rien perdre",
      ["Ouvre Coffre Padawan > \u00ab Exporter \u00bb : un seul .zip dat\u00e9 (Grimoire, archives, Arsenal, r\u00e9glages).",
       "Sur l'autre PC : installe Padawan, ouvre Coffre > \u00ab Restaurer \u00bb et choisis le .zip.",
@@ -107,7 +123,7 @@ def run_splash(seconds=4.5):
     sub = cv.create_text(cx, 228, text="", fill=C["DIM"], font=("Segoe UI", 10))
     cv.create_text(cx, 280, text="clic pour passer", fill="#4a5b7a", font=("Segoe UI", 8))
     msgs = ["Padawan \u00b7 ton assistant IA local", "Grimoire \u00b7 tes notes et recherches", "Archiveur \u00b7 tes vid\u00e9os et pages web",
-            "Facteur \u00b7 range tes fichiers tout seul", "Journal de bord \u00b7 ton r\u00e9cit de capitaine", "Arsenal \u00b7 ta bo\u00eete \u00e0 outils", "CaptureScreen \u00b7 enregistre ton \u00e9cran pour enseigner", "Recherche \u00b7 Ctrl+Alt+R partout",
+            "L'Apprenti 2.0 \u00b7 routines, IA locale et automates : range tes fichiers et pilote tes cartes Arduino / ESP", "La R\u00e9gie 2.1 \u00b7 ton studio vid\u00e9o", "Journal de bord \u00b7 ton r\u00e9cit de capitaine", "Arsenal \u00b7 ta bo\u00eete \u00e0 outils", "CaptureScreen \u00b7 enregistre ton \u00e9cran pour enseigner", "Messager \u00b7 jase avec tes amis", "Recherche \u00b7 Ctrl+Alt+R partout",
             "Tout reste sur ton PC. On y va !"]
     t0 = _t.time()
     done = [False]
@@ -174,7 +190,7 @@ def run_gui():
     top = tk.Frame(root, bg=C["PANEL"]); top.pack(fill="x")
     tk.Label(top, text="\u2728 Bienvenue dans la Padawan Suite", bg=C["PANEL"], fg=C["ACC"],
              font=("Segoe UI", 18, "bold")).pack(anchor="w", padx=18, pady=(12, 0))
-    tk.Label(top, text="Premiers pas en 5 minutes \u2014 clique les boutons, tout s'ouvre au bon endroit.",
+    tk.Label(top, text="Premiers pas en 5 minutes \u2014 Padawan Suite 1.13.0 \u2014 clique les boutons, tout s'ouvre au bon endroit.",
              bg=C["PANEL"], fg=C["DIM"], font=("Segoe UI", 11)).pack(anchor="w", padx=18, pady=(0, 12))
 
     outer = tk.Frame(root, bg=C["BG"]); outer.pack(fill="both", expand=True)
@@ -194,7 +210,7 @@ def run_gui():
                       relief="flat", font=("Segoe UI", 10, "bold"), padx=10, pady=4, cursor="hand2")
         return b
 
-    tk.Label(body, text="Les 7 \u00e9tapes", bg=C["BG"], fg=C["ACC2"], font=("Segoe UI", 14, "bold")).pack(anchor="w", padx=18, pady=(14, 4))
+    tk.Label(body, text="Les 8 \u00e9tapes", bg=C["BG"], fg=C["ACC2"], font=("Segoe UI", 14, "bold")).pack(anchor="w", padx=18, pady=(14, 4))
     grid = tk.Frame(body, bg=C["BG"]); grid.pack(fill="x", padx=12)
     for i, (num, titre, texte, key) in enumerate(ETAPES):
         card = tk.Frame(grid, bg=C["CARD"], padx=12, pady=10)

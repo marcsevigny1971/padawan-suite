@@ -1,12 +1,14 @@
-PADAWAN SUITE - PREMIERS PAS EN 5 MINUTES
-=========================================
+PADAWAN SUITE 1.13.0 - PREMIERS PAS EN 5 MINUTES
+================================================
 
 Le guide s'ouvre tout seul au premier demarrage (case "Ne plus afficher" en bas).
 Pour le revoir : clic droit sur l'icone Padawan (pres de l'horloge) > "Premiers pas".
 
-LES 7 ETAPES
+LES 8 ETAPES
 ------------
 1. L'icone Padawan : clic droit = tous les outils de la suite. Une seule icone.
+   Les outils vedettes sont en haut ; Retro, Arsenal, Messager, Coffre,
+   Gestionnaire de fichiers et Chantier sont dans le sous-menu "Autres outils".
 2. Tableau de bord : ce qui tourne, tes serveurs, mises a jour, "Rapport de probleme".
 3. Recherche Padawan (Ctrl+Alt+R) : UNE recherche dans Grimoire + archives video
    + Arsenal + tes dossiers. Double-clic = ouvre au bon endroit.
@@ -14,7 +16,9 @@ LES 7 ETAPES
 5. Arsenal : des centaines d'outils Windows et tes favoris, en un clic.
 6. Journal de bord (Ctrl+Alt+J) : ton journal de capitaine prive (texte, memos vocaux,
    images, liens rendus permanents). Ctrl+Alt+K colle le presse-papiers dans l'entree du jour.
-7. Coffre Padawan : toutes tes donnees dans un seul .zip date, et restauration.
+7. La Regie 2.1 (studio video) : monte tes clips ou fais un diaporama, ajoute des titres,
+   des bulles et une voix ecrite francaise, puis exporte ta video. Tout reste sur ton PC.
+8. Coffre Padawan : toutes tes donnees dans un seul .zip date, et restauration.
 
 SCENARIOS CONCRETS
 ------------------
@@ -28,10 +32,13 @@ B) Monter un dossier de recherche
    Grimoire > nouveau sujet > glisse liens, PDF, images, notes, memos vocaux.
    Tout est cherchable, meme le texte des PDF. Etiquettes pour relier les sujets.
 
-C) Ranger Telechargements tout seul
-   Facteur > "Ma premiere regle" : 3 etapes simples (quel dossier, quels
+C) Ranger Telechargements tout seul, et piloter une carte Arduino / ESP
+   L'Apprenti 2.0 (page "Automates & Declencheurs") > "Ma premiere regle" : 3 etapes simples (quel dossier, quels
    fichiers, quoi en faire) et un apercu avant d'activer. C'est tout.
    Plus d'idees : Regles > Bibliotheque de modeles.
+   Facteur v2 a aussi l'onglet "Mes cartes" : branche une carte Arduino ou ESP
+   en USB, ou relie-la en Wi-Fi, puis suis l'assistant debutant en 5 etapes.
+   "Tester ma carte" verifie qu'elle repond ; des programmes de base (croquis) sont inclus.
 
 D) Installer ta boite a outils
    Arsenal : tape "reseau", "disque", "capture"... Etoile tes favoris.
@@ -42,7 +49,31 @@ E) Poser une question a l'IA sans internet
    Padawan IA (Ollama local). Dans Recherche Padawan, "Demander a Padawan" resume
    ce qui a ete trouve dans tes donnees (si Ollama n'est pas la, la recherche marche quand meme).
 
-F) Changer de PC sans rien perdre
+F) Enregistrer ton ecran pour enseigner
+   CaptureScreen > Ecran complet, une Fenetre, une Zone ou le Son seulement,
+   puis le gros bouton d'enregistrement (ou Ctrl+Maj+R).
+
+G) Tenir ton journal de bord
+   Ctrl+Alt+J ouvre une nouvelle entree. Ctrl+Alt+K y colle ce que tu viens de copier.
+
+H) Monter ou creer une video avec La Regie 2.1
+   1. Ouvre La Regie 2.1 (icone Padawan > "La Regie 2.1 (studio video)"),
+      ou depuis l'Archiveur ou le Grimoire.
+   2. Ajoute tes clips, ou fais un diaporama avec le "Diaporama express".
+   3. Ajoute des titres, une bulle, un bandeau presentateur ou un carton chapitre,
+      puis deplace-les et redimensionne-les a la souris.
+   4. Pour une narration, ecris ton texte : la voix francaise est creee sur ton PC,
+      sans Internet.
+   5. Exporte en MP4, et cree une vignette 1280x720 si tu veux.
+
+I) Jaser avec Messager
+   Messager est une petite messagerie conviviale, facon MSN
+   (icone Padawan > "Autres outils" > Messager).
+   Choisis un pseudo (sans mot de passe), puis ecris dans le salon
+   ou en prive a une personne en ligne. Images, fichiers, liens,
+   messages vocaux et reactions sont possibles.
+
+J) Changer de PC sans rien perdre
    Coffre Padawan > Exporter (videos en option, c'est lourd).
    Sur l'autre PC : installe Padawan, Coffre > Restaurer.
    Avant d'ecraser, Coffre copie ce qui etait la dans %APPDATA%\Padawan\coffre_securite.

@@ -2186,3 +2186,14 @@ def selftest(host: str = "", port: int = PORT_DEFAUT, serial_url: str = "") -> i
         hubu.stop_all()
     print("SELFTEST " + ("OK" if not errs else f"ÉCHECS : {len(errs)}"))
     return 0 if not errs else 1
+
+
+if __name__ == "__main__":
+    # v2.0 : lancé directement (vieux raccourci), ce module ouvre L'Apprenti 2.0 sur l'onglet Automates.
+    import subprocess as _sp
+    _here = os.path.dirname(os.path.abspath(__file__))
+    _pyw = os.path.join(os.path.dirname(sys.executable), "pythonw.exe")
+    if not os.path.isfile(_pyw):
+        _pyw = sys.executable
+    _sp.Popen([_pyw, os.path.join(_here, "facteur_apprenti.py"), "--onglet", "automates"], cwd=_here,
+              creationflags=getattr(_sp, "CREATE_NO_WINDOW", 0) if sys.platform.startswith("win") else 0)

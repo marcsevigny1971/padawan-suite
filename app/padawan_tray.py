@@ -1016,6 +1016,7 @@ def setup_tray(
                                        app_name=app_name, parent=app, log_fn=log)
                 app.after0(_go)
             return _h
+        on_apprenti = _suite_app("facteur_apprenti.py", "L'Apprenti")
         on_chantier = _suite_app("chantier1.py", "Chantier")
         on_retro = _suite_app("retro1.py", "R\u00e9tro")
         on_tableau = _suite_app("tableau_bord.py", "Tableau de bord")
@@ -1058,38 +1059,41 @@ def setup_tray(
 
         _install_pastille_patch(log)
         _fac_item = TrayMenuItem(
-            lambda item: "Facteur : actif (clic = passif)" if is_facteur_running()
-            else "Facteur : passif (clic = actif)",
+            lambda item: "L'Apprenti : actif (clic = passif)" if is_facteur_running()
+            else "L'Apprenti : passif (clic = actif)",
             on_toggle_facteur_startup)
         try:
             object.__setattr__(_fac_item, "_pastille", lambda: "vert" if is_facteur_running() else "jaune")
         except Exception as e:
             log(f"pastille attr: {e}")
 
+        autres_menu = pystray.Menu(
+            TrayMenuItem("R\u00e9tro (C64 / DOS / Win98)\u2026", on_retro),
+            TrayMenuItem("Arsenal\u2026", on_arsenal),
+            TrayMenuItem("Messager\u2026", on_messager),
+            TrayMenuItem("\U0001f5c4 Coffre Padawan (sauvegarde)\u2026", on_coffre),
+            TrayMenuItem("Gestionnaire de fichiers\u2026", on_file_manager),
+            TrayMenuItem("Chantier (serveurs)\u2026", on_chantier),
+        )
         menu = pystray.Menu(
             TrayMenuItem("Padawan — Ouvrir / Afficher", on_show),
             TrayMenuItem("Padawan — Masquer", on_hide),
             pystray.Menu.SEPARATOR,
             TrayMenuItem("\U0001f9ed Tableau de bord de la suite\u2026", on_tableau),
             pystray.Menu.SEPARATOR,
+            TrayMenuItem("\U0001f3ac La Régie 2.1 (studio vidéo)\u2026", on_regie),
+            TrayMenuItem("\U0001f916 L'Apprenti (routines et automates)…", on_apprenti),
+            _fac_item,
+            TrayMenuItem("Archiveur…", on_archiveur),
+            TrayMenuItem("Grimoire…", on_grimoire),
             TrayMenuItem("\U0001f4d3 Journal de bord (Ctrl+Alt+J)\u2026", on_journal),
             TrayMenuItem("\U0001f4cb Coller dans le journal (Ctrl+Alt+K)", on_journal_coller),
-            TrayMenuItem("Archiveur…", on_archiveur),
             TrayMenuItem("\U0001f3a5 CaptureScreen (enregistrer l'écran)\u2026", on_capture),
-            TrayMenuItem("\U0001f3ac La Régie (studio de montage)\u2026", on_regie),
-            TrayMenuItem("Grimoire…", on_grimoire),
-            TrayMenuItem("Messager…", on_messager),
-            TrayMenuItem("Arsenal…", on_arsenal),
             TrayMenuItem("\U0001f50e Recherche Padawan (Ctrl+Alt+R)\u2026", on_recherche),
-            TrayMenuItem("R\u00e9tro (C64 / DOS / Win98)\u2026", on_retro),
-            TrayMenuItem("Facteur…", on_facteur),
-            _fac_item,
-            TrayMenuItem("\U0001f5c4 Coffre Padawan (sauvegarde)\u2026", on_coffre),
-            TrayMenuItem("Gestionnaire de fichiers…", on_file_manager),
+            pystray.Menu.SEPARATOR,
+            TrayMenuItem("\U0001f9f0 Autres outils", autres_menu),
+            pystray.Menu.SEPARATOR,
             TrayMenuItem("\U0001f680 Premiers pas (guide 5 min)\u2026", on_premiers),
-            pystray.Menu.SEPARATOR,
-            TrayMenuItem("Chantier (serveurs)\u2026", on_chantier),
-            pystray.Menu.SEPARATOR,
             TrayMenuItem("\U0001f4da Ressources / GitHub", ressources_menu),
             pystray.Menu.SEPARATOR,
             TrayMenuItem("Démarrer avec Windows", on_toggle_startup, checked=startup_checked),

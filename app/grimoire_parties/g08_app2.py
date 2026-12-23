@@ -1170,7 +1170,7 @@ class _GrimoireAppPartie2:
             breg = mk_button(
                 barp, "🎬  Ouvrir dans La Régie",
                 lambda i=it["id"]: self.open_in_regie(i), "ghost",
-                tip="Ouvre ce fichier dans La Régie, le studio de montage de la suite (local, gratuit).")
+                tip="Ouvre ce fichier dans La Régie 2.1, le studio vidéo de la suite (local, gratuit).")
             breg.configure(padx=14, pady=12)
             breg.pack(side="left", padx=(8, 0))
         # boutons

@@ -559,16 +559,17 @@ IGNORE_EXT = (".crdownload", ".part", ".tmp", ".partial", ".!ut", ".download", "
 
 ACTION_TYPES = ["deplacer", "copier", "renommer", "grimoire", "archiveur", "executer",
                 "decompresser", "supprimer", "notifier",
-                "wifi_envoyer", "usb_envoyer", "journal", "fichier_ligne"]
+                "wifi_envoyer", "usb_envoyer", "journal", "fichier_ligne", "routine"]
 ACTION_LABELS = {
     "deplacer": "Déplacer vers…", "copier": "Copier (double) vers…", "renommer": "Renommer (modèle)",
     "grimoire": "Envoyer au Grimoire", "archiveur": "Envoyer à l'Archiveur", "executer": "Exécuter une commande",
     "decompresser": "Décompresser (zip)", "supprimer": "Supprimer (corbeille)", "notifier": "Notifier",
     "wifi_envoyer": "📶 Envoyer un message à ma carte Wi-Fi", "usb_envoyer": "🔌 Envoyer un message à ma carte USB",
     "journal": "📝 Écrire dans le journal", "fichier_ligne": "📄 Ajouter une ligne à un fichier (.csv)",
+    "routine": "🤖 Lancer une routine L'Apprenti (approuvée)",
 }
 # actions « signal » : n'ont pas besoin d'un fichier, ne rangent pas le fichier déclencheur
-SIGNAL_ACTIONS = ("notifier", "wifi_envoyer", "usb_envoyer", "journal", "fichier_ligne")
+SIGNAL_ACTIONS = ("notifier", "wifi_envoyer", "usb_envoyer", "journal", "fichier_ligne", "routine")
 # déclenchées par une carte, ces actions demandent toujours une confirmation à l'écran
 CARTE_CONFIRM = ("executer", "supprimer", "executer_programme")
 LIGNE_EXT_OK = (".csv", ".txt", ".log", ".md", ".tsv")
@@ -1409,6 +1410,32 @@ def apply_action(a: Dict[str, Any], path: str, cfg: Config, dry: bool = False,
         if dry:
             return f"[simulé] lancer_programme_autorise {alias}", None
         return launch_authorized(prog, low=cfg.data["limites"].get("priorite_basse", True)), None
+    if typ == "routine":
+        rid = str(a.get("routine_id") or "").strip()
+        extra = {k: v for k, v in a.items() if k not in ("type", "routine_id")}
+        try:
+            import facteur_apprenti_moteur as _am
+        except Exception as ex:
+            raise ActionError(f"L'Apprenti introuvable : {ex}")
+        ok_sig, err_sig = _am.validate_trigger_signal(rid, extra or None)
+        if not ok_sig:
+            raise ActionError(err_sig)
+        st = _am.RoutineStore()
+        rout = st.get(rid)
+        if not rout:
+            raise ActionError(f"routine L'Apprenti introuvable : {rid}")
+        if not _am.is_routine_approved(rout):
+            raise ActionError(f"routine « {rout.get('nom') or rid} » non approuvée (refusée par sécurité)")
+        if dry:
+            return f"[simulé] L'Apprenti ← routine approuvée « {rout.get('nom') or rid} » ({rid})", None
+        if _am.is_screen_locked():
+            raise ActionError("session Windows verrouillée : lancement de routine refusé")
+        scr = find_script("facteur_apprenti.py")
+        if not scr:
+            raise ActionError("facteur_apprenti.py introuvable")
+        src = str((ev or {}).get("carte") or (ev or {}).get("source") or "Facteur")
+        popen_detached([find_pythonw(), scr, "--trigger", rid, "--source", src], cwd=os.path.dirname(scr))
+        return f"L'Apprenti déclenché : « {rout.get('nom') or rid} » (compte à rebours annulable)", None
     raise ActionError(f"action inconnue : {typ}")
 
 
@@ -2124,7 +2151,32 @@ class Engine:
         except Exception:
             return ""
 
+    def _reload_config_if_changed(self) -> None:
+        """v2.0 (L'Apprenti 2.0) : si la configuration a été modifiée par une autre fenêtre
+        (interrupteurs de L'Apprenti 2.0), on la relit pour appliquer pause / règles sans redémarrer."""
+        try:
+            st = os.stat(Paths.config())
+            sig = (st.st_mtime_ns, st.st_size)
+        except OSError:
+            return
+        prev = getattr(self, "_cfg_file_sig", None)
+        if prev is None or prev == sig:
+            self._cfg_file_sig = sig
+            return
+        try:
+            with open(Paths.config(), "r", encoding="utf-8") as fh:
+                data = json.load(fh)
+            if not isinstance(data, dict) or "regles" not in data:
+                return
+            self._cfg_file_sig = sig
+            self.cfg.data = data
+            self.cfg._merge_defaults()
+            jlog("INFO", "config", "configuration modifiée ailleurs : relue")
+        except Exception:
+            pass  # fichier en cours d'écriture : on réessaiera au prochain tour
+
     def tick(self) -> None:
+        self._reload_config_if_changed()
         if self.auto is not None and time.time() >= self._auto_next:
             self._auto_next = time.time() + 3
             sig = self._auto_signature()   # règles ou réglages des cartes changés → on se reconnecte
@@ -3039,6 +3091,17 @@ class ActionEditor(tk.Frame):
                                                       else "Fichier traité : {nom_ext}"), "Message")
         elif t == "supprimer":
             mk_label(self.body, "Envoie le fichier à la corbeille Windows (récupérable).", "DIM", "GSM").pack(anchor="w")
+        elif t == "routine":
+            rids = []
+            try:
+                import facteur_apprenti_moteur as _am
+                rids = [r["id"] for r in _am.RoutineStore().routines if r.get("id")]
+            except Exception:
+                pass
+            self._combo("routine_id", a.get("routine_id") or (rids[0] if rids else ""),
+                        "Identifiant de la routine L'Apprenti (approuvée)", rids, readonly=False)
+            mk_label(self.body, "🔒 Seul l'identifiant d'une routine déjà approuvée est accepté (compte à rebours 5 s, jamais si écran verrouillé).",
+                     "WARN", "GSM").pack(anchor="w")
         if self.event_mode() and t in ("executer", "supprimer"):
             mk_label(self.body, "🔒 Déclenchée par une carte, cette action demandera toujours ta permission à l'écran.",
                      "WARN", "GSM").pack(anchor="w")
@@ -3481,6 +3544,7 @@ class FacteurApp(tk.Tk):
         r.add_command(label="Nouvelle règle…", command=self.new_rule)
         r.add_command(label="\u2728 Ma premi\u00e8re r\u00e8gle (assistant)\u2026", command=self.first_rule_wizard)
         r.add_command(label="Bibliothèque de modèles…", command=self.templates)
+        r.add_command(label="🤖 L'Apprenti (routines Windows)…", command=self.open_apprenti)
         if fa is not None:
             r.add_separator()
             r.add_command(label="🤖 Brancher ma carte Arduino / ESP (assistant)…", command=self.cards_wizard)
@@ -3498,6 +3562,7 @@ class FacteurApp(tk.Tk):
         t = self.tab_dash
         hb = tk.Frame(t, bg=C["BG"]); hb.pack(fill="x", padx=10, pady=(10, 0))
         mk_button(hb, "\u2728 Ma premi\u00e8re r\u00e8gle (assistant 3 \u00e9tapes)", self.first_rule_wizard, "accent").pack(side="left")
+        mk_button(hb, "🤖 L'Apprenti (routines Windows)", self.open_apprenti, "accent", tip="Ouvre l'assistant local de routines (Montre-moi, déclencheurs, IA locale)").pack(side="left", padx=(8, 0))
         mk_label(hb, "  Facteur range tes fichiers tout seul : choisis un dossier, un genre de fichiers, et quoi en faire.",
                  "DIM", "GSM").pack(side="left")
         cards = tk.Frame(t, bg=C["BG"]); cards.pack(fill="x", padx=10, pady=10)
@@ -4332,6 +4397,13 @@ class FacteurApp(tk.Tk):
                     break
         return out
 
+    def open_apprenti(self):
+        scr = find_script("facteur_apprenti.py")
+        if not scr:
+            messagebox.showwarning(APP_NAME, "facteur_apprenti.py introuvable à côté de Facteur.", parent=self)
+            return
+        popen_detached([find_pythonw(), scr], cwd=os.path.dirname(scr))
+
     def first_rule_wizard(self):
         folders = [f for f in self.cfg.folders() if f.get("chemin")]
         d = Modal(self, "Ma premi\u00e8re r\u00e8gle \u2014 3 petites \u00e9tapes", 760, 600)
@@ -4825,6 +4897,31 @@ def cli_check(_args) -> int:
     return 0
 
 
+def _redirect_to_apprenti(args) -> bool:
+    """Ouvre L'Apprenti 2.0 à la place de l'ancienne fenêtre de Facteur.
+    Si le moteur d'arrière-plan ne tourne pas, on le démarre masqué (--cache), comme le faisait l'ouverture de la fenêtre."""
+    script = os.path.join(BASE, "facteur_apprenti.py")
+    pyw = find_pythonw()
+    flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) if IS_WIN else 0
+    running = False
+    if IS_WIN:
+        try:
+            k32 = ctypes.windll.kernel32
+            h = k32.OpenMutexW(0x00100000, False, _MUTEX_NAME)
+            if h:
+                running = True
+                k32.CloseHandle(h)
+        except Exception:
+            running = False
+    if not running:
+        subprocess.Popen([pyw, os.path.abspath(__file__), "--cache"], cwd=BASE, creationflags=flags,
+                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    page = "automates" if getattr(args, "shot_tab", "") == "cartes" else "accueil"
+    subprocess.Popen([pyw, script, "--onglet", page], cwd=BASE, creationflags=flags,
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return True
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="Facteur - surveillant de dossiers (Projet Padawan)")
     ap.add_argument("--smoke", action="store_true", help="test automatique de l'interface puis sortie")
@@ -4865,6 +4962,17 @@ def main(argv: Optional[List[str]] = None) -> int:
     if tk is None:
         print("tkinter requis"); return 1
     special = args.smoke or bool(args.shot)
+    # v2.0 : un lancement « fenêtre » de l'ancien Facteur (vieux raccourci) ouvre L'Apprenti 2.0.
+    # Le mode arrière-plan (--cache, tray / démarrage Windows) et les tests restent inchangés.
+    # FACTEUR_ANCIENNE_FENETRE=1 (bouton « Ancienne fenêtre de Facteur » du Mode Avancé) garde l'ancienne fenêtre.
+    if (not special and not args.cache and not args.check
+            and os.environ.get("FACTEUR_ANCIENNE_FENETRE") != "1"
+            and os.path.isfile(os.path.join(BASE, "facteur_apprenti.py"))):
+        try:
+            if _redirect_to_apprenti(args):
+                return 0
+        except Exception:
+            jlog("ERREUR", "ui", "redirection vers L'Apprenti 2.0 : " + traceback.format_exc()[-400:])
     mutex = None
     if not special:
         ok, mutex = _single_instance()
