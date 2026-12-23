@@ -47,7 +47,7 @@ DEFAULTS: Dict[str, Any] = {
     "model": "sd_turbo",
     "style": "postapo",
     "size": "paysage",
-    "steps": 2,
+    "steps": 4,                   # v44 : 4 pas = plus de détails (SD-Turbo, quelques secondes)
     "seed": -1,
     "lock_seed": False,
     "enhance": True,                  # ✨ idée FR → prompt EN par le modèle Ollama courant
@@ -56,6 +56,8 @@ DEFAULTS: Dict[str, Any] = {
     "vram": "auto",                   # auto | toujours | jamais (libérer Ollama avant de générer)
     "game_timeout": 90,               # s — au-delà, le jeu garde l'image de la banque
     "game_enhance": True,
+    "start_timeout": 300,             # v44 : délai max de démarrage de ComfyUI (s) — PC 8 Go, démarrage à froid lent
+    "enhance_timeout": 180,           # v44 : délai max de la traduction FR → EN par Ollama (s)
     "history_max": 400,
 }
 
@@ -698,6 +700,8 @@ class Engine:
         self.started_s = 0.0
         self._log_pos = 0  # v43.0 : début du journal de CE démarrage (pour repérer un plantage)
         self.warm = False  # v43.0 : le modèle d'images est-il déjà chargé dans ComfyUI ?
+        self.starting = False  # v44 : démarrage en cours → l'arrêt auto au repos ne doit pas le tuer
+        self.start_cancelled = False
 
     # chemins
     @property
@@ -778,7 +782,24 @@ class Engine:
             return "démarré" + ("" if self.ours else " (lancé hors de Padawan)")
         return "arrêté"
 
-    def start(self, timeout: float = 180.0, cancel: Optional[threading.Event] = None) -> bool:
+    def log_tail(self, n: int = 3) -> str:
+        """v44 : dernières lignes utiles du journal ComfyUI de ce démarrage (pour un message clair)."""
+        try:
+            lp = os.path.join(self.workdir, "comfyui.log")
+            with open(lp, "rb") as f:
+                f.seek(max(0, int(getattr(self, "_log_pos", 0))))
+                tail = f.read()[-60000:].decode("utf-8", "replace")
+        except Exception:
+            return ""
+        lines = [re.sub(r"\x1b\[[0-9;]*m", "", x).strip() for x in tail.splitlines()]
+        lines = [x for x in lines if x and not x.startswith("=====")]
+        bad = [x for x in lines if re.search(r"error|exception|traceback|memory|failed|cuda", x, re.I)]
+        pick = (bad or lines)[-n:]
+        return " | ".join(pick)[:400]
+
+    def start(self, timeout: float = 0.0, cancel: Optional[threading.Event] = None,
+              on_status: Optional[Callable[[str], None]] = None) -> bool:
+        timeout = float(timeout or self.cfg.get("start_timeout") or 300.0)
         with self.lock:
             if self.alive():
                 return True
@@ -814,27 +835,58 @@ class Engine:
             self._logf.write(f"\n===== {time.strftime('%Y-%m-%d %H:%M:%S')} Padawan démarre ComfyUI =====\n")
             self._logf.flush()
             self.warm = False
+            self.starting = True
+            self.start_cancelled = False
+            self.last_use = time.time()  # v44 : un démarrage compte comme une utilisation (arrêt auto au repos)
             self.proc = subprocess.Popen(args, cwd=self.root, env=clean_env(), stdin=subprocess.DEVNULL,
                                          stdout=self._logf, stderr=subprocess.STDOUT, creationflags=flags)
             self.ours = True
-        while time.time() - t0 < timeout:
-            if cancel is not None and cancel.is_set():
-                self.stop()
-                raise EngineError("démarrage annulé")
-            if self.proc is not None and self.proc.poll() is not None:
-                raise EngineCrash(f"ComfyUI s'est arrêté au démarrage (code {self.proc.returncode}) — "
-                                  f"voir {os.path.join(self.workdir, 'comfyui.log')}")
-            if self.crashed_in_log():
-                self.kill_hard()
-                raise EngineCrash("ComfyUI a planté au démarrage (mémoire) — Padawan le relance")
-            if self.alive(timeout=1.0):
-                self.started_s = time.time() - t0
-                self.last_use = time.time()
-                self.log(f"studio: ComfyUI prêt en {self.started_s:.1f} s")
-                return True
-            time.sleep(0.5)
-        self.kill_hard()
-        raise EngineCrash("ComfyUI ne répond pas (délai dépassé au démarrage)")
+        last_say = -10.0
+        finished = False
+        try:
+            while time.time() - t0 < timeout:
+                if cancel is not None and cancel.is_set():
+                    self.stop()
+                    raise EngineError("démarrage annulé")
+                if self.proc is None or self.start_cancelled:
+                    # v44 : arrêté de l'extérieur pendant le démarrage (bouton Arrêter, etc.) → le dire tout de suite
+                    raise EngineCrash("ComfyUI a été arrêté pendant son démarrage")
+                if self.proc.poll() is not None:
+                    code = self.proc.returncode
+                    tail = self.log_tail()
+                    self.proc, self.ours = None, False
+                    raise EngineCrash(f"ComfyUI s'est arrêté au démarrage (code {code})" + (f" — {tail}" if tail else ""))
+                if self.crashed_in_log():
+                    tail = self.log_tail()
+                    self.kill_hard()
+                    raise EngineCrash("ComfyUI a planté au démarrage (mémoire)" + (f" — {tail}" if tail else "")
+                                      + " — Padawan le relance")
+                if self.alive(timeout=1.0):
+                    self.started_s = time.time() - t0
+                    self.last_use = time.time()
+                    self.log(f"studio: ComfyUI prêt en {self.started_s:.1f} s")
+                    finished = True
+                    return True
+                el = time.time() - t0
+                if on_status is not None and el - last_say >= 2.0:
+                    last_say = el
+                    try:
+                        on_status(f"🚀 Démarrage de ComfyUI… ({int(el)} s, jusqu'à {int(timeout)} s la première fois)")
+                    except Exception:
+                        pass
+                time.sleep(0.5)
+            tail = self.log_tail()
+            self.kill_hard()
+            raise EngineCrash(f"ComfyUI ne répond pas (délai de {int(timeout)} s dépassé au démarrage)"
+                              + (f" — dernière trace : {tail}" if tail else ""))
+        finally:
+            self.starting = False
+            if not finished and self.ours and self.proc is not None:
+                # v44 : échec du démarrage (annulé, arrêté, planté) → ne pas laisser un ComfyUI orphelin
+                try:
+                    self.stop()
+                except Exception:
+                    pass
 
     # v43.0 🩺 santé du moteur
     def crashed_in_log(self) -> bool:
@@ -937,6 +989,8 @@ class Engine:
     def stop(self) -> bool:
         """Arrête le moteur s'il a été lancé par Padawan (jamais un ComfyUI ouvert par l'utilisateur)."""
         with self.lock:
+            if self.starting:
+                self.start_cancelled = True
             p = self.proc
             if p is None or not self.ours:
                 return False
@@ -971,6 +1025,8 @@ class Engine:
 
     def idle_check(self) -> bool:
         m = float(self.cfg.get("idle_min") or 0)
+        if self.starting:  # v44 : ne jamais arrêter ComfyUI pendant qu'il démarre
+            return False
         if m > 0 and self.ours and self.proc is not None and time.time() - self.last_use > m * 60:
             return self.stop()
         return False
@@ -1132,11 +1188,20 @@ class Ollama:
     def enhance(self, model: str, idea: str, style_hint: str = "", timeout: float = 60.0,
                 keep_alive: Any = None, num_ctx: int = 0) -> str:
         """Idée en français → courte description visuelle en anglais pour le moteur d'images."""
-        sys_p = ("You write prompts for an image generator. Translate the user's idea (often in French) into ONE "
-                 "English description of what is visible: subject, setting, lighting, mood, composition. "
-                 "Comma-separated phrases, 15 to 45 words, no sentences about the image itself, no quotes, "
-                 "no brand names, no names of real people, no text or letters in the image. Do NOT name an art style, "
-                 "medium or camera (it is added separately). Output only the prompt.")
+        sys_p = ("You turn a user's image idea (often written in Quebec French, sometimes with typos) into an English "
+                 "prompt for an image generator.\n"
+                 "Rules:\n"
+                 "- Describe only what is VISIBLE in the picture: main subject, surroundings, lighting, weather, mood, "
+                 "small concrete details.\n"
+                 "- Keep the mood of the idea: 'hantée' means haunted, spooky, creepy; 'nuit' means night, etc.\n"
+                 "- If the user says 'plein de détails' or 'page couverture', do NOT write those words; instead list "
+                 "4 to 6 concrete visible details that fit the subject.\n"
+                 "- 20 to 50 words, comma-separated phrases, English only, no quotes, no text or letters in the image, "
+                 "no art style or camera.\n"
+                 "- Output only the prompt.\n"
+                 "Example:\nIdea: chalet abandonné en hiver plein de détails\nPrompt: an abandoned wooden chalet in "
+                 "deep snow, broken windows, icicles hanging from the sagging roof, smoke-less stone chimney, "
+                 "snow-covered pine trees, grey winter sky, lonely eerie atmosphere")
         user = f"Idea: {idea.strip()}" + (f"\nMood hint: {style_hint}" if style_hint else "")
         data = {"model": model, "system": sys_p, "prompt": user, "stream": False,
                 "options": {"temperature": 0.4, "num_predict": 110}}
@@ -1433,8 +1498,18 @@ class Studio:
             for attempt in (1, 2):  # v43.0 🩺 un plantage au démarrage : on relance une fois
                 try:
                     if not self.engine.alive():
+                        if attempt == 1 and (self.cfg.get("vram") or "auto") != "jamais":
+                            ram = self.ram_free_mb()
+                            if [n for n, v in self.ollama.loaded() if v > 0] and (ram < 0 or ram < 3500
+                                                                                  or self.cfg.get("vram") == "toujours"):
+                                # v44 : sur 8 Go de RAM, démarrer ComfyUI à côté du modèle de texte le ralentit beaucoup
+                                status("🧹 libère la mémoire avant de démarrer le moteur d'images…")
+                                t1 = time.time()
+                                info["unloaded"] = self.ollama.unload_all()
+                                info["unload_s"] = round(time.time() - t1, 2)
+                                self.log(f"studio: avant démarrage, RAM libre {ram} Mo → modèle de texte déchargé ({info['unloaded']})")
                         status("🚀 démarrage du moteur d'images…" if attempt == 1 else "🔁 relance du moteur d'images…")
-                        self.engine.start(cancel=cancel if start_cancel else None)  # v41.4 : une image périmée n'arrête pas le démarrage
+                        self.engine.start(cancel=cancel if start_cancel else None, on_status=status)  # v41.4 : une image périmée n'arrête pas le démarrage
                         info["start_s"] = round(self.engine.started_s, 1)
                     break
                 except EngineCrash as e:
@@ -2075,7 +2150,7 @@ if tk is not None:
             def work():
                 try:
                     self.ui(lambda: self._say("🚀 démarrage du moteur…", True))
-                    self.core.engine.start()
+                    self.core.engine.start(on_status=lambda m: self.ui(lambda: self._say(m, True)))
                     s = self.core.engine.started_s
                     self.ui(lambda: self._say(f"✔ moteur prêt ({s:.0f} s)"))
                 except Exception as ex:
@@ -2287,13 +2362,22 @@ if tk is not None:
                     elif enhance and model and ready:
                         self.ui(lambda: self._say(f"✨ {model} traduit ton idée…", True))
                         t = time.time()
+                        note = ""
                         try:
-                            subj = self.core.ollama.enhance(model, idea, "",
-                                                            num_ctx=self.core.num_ctx())
-                            prompt, how = full_prompt(subj, sid), "amélioré par " + model
+                            subj = self.core.ollama.enhance(model, idea, "", num_ctx=self.core.num_ctx(),
+                                                            timeout=float(self.cfg.get("enhance_timeout") or 180))
+                            if subj.strip():
+                                prompt, how = full_prompt(subj, sid), "amélioré par " + model
+                            else:
+                                note = "traduction vide"
                         except Exception as ex:
                             self.core.log(f"studio enhance: {ex}")
+                            note = "délai dépassé" if "timed out" in str(ex).lower() else str(ex)[:80]
                         tim["enhance_s"] = round(time.time() - t, 1)
+                        if note:
+                            how = "tel quel (traduction non réussie)"
+                            self.ui(lambda n=note: self._say(
+                                f"⚠ traduction en anglais non réussie ({n}) — ton idée est envoyée telle quelle", True))
                     if not prompt:
                         prompt = full_prompt(idea, sid)
                     self.ui(lambda: (self.prompt_txt.delete("1.0", "end"), self.prompt_txt.insert("1.0", prompt)))

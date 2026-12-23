@@ -1,5 +1,13 @@
 # Journal des versions — Padawan Suite
 
+## v1.13.1 — 2026.12.22 — 🎨 Studio d'images réparé
+- **Studio d'images (`Ctrl+G`)** : corrigé le message « ComfyUI ne répond pas : délai dépassé au démarrage ». L'arrêt automatique au repos (10 min) n'arrête plus ComfyUI pendant qu'il démarre.
+- Démarrage du moteur d'images : délai porté à 300 s, avec l'avancement affiché en direct. Un plantage de ComfyUI est détecté tout de suite, avec un extrait de son journal, et aucun ComfyUI orphelin n'est laissé derrière.
+- Si la mémoire est presque pleine (moins de 3,5 Go libres) et qu'Ollama occupe la mémoire, le modèle de texte est libéré avant de démarrer ComfyUI. L'option « jamais » est respectée.
+- Traduction de l'idée en anglais : délai porté de 60 s à 180 s, message clair si elle ne réussit pas (au lieu d'envoyer le texte français sans rien dire), et consigne améliorée pour que l'IA décrive la scène visible au lieu de recopier « plein de détails » ou « page couverture ».
+- Qualité par défaut : 4 pas au lieu de 2 (SD-Turbo), pour des images plus détaillées.
+- Tableau de bord 1.13.1 (suite 1.13.1, 2026.12.22).
+
 ## v1.13.0 — 2026.12.22 — 🧑‍🚀 L'Apprenti 2.0 et Grimoire : traduction locale
 - **L'Apprenti 2.0**, « one with everything » : Facteur et L'Apprenti sont réunis dans une seule fenêtre, avec 5 espaces : 🏠 Accueil, 🤖 Mes routines, ⚡ Automates & Déclencheurs, 🧠 Assistant IA local et ⚙️ Mode Avancé.
 - **Mes routines** : créer une routine, la montrer à l'écran (« Montre-moi ») ou la demander à l'IA locale (Ollama). Rien ne s'exécute sans ton approbation ; le bouton STOP (Ctrl+Alt+Échap) arrête tout. Les champs de mot de passe, les banques et les pages de connexion sont toujours ignorés.

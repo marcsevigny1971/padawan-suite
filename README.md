@@ -7,16 +7,16 @@
 Padawan Suite réunit derrière une seule icône, près de l'horloge, une IA qui tourne sur ton PC et peut faire des recherches sur Internet, **L'Apprenti 2.0** (routines, IA locale et automates), un studio vidéo, un archiveur, des carnets de notes et un journal privé, plus des outils pour Arduino / ESP.
 Aucun compte, aucun abonnement, aucun droit d'administrateur.
 
-**[⬇️ Télécharger Padawan-Setup.exe (v1.13.0)](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.13.0/Padawan-Setup.exe)** · [Version zip](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.13.0/Padawan-Projet.zip) · [Présentation en ligne](https://marcsevigny1971.github.io/padawan-suite/) · [Page sur marcsevigny.ca](https://marcsevigny.ca/padawan/)
+**[⬇️ Télécharger Padawan-Setup.exe (v1.13.1)](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.13.1/Padawan-Setup.exe)** · [Version zip](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.13.1/Padawan-Projet.zip) · [Présentation en ligne](https://marcsevigny1971.github.io/padawan-suite/) · [Page sur marcsevigny.ca](https://marcsevigny.ca/padawan/)
 
 </div>
 
 ## ⬇️ Télécharger et installer
 
-| Fichier (version 1.13.0) | Taille | SHA256 |
+| Fichier (version 1.13.1) | Taille | SHA256 |
 |---|---|---|
-| [`Padawan-Setup.exe`](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.13.0/Padawan-Setup.exe) | 4,52 MiB (4 739 859 octets) | `44094BB8E822B5F02B44AA20BF689FEB751C5C540C2CE6BE5C50BD8907C8CA48` |
-| [`Padawan-Projet.zip`](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.13.0/Padawan-Projet.zip) | 2,59 MiB (2 714 342 octets) | `0F2B847795FDB86EFA4C4C289A37531CA682B01E476C87E686A3E92820A18FEF` |
+| [`Padawan-Setup.exe`](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.13.1/Padawan-Setup.exe) | 4,52 MiB (4 741 586 octets) | `FAFF541BB7519A5BAC25E52D96EB2FBA13A96BE84C42FFEE23CD88FB9DEFA1E2` |
+| [`Padawan-Projet.zip`](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.13.1/Padawan-Projet.zip) | 2,59 MiB (2 716 074 octets) | `A73BAE67A86A880D53A5438E4A084A4332E59515BA53C0331E6B91BD2588B5BF` |
 
 1. Télécharge **`Padawan-Setup.exe`** et double-clique dessus.
 2. Si Windows affiche « Windows a protégé votre ordinateur », c'est normal : l'installateur n'est pas signé. Clique **« Informations complémentaires »**, puis **« Exécuter quand même »**. Pour vérifier le fichier, compare son empreinte avec `Get-FileHash .\Padawan-Setup.exe` dans PowerShell.
@@ -27,7 +27,17 @@ Aucun compte, aucun abonnement, aucun droit d'administrateur.
 - Windows 10 ou 11. L'IA locale (Ollama) est facultative : tous les autres outils fonctionnent sans elle.
 - Première fois ? Le guide **Premiers pas** s'ouvre tout seul et te montre la suite en 5 minutes.
 
-## 🆕 Nouveautés de la v1.13.0 (22 décembre 2026)
+## 🆕 Nouveautés de la v1.13.1 (22 décembre 2026)
+
+### 🎨 Studio d'images réparé
+- Le Studio d'images (`Ctrl+G`) ne plante plus au démarrage avec « ComfyUI ne répond pas : délai dépassé ». L'arrêt automatique au repos n'arrête plus le moteur d'images pendant qu'il démarre.
+- Le démarrage peut prendre jusqu'à 300 s la première fois, avec l'avancement affiché en direct. Si le moteur plante, le Studio le dit tout de suite.
+- Si la mémoire est presque pleine, le modèle de texte d'Ollama est libéré avant de démarrer le moteur d'images (sauf si l'option est réglée sur « jamais »).
+- La traduction de ton idée en anglais a plus de temps (180 s), un message clair s'affiche si elle ne réussit pas, et la description suit mieux la scène demandée.
+- Qualité par défaut : 4 pas au lieu de 2, pour des images plus détaillées.
+- Le reste de la suite (L'Apprenti 2.0, Grimoire, La Régie 2.1, etc.) est inchangé.
+
+## 🆕 Aussi dans la v1.13.0 (22 décembre 2026)
 
 ### 🤖 L'Apprenti 2.0 — « One with everything »
 Facteur et L'Apprenti sont maintenant **un seul outil**, dans une seule fenêtre et une seule entrée du menu :

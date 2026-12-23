@@ -17,6 +17,21 @@ Ce paquet installe toute la famille Padawan sur un PC Windows 10 ou 11 :
 
 Aucun droit administrateur n'est nécessaire.
 
+NOUVEAU DANS LA VERSION 1.13.1 (22 décembre 2026)
+-------------------------------------------------
+  - Studio d'images (Ctrl+G) réparé : il ne plante plus au démarrage
+    avec « ComfyUI ne répond pas : délai dépassé ». L'arrêt automatique
+    au repos n'arrête plus ComfyUI pendant qu'il démarre.
+  - Démarrage du moteur d'images : jusqu'à 300 s, avec l'avancement
+    affiché en direct. Si ComfyUI plante, le Studio le dit tout de suite.
+  - Si la mémoire est presque pleine, le modèle de texte d'Ollama est
+    libéré avant de démarrer le moteur d'images (sauf option « jamais »).
+  - Traduction de ton idée en anglais : plus de temps accordé (180 s),
+    un message clair si elle ne réussit pas, et des descriptions plus
+    fidèles à la scène demandée.
+  - Qualité par défaut : 4 pas au lieu de 2, pour des images plus
+    détaillées.
+  - Tableau de bord 1.13.1.
 NOUVEAU DANS LA VERSION 1.13.0 (22 décembre 2026)
 -------------------------------------------------
   - L'Apprenti 2.0, « one with everything » : Facteur et L'Apprenti sont
