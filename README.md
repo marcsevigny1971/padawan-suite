@@ -4,7 +4,7 @@
 
 **Une trousse d'outils pour Windows, 100 % locale, gratuite et en français.**
 
-Padawan Suite réunit derrière une seule icône, près de l'horloge, une IA qui tourne sur ton PC, **L'Apprenti 2.0** (routines, IA locale et automates), un studio vidéo, un archiveur, des carnets de notes et un journal privé, plus des outils pour Arduino / ESP.
+Padawan Suite réunit derrière une seule icône, près de l'horloge, une IA qui tourne sur ton PC et peut faire des recherches sur Internet, **L'Apprenti 2.0** (routines, IA locale et automates), un studio vidéo, un archiveur, des carnets de notes et un journal privé, plus des outils pour Arduino / ESP.
 Aucun compte, aucun abonnement, aucun droit d'administrateur.
 
 **[⬇️ Télécharger Padawan-Setup.exe (v1.13.0)](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.13.0/Padawan-Setup.exe)** · [Version zip](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.13.0/Padawan-Projet.zip) · [Présentation en ligne](https://marcsevigny1971.github.io/padawan-suite/) · [Page sur marcsevigny.ca](https://marcsevigny.ca/padawan/)
@@ -54,22 +54,22 @@ Historique complet : [CHANGELOG.md](CHANGELOG.md) · [Toutes les versions publi�
 
 | Outil | À quoi il sert |
 |---|---|
-| 🤖 **Padawan (IA locale)** | Discuter avec une IA qui tourne sur ton PC (Ollama), sans rien envoyer sur Internet. Comprend un gestionnaire de modèles et des prompts. |
+| 🤖 **Padawan (IA locale et recherche sur Internet)** | Discuter avec une IA qui tourne sur ton PC (Ollama). Faire des recherches sur Internet (multi-chasse : Web, Québec, Tech, Nouvelles, Arduino, Nature) : Padawan lit les pages trouvées et cite ses sources avec leurs liens. Briefings de nouvelles sourcés, lecture à voix haute, rôles (Capitaine, Chercheur, Contre), prompts favoris, historique et export des conversations. Gestionnaire de modèles inclus. |
 | 🧑‍🚀 **L'Apprenti 2.0 (routines, IA locale et automates)** | Faire faire des tâches répétitives à ton PC, avec ton accord, et ranger tes fichiers tout seul selon tes règles (heure, fichier, carte Arduino / ESP). Réunit l'ancien Facteur et ses cartes Arduino / ESP. |
 | 🎬 **La Régie 2.1 (studio vidéo)** | Monter ou créer une vidéo éducative ou explicative : clips ou diaporama, voix écrite fr-CA hors ligne, titres, bulles et bandeaux animés, cartes de liens publics. Chaque élément se déplace et se redimensionne directement sur l'écran. Miniature 1280×720 et nettoyage du son. |
-| 🎞️ **Archiveur** | Sauvegarder sur ton PC des vidéos et des pages web : colle un lien avec `Ctrl+V`. Formats ouverts (MP4, HTML). |
-| 📚 **Grimoire** | Carnet de notes et de recherches classé par sujets, avec lecture intégrée des vidéos archivées et traduction locale des fiches. |
-| 📓 **Journal de bord** | Journal privé, gardé sur ton PC, avec recherche. |
-| 💻 **Atelier (`Ctrl+K`) et 🎨 Studio d'images (`Ctrl+G`)** | Éditeur de code assisté par l'IA, et génération ou retouche d'images sur ton PC. |
-| 🎥 **CaptureScreen et 🧭 Tableau de bord** | Capturer ou enregistrer l'écran rapidement. Le Tableau de bord donne la vue d'ensemble de tous les outils et de leurs versions. |
-| 🧰 **Arsenal** | Raccourcis, commandes et outils Windows rangés à un seul endroit. |
+| 🎞️ **Archiveur** | Sauvegarder sur ton PC des vidéos, des publications (X, Facebook, YouTube) et des pages web complètes : colle un lien avec `Ctrl+V`. Lecteur intégré, transcription, extraits (vidéo, MP3, GIF, captures), favoris, collections, export et vérification des liens. Formats ouverts (MP4, HTML). |
+| 📚 **Grimoire** | Carnet de notes et de recherches classé par sujets : textes enrichis, liens, images, documents, sons et mémos vocaux, avec lecture intégrée des vidéos archivées, recherche plein texte et traduction locale des fiches. |
+| 📓 **Journal de bord** | Journal privé, gardé sur ton PC : texte enrichi, humeur, images, mémos vocaux et liens gardés en copie locale, avec calendrier, chronologie, recherche, « Ce jour-là », partage et verrou. |
+| 💻 **Atelier (`Ctrl+K`) et 🎨 Studio d'images (`Ctrl+G`)** | Atelier : éditeur de code assisté par l'IA, avec aperçu, correction des erreurs, art ANSI et déploiement. Studio : transformer une idée en image, sur ton PC. |
+| 🎥 **CaptureScreen et 🧭 Tableau de bord** | Capturer l'écran ou l'enregistrer avec le son, par exemple pour montrer une manipulation : outils pour enseigner (dessin, loupe, projecteur), coupe rapide et sous-titres. Le Tableau de bord donne la vue d'ensemble : outils, versions, mises à jour et « Rapport de problème ». |
+| 🧰 **Arsenal** | Lanceur de favoris : liens, programmes, dossiers, scripts et commandes Windows, rangés par catégories, avec recherche instantanée. |
 | 🗂️ **Gestionnaire de fichiers** | Gestion de fichiers à deux panneaux, au clavier. |
-| 💬 **Messager** | Clavardage entre personnes qui ont la suite, avec un pseudo. |
+| 💬 **Messager** | Clavardage entre personnes qui ont la suite, avec un pseudo : salon général, messages privés, réactions, images, fichiers et messages vocaux. |
 | 🏗️ **Chantier** | Petit serveur local (web, base de données, FTP), démarré seulement quand tu le demandes. |
 | 🕹️ **Rétro** | Commodore 64, MS-DOS et Windows 98, avec des jeux gratuits et légaux. |
 | 🎮 **Jeux illustrés** | Jeux d'aventure illustrés dans Padawan IA (Fallout, Galaxie 42, La Légende s'écrit, Coureurs d'étoiles…). |
-| 🔎 **Recherche Padawan** | `Ctrl+Alt+R` : cherche en même temps dans le Grimoire, les archives, l'Arsenal et tes dossiers. |
-| 🗄️ **Coffre Padawan** | Sauvegarde toutes tes données dans un seul .zip daté, et les remet en place sur un autre PC. |
+| 🔎 **Recherche Padawan** | `Ctrl+Alt+R` : une seule recherche dans le Grimoire, les archives, l'Arsenal et tes dossiers, avec « Demander à Padawan » qui résume les résultats grâce à l'IA locale. |
+| 🗄️ **Coffre Padawan** | Sauvegarde toutes tes données dans un seul .zip daté, et les remet en place sur le même PC ou un autre, sans rien effacer. |
 
 ## 🖼️ Captures
 
@@ -77,7 +77,7 @@ Historique complet : [CHANGELOG.md](CHANGELOG.md) · [Toutes les versions publi�
 |---|---|
 | <img src="docs/img/apprenti20-accueil.png" alt="L'Apprenti 2.0 : page Accueil" width="480"><br>**L'Apprenti 2.0** : Accueil, veille automatique et accès rapides | <img src="docs/img/apprenti20-routines.png" alt="L'Apprenti 2.0 : Mes routines" width="480"><br>**L'Apprenti 2.0** : Mes routines, avec essai sans agir et approbation |
 | <img src="docs/img/regie21.png" alt="La Régie 2.1 : scène avec textes et bandeau, panneau Calque choisi et timeline" width="480"><br>**La Régie 2.1** : scène, panneau « Calque choisi » et timeline | <img src="docs/img/facteur-mes-cartes.png" alt="Facteur v2 : onglet Mes cartes, carte Wi-Fi et carte USB" width="480"><br>**Mes cartes** (Arduino / ESP, maintenant dans L'Apprenti 2.0, Mode Avancé) |
-| <img src="docs/img/padawan-ia.png" alt="Padawan : réponse de l'IA locale avec ses sources" width="480"><br>**Padawan (IA locale)** : réponse avec ses sources | <img src="docs/img/archiveur.png" alt="Archiveur : liste des archives et lecteur vidéo" width="480"><br>**Archiveur** : archives et lecteur |
+| <img src="docs/img/padawan-ia.png" alt="Padawan : réponse de l'IA locale avec ses sources" width="480"><br>**Padawan (IA locale)** : réponse d'une recherche sur Internet, avec ses sources | <img src="docs/img/archiveur.png" alt="Archiveur : liste des archives et lecteur vidéo" width="480"><br>**Archiveur** : archives et lecteur |
 | <img src="docs/img/grimoire.png" alt="Grimoire : sujets à gauche, fiches au centre" width="480"><br>**Grimoire** : sujets et fiches | <img src="docs/img/journal-recherche.png" alt="Journal de bord : entrée avec lien, image et recherche" width="480"><br>**Journal de bord** : une entrée |
 
 ## ❓ Questions fréquentes
