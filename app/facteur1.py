@@ -379,27 +379,94 @@ def decode_bytes(b: bytes) -> str:
 
 
 # ================================================================ Windows : dossier Telechargements (FOLDERID_Downloads)
+# FOR-48 : vrai dossier Windows, quelle que soit la langue (francais = affiche « Téléchargements »
+# alors que le dossier sur disque s'appelle souvent « Downloads »), meme deplace (D:, OneDrive...).
+_KF_DOWNLOADS = (0x374DE290, 0x123F, 0x4565, (0x91, 0x64, 0x39, 0xC4, 0x92, 0x5E, 0x46, 0x7B))
+_KF_DOCUMENTS = (0xFDD39AD0, 0x238F, 0x46AF, (0xAD, 0xB4, 0x6C, 0x85, 0x48, 0x03, 0x69, 0xC7))
+
+
+def _known_folder_api(guid: Tuple[int, int, int, Tuple[int, ...]]) -> str:
+    """SHGetKnownFolderPath : independant de la langue de Windows."""
+    if not IS_WIN:
+        return ""
+    try:
+        class GUID(ctypes.Structure):
+            _fields_ = [("Data1", ctypes.c_uint32), ("Data2", ctypes.c_uint16), ("Data3", ctypes.c_uint16),
+                        ("Data4", ctypes.c_ubyte * 8)]
+        g = GUID(guid[0], guid[1], guid[2], (ctypes.c_ubyte * 8)(*guid[3]))
+        p = ctypes.c_wchar_p()
+        shell32 = ctypes.windll.shell32
+        shell32.SHGetKnownFolderPath.argtypes = [ctypes.POINTER(GUID), ctypes.c_uint32, ctypes.c_void_p,
+                                                 ctypes.POINTER(ctypes.c_wchar_p)]
+        shell32.SHGetKnownFolderPath.restype = ctypes.c_long
+        if shell32.SHGetKnownFolderPath(ctypes.byref(g), 0, None, ctypes.byref(p)) == 0:
+            val = p.value
+            if p:
+                ctypes.windll.ole32.CoTaskMemFree(p)
+            if val:
+                return os.path.expandvars(val)
+    except Exception:
+        pass
+    return ""
+
+
+def _known_folder_registry(*names: str) -> str:
+    """Repli : HKCU\\...\\Explorer\\User Shell Folders (valeurs REG_EXPAND_SZ)."""
+    if not IS_WIN:
+        return ""
+    try:
+        import winreg  # type: ignore
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER,
+                            r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders") as k:
+            for name in names:
+                try:
+                    val, _typ = winreg.QueryValueEx(k, name)
+                except OSError:
+                    continue
+                val = os.path.expandvars(str(val or "")).strip()
+                if val and "%" not in val:
+                    return val
+    except Exception:
+        pass
+    return ""
+
+
+def _first_existing_or_last(cands: List[str]) -> str:
+    for c in cands:
+        if c and os.path.isdir(c):
+            return c
+    return cands[-1]
+
+
+def detect_downloads_dir() -> str:
+    """Vrai dossier Téléchargements de Windows (Downloads / Téléchargements / deplace)."""
+    v = _known_folder_api(_KF_DOWNLOADS)
+    if v:
+        return v
+    v = _known_folder_registry("{374DE290-123F-4565-9164-39C4925E467B}")
+    if v:
+        return v
+    home = os.path.expanduser("~")
+    return _first_existing_or_last([os.path.join(home, "Téléchargements"), os.path.join(home, "Telechargements"),
+                                    os.path.join(home, "Downloads")])
+
+
+def detect_documents_dir() -> str:
+    """Vrai dossier Documents de Windows (souvent redirige vers OneDrive\\Documents)."""
+    v = _known_folder_api(_KF_DOCUMENTS)
+    if v:
+        return v
+    v = _known_folder_registry("Personal", "{FDD39AD0-238F-46AF-ADB4-6C85480369C7}")
+    if v:
+        return v
+    home = os.path.expanduser("~")
+    return _first_existing_or_last([os.path.join(home, "Documents"), os.path.join(home, "Mes documents")])
+
+
 def known_folder_downloads() -> str:
     """Chemin reel de Telechargements via SHGetKnownFolderPath(FOLDERID_Downloads) :
     marche en francais comme en anglais, et si le dossier a ete deplace (D:, OneDrive...)."""
-    if IS_WIN:
-        try:
-            class GUID(ctypes.Structure):
-                _fields_ = [("Data1", ctypes.c_uint32), ("Data2", ctypes.c_uint16), ("Data3", ctypes.c_uint16),
-                            ("Data4", ctypes.c_ubyte * 8)]
-            g = GUID(0x374DE290, 0x123F, 0x4565, (ctypes.c_ubyte * 8)(0x91, 0x64, 0x39, 0xC4, 0x92, 0x5E, 0x46, 0x7B))
-            p = ctypes.c_wchar_p()
-            shell32 = ctypes.windll.shell32
-            shell32.SHGetKnownFolderPath.argtypes = [ctypes.POINTER(GUID), ctypes.c_uint32, ctypes.c_void_p,
-                                                     ctypes.POINTER(ctypes.c_wchar_p)]
-            if shell32.SHGetKnownFolderPath(ctypes.byref(g), 0, None, ctypes.byref(p)) == 0:
-                val = p.value
-                ctypes.windll.ole32.CoTaskMemFree(p)
-                if val:
-                    return val
-        except Exception:
-            pass
-    return os.path.join(os.path.expanduser("~"), "Downloads")
+    return detect_downloads_dir()
 
 
 # ================================================================ Windows DPAPI (protection de la cle secrete)
@@ -687,7 +754,7 @@ def default_rules(dl: str, cmd_dir: str) -> List[Dict[str, Any]]:
     rules.append(_rule(
         "PDF de Téléchargements → dossier choisi (copie)", False,
         extensions=["pdf"], intervalle=60,
-        actions=[{"type": "copier", "dest": os.path.join(os.path.expanduser("~"), "Documents", "PDF")}],
+        actions=[{"type": "copier", "dest": os.path.join(detect_documents_dir(), "PDF")}],
         note="Exemple : garde une copie des PDF téléchargés.",
     ))
     rules.append(_rule(
@@ -707,7 +774,7 @@ def default_rules(dl: str, cmd_dir: str) -> List[Dict[str, Any]]:
 
 # modeles de regles prets (bibliotheque) — toujours desactives a l'insertion
 def rule_templates() -> List[Dict[str, Any]]:
-    docs = os.path.join(os.path.expanduser("~"), "Documents")
+    docs = detect_documents_dir()
     return [
         _rule("Trier Téléchargements par type", False, masque="*", intervalle=300,
               actions=[{"type": "deplacer", "dest": "", "par_type": True}],
@@ -1033,13 +1100,53 @@ def is_file_rule(rule: Dict[str, Any]) -> bool:
     return rule_trigger(rule)["type"] == "fichier"
 
 
+def _norm_dir(p: str) -> str:
+    return os.path.normcase(os.path.abspath(os.path.expandvars(os.path.expanduser(str(p))))).rstrip("\\/")
+
+
+def rule_accepts_folder(rule: Dict[str, Any], folder_id: str, path: str = "") -> bool:
+    """La règle vise-t-elle le dossier surveillé « folder_id » ?
+    Les anciennes règles de Facteur gardent des identifiants de dossier ; l'assistant de
+    L'Apprenti 2.0 écrit plutôt le chemin du dossier : les deux formes sont acceptées (FOR-47)."""
+    wanted = [str(x).strip() for x in (rule.get("dossiers") or []) if str(x).strip()]
+    if not wanted or not folder_id:
+        return True
+    if folder_id in wanted:
+        return True
+    folder_path = ""
+    cfg = _ACTIVE_CFG
+    try:
+        if cfg is not None:
+            for f in cfg.folders():
+                if str(f.get("id")) == str(folder_id):
+                    folder_path = str(f.get("chemin") or "")
+                    break
+    except Exception:
+        folder_path = ""
+    file_dir = os.path.dirname(os.path.abspath(path)) if path else ""
+    for w in wanted:
+        if not (os.path.isabs(os.path.expandvars(w)) or "\\" in w or "/" in w):
+            continue
+        wn = _norm_dir(w)
+        if folder_path and _norm_dir(folder_path) == wn:
+            return True
+        if file_dir and not folder_path:
+            fd = os.path.normcase(file_dir).rstrip("\\/")
+            if fd == wn or fd.startswith(wn + os.sep):
+                return True
+    return False
+
+
+_ACTIVE_CFG = None
+
+
 def match_rule(rule: Dict[str, Any], path: str, folder_id: str = "", st: Optional[os.stat_result] = None
                ) -> Tuple[bool, List[str]]:
     """Retourne (correspond, explications) pour le bouton Tester."""
     why: List[str] = []
     ok = True
     name = os.path.basename(path)
-    if rule.get("dossiers") and folder_id and folder_id not in rule["dossiers"]:
+    if rule.get("dossiers") and folder_id and not rule_accepts_folder(rule, folder_id, path):
         why.append("✗ dossier source non retenu par la règle")
         ok = False
     masks = [m.strip() for m in re.split(r"[;|]", rule.get("masque") or "*") if m.strip()] or ["*"]
@@ -1339,9 +1446,20 @@ def apply_action(a: Dict[str, Any], path: str, cfg: Config, dry: bool = False,
         if a.get("par_type"):
             dest_dir = os.path.join(dest_dir or os.path.dirname(path),
                                     type_folder(os.path.splitext(path)[1]))
+        if a.get("par_date"):
+            # FOR-49 : sous-dossier AAAA-MM selon la date de modification du fichier
+            try:
+                mt = os.path.getmtime(path)
+            except OSError:
+                mt = time.time()
+            dest_dir = os.path.join(dest_dir or os.path.dirname(path),
+                                    dt.datetime.fromtimestamp(mt).strftime("%Y-%m"))
         if not dest_dir:
             raise ActionError("destination manquante")
         dest_dir = expand_vars(dest_dir, path, ev)
+        if typ == "deplacer" and path and os.path.normcase(os.path.abspath(os.path.dirname(path))).rstrip("\\/")                 == os.path.normcase(os.path.abspath(os.path.expanduser(dest_dir))).rstrip("\\/"):
+            # FOR-49 : le fichier est déjà dans sa destination (ex. dossier « À trier ») : on n'y touche pas
+            return f"déjà rangé dans {dest_dir}", path
         dest = unique_path(os.path.join(dest_dir, os.path.basename(path)))
         if dry:
             return f"[simulé] {typ} → {dest}", (dest if typ == "deplacer" else None)
@@ -1372,14 +1490,25 @@ def apply_action(a: Dict[str, Any], path: str, cfg: Config, dry: bool = False,
             except OSError:
                 pass
         if not url:
-            # fichier video local : on ouvre l'Archiveur avec le fichier (pas d'URL)
+            # fichier video local : FOR-47, on l'importe vraiment dans l'Archiveur (nouvelle fiche),
+            # au lieu d'ouvrir seulement la fenêtre en demandant une dépose manuelle.
+            if not path or not os.path.isfile(path):
+                raise ActionError("aucun fichier vidéo à envoyer à l'Archiveur")
             if dry:
-                return f"[simulé] Archiveur ← {path}", None
+                return f"[simulé] Archiveur ← import de {os.path.basename(path)}", None
             ar = find_script("archiveur5.py", "archiveur4.py")
             if not ar:
                 raise ActionError("archiveur introuvable")
-            popen_detached([find_pythonw(), ar], cwd=os.path.dirname(ar))
-            return "Archiveur ouvert (dépose manuelle du fichier)", None
+            args = ["--importer-video", path]
+            root_env = os.environ.get("ARCHIVEUR_DATA", "").strip()
+            if root_env:
+                args = ["--root", root_env] + args
+            code, out = py_cli(ar, args, timeout=300)
+            if code != 0:
+                raise ActionError(f"Archiveur code {code} : {out[-300:]}")
+            last = [ln for ln in out.splitlines() if ln.strip()]
+            detail = last[-1] if last else ""
+            return f"Archiveur : vidéo importée ({os.path.basename(path)}) {detail}".strip(), None
         if dry:
             return f"[simulé] Archiveur ← {url}", None
         return archiveur_url(url), None
@@ -1926,8 +2055,8 @@ def _prefixe_lancer(message: str, cfg: Config, admin: bool = False) -> Optional[
 
 
 def execute_remote(action: str, params: Dict[str, Any], cfg: Config) -> str:
-    if not cfg.data.get("mode_avance"):
-        return "ignor\u00e9 : mode avanc\u00e9 d\u00e9sactiv\u00e9"
+    # FOR-47 : plus de blocage silencieux par le mode avancé ; la commande a déjà passé
+    # la vérification de signature et la liste blanche.
     rem = cfg.data.get("remote") or {}
     if action == "notifier":
         _msg = str(params.get("message") or "Notification distante")
@@ -2035,6 +2164,8 @@ class Engine:
 
     def __init__(self, cfg: Config, keys: KeyStore) -> None:
         self.cfg = cfg
+        global _ACTIVE_CFG
+        _ACTIVE_CFG = cfg
         self.keys = keys
         self.lock = threading.RLock()
         self.pending: Dict[str, Dict[str, Any]] = {}
@@ -2243,6 +2374,42 @@ class Engine:
             self.cpu.sample()
         return False
 
+    def _age_recheck(self, path: str, fid: str) -> None:
+        """FOR-49 : remet en attente un fichier inchangé si une règle ALLUMÉE à âge minimum
+        (age_min) lui correspond maintenant. Ne fait rien si le fichier a déjà été traité
+        (empreinte connue) ou s'il est déjà dans sa destination."""
+        with self.lock:
+            if path in self.pending:
+                return
+        try:
+            rules = self.cfg.rules()
+        except Exception:
+            return
+        for rule in rules:
+            if not rule.get("actif") or not is_file_rule(rule) or not rule.get("age_min"):
+                continue
+            try:
+                ok, _why = match_rule(rule, path, fid)
+            except Exception:
+                continue
+            if not ok:
+                continue
+            dests = []
+            for a in rule.get("actions") or []:
+                if isinstance(a, dict) and a.get("type") == "deplacer" and a.get("dest")                         and not a.get("par_type") and not a.get("par_date"):
+                    dests.append(os.path.normcase(os.path.abspath(os.path.expandvars(
+                        os.path.expanduser(str(a["dest"]))))).rstrip("\\/"))
+            here = os.path.normcase(os.path.dirname(os.path.abspath(path))).rstrip("\\/")
+            if here in dests:
+                return
+            try:
+                if SEEN.seen_hash(sha256_file(path)):
+                    return
+            except Exception:
+                return
+            self.candidate(path, fid)
+            return
+
     def candidate(self, path: str, fid: str) -> None:
         path = os.path.abspath(path)
         name = os.path.basename(path)
@@ -2291,6 +2458,10 @@ class Engine:
                         continue  # premier passage : on note sans traiter
                     if known.get(p) != sig:
                         self.candidate(p, f["id"])
+                    elif self._bootstrapped:
+                        # FOR-49 : un fichier déjà présent peut devenir « assez vieux » (ex. ménage 30+ jours)
+                        # sans changer de taille ni de date : on le revérifie pour les règles à âge minimum.
+                        self._age_recheck(p, f["id"])
         except OSError as ex:
             jlog("ERREUR", "moteur", f"scan {root} : {ex}")
         self.known[f["id"]] = seen_now
@@ -2314,30 +2485,43 @@ class Engine:
             return
         # regles actives dans l'ordre
         matched = False
+        deferred = False
         avance = bool(self.cfg.data.get("mode_avance"))
         for rule in self.cfg.rules():
             if not rule.get("actif"):
                 continue
             if not is_file_rule(rule):
                 continue   # règle déclenchée par une carte ou une heure : pas par un fichier
-            if not avance and any(a.get("type") == "commande_signee" for a in rule.get("actions") or []):
-                continue
+            # FOR-47 : une règle « commande_signee » ALLUMÉE fonctionne même si le mode avancé
+            # (onglets cachés de Facteur) est désactivé. Signature HMAC, expiration, anti-rejeu,
+            # liste blanche et quarantaine restent vérifiés dans handle_signed_command.
             if not schedule_ok(rule):
                 continue
-            # intervalle propre a la regle
+            ok, _why = match_rule(rule, path, fid)
+            if not ok:
+                continue
+            # intervalle propre a la regle : FOR-47, un fichier qui correspond mais arrive trop tot
+            # n'est plus oublie (ni pris par une regle suivante) : il est remis en attente.
             iv = int(rule.get("intervalle") or 0)
             if iv > 0:
                 nxt = self.next_rule.get(rule["id"], 0)
                 if time.time() < nxt and not (rule.get("evenementiel") and path.lower().endswith(".padawan")):
-                    continue
-            ok, _why = match_rule(rule, path, fid)
-            if not ok:
-                continue
+                    deferred = True
+                    break
             matched = True
             self.next_rule[rule["id"]] = time.time() + max(0, iv)
             self.last_rule[rule["id"]] = time.time()
             self._run_rule(rule, path)
             break
+        if deferred:
+            try:
+                s = os.stat(path)
+                with self.lock:
+                    self.pending[path] = {"fid": fid, "size": s.st_size, "mtime": s.st_mtime,
+                                          "since": time.time()}
+            except OSError:
+                pass
+            return
         if not matched and path.lower().endswith(".padawan") and avance:
             # .padawan sans regle active : toujours verifier (securite)
             for rule in self.cfg.rules():
@@ -3056,6 +3240,9 @@ class ActionEditor(tk.Frame):
             self._path("dest", a.get("dest") or "", "Destination")
             self.vars["par_type"] = tk.BooleanVar(value=bool(a.get("par_type")))
             mk_check(self.body, "Sous-dossier selon le type (Images, PDF…)", self.vars["par_type"]).pack(anchor="w")
+            self.vars["par_date"] = tk.BooleanVar(value=bool(a.get("par_date")))
+            mk_check(self.body, "Sous-dossier par année-mois (AAAA-MM, selon la date du fichier)",
+                     self.vars["par_date"]).pack(anchor="w")
         elif t == "renommer":
             self._str("modele", a.get("modele") or "{nom}_{date}.{ext}", "Modèle ({nom} {ext} {date} {dossier})")
         elif t == "grimoire":
@@ -4410,7 +4597,7 @@ class FacteurApp(tk.Tk):
         body = tk.Frame(d, bg=C["BG"], padx=16, pady=10); body.pack(fill="both", expand=True)
         v_folder = tk.StringVar(value=(folders[0]["id"] if folders else ""))
         v_files = tk.StringVar(value="pdf"); v_act = tk.StringVar(value="ranger")
-        v_dest = tk.StringVar(value=os.path.join(os.path.expanduser("~"), "Documents", "Rang\u00e9 par Facteur"))
+        v_dest = tk.StringVar(value=os.path.join(detect_documents_dir(), "Rang\u00e9 par Facteur"))
         v_days = tk.StringVar(value="30")
         step = [0]
 

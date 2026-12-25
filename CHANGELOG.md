@@ -1,5 +1,19 @@
 # Journal des versions — Padawan Suite
 
+## v1.14.0 — 2026.12.24 — 🧑‍🚀 L'Apprenti 2.0 : atelier Arduino / ESP, exemples prêts et menu Padawan réorganisé
+- **Modifier un automate** : résumé clair en haut de la fenêtre (vrai dossier surveillé, condition, action, état). Les dossiers hérités des dossiers généraux sont affichés (« ↳ [hérité] ») au lieu d'une liste vide. Fenêtre agrandie : plus de texte coupé, même à 150 %.
+- **Dossier en pause** : badge « ⚠ Dossier en pause » et bouton « ▶ Activer ce dossier » sur la carte ; bouton « ▶ Activer / Pause » dans le bandeau de la veille.
+- **Cartes d'automates** : boutons « Modifier » et « ⋯ Plus » (Dupliquer, Tester à blanc, Supprimer), en-tête raccourci, et protection sur les commandes signées `.padawan`.
+- **🧭 Guide « Mon premier automate en 3 clics »**.
+- **🔌 Atelier « Mes cartes Arduino / ESP » (COM et Wi-Fi)** : moniteur en direct des ports USB/COM et des messages Wi-Fi (MQTT), simulateur sans carte avec essais rapides, onglet « 📈 Courbe » des 50 dernières mesures avec ligne de seuil, 7 croquis Arduino commentés en français (sans mot de passe écrit dedans) et schémas de branchement colorés.
+- **✨ 10 exemples prêts**, ajoutés éteints : 🌱 Jardin intelligent (vedette : humidité du sol par USB ou Wi-Fi, pompe par relais, croquis et simulation), alerte de surchauffe (atelier ou serre), classeur PDF, vidéos vers l'Archiveur, tri des Téléchargements par type, alerte porte ou congélateur ouvert, lumière au mouvement ou à la noirceur, gros bouton physique de raccourci, classement des photos et croquis par année-mois, ménage doux des vieux installateurs (30 jours et plus) déplacés dans « À trier » — rien n'est supprimé automatiquement.
+- **Correctifs vérifiés en conditions réelles** : les vidéos sont vraiment importées dans l'Archiveur (plus seulement la fenêtre ouverte) ; une commande signée `.padawan` s'exécute dès que sa règle est allumée, avec toutes les vérifications de sécurité (signature, expiration, anti-rejeu, liste blanche, quarantaine) ; un 2e fichier arrivé pendant le délai entre deux fichiers est remis en attente au lieu d'être oublié ; les règles qui visent un dossier par son chemin fonctionnent.
+- **Nouvelles actions réelles** : classement par année-mois et ménage doux réversible des fichiers de 30 jours et plus.
+- **Dossier Téléchargements et Documents détectés automatiquement** : Windows en français (« Téléchargements »), en anglais (« Downloads ») ou dossier déplacé (autre disque, OneDrive). Si le dossier configuré est introuvable, un avertissement clair et le bouton « Pointer vers le vrai dossier Téléchargements » sont proposés.
+- **Menu de l'icône Padawan (clic droit)** : « Journal de bord » en premier ; Gestionnaire de fichiers, Arsenal, Messager et Rétro dans le menu principal ; « Coller dans le journal » (`Ctrl+Alt+K`) et « Recherche Padawan » (`Ctrl+Alt+R`) regroupés juste avant « Autres outils ».
+- Padawan garde toutes ses capacités, dont les recherches sur Internet (multi-chasse) avec sources citées.
+- Tableau de bord 1.14.0 (suite 1.14.0, 2026.12.24).
+
 ## v1.13.1 — 2026.12.22 — 🎨 Studio d'images réparé
 - **Studio d'images (`Ctrl+G`)** : corrigé le message « ComfyUI ne répond pas : délai dépassé au démarrage ». L'arrêt automatique au repos (10 min) n'arrête plus ComfyUI pendant qu'il démarre.
 - Démarrage du moteur d'images : délai porté à 300 s, avec l'avancement affiché en direct. Un plantage de ComfyUI est détecté tout de suite, avec un extrait de son journal, et aucun ComfyUI orphelin n'est laissé derrière.

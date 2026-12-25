@@ -7,16 +7,16 @@
 Padawan Suite réunit derrière une seule icône, près de l'horloge, une IA qui tourne sur ton PC et peut faire des recherches sur Internet, **L'Apprenti 2.0** (routines, IA locale et automates), un studio vidéo, un archiveur, des carnets de notes et un journal privé, plus des outils pour Arduino / ESP.
 Aucun compte, aucun abonnement, aucun droit d'administrateur.
 
-**[⬇️ Télécharger Padawan-Setup.exe (v1.13.1)](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.13.1/Padawan-Setup.exe)** · [Version zip](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.13.1/Padawan-Projet.zip) · [Présentation en ligne](https://marcsevigny1971.github.io/padawan-suite/) · [Page sur marcsevigny.ca](https://marcsevigny.ca/padawan/)
+**[⬇️ Télécharger Padawan-Setup.exe (v1.14.0)](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.14.0/Padawan-Setup.exe)** · [Version zip](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.14.0/Padawan-Projet.zip) · [Présentation en ligne](https://marcsevigny1971.github.io/padawan-suite/) · [Page sur marcsevigny.ca](https://marcsevigny.ca/padawan/)
 
 </div>
 
 ## ⬇️ Télécharger et installer
 
-| Fichier (version 1.13.1) | Taille | SHA256 |
+| Fichier (version 1.14.0) | Taille | SHA256 |
 |---|---|---|
-| [`Padawan-Setup.exe`](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.13.1/Padawan-Setup.exe) | 4,52 MiB (4 741 586 octets) | `FAFF541BB7519A5BAC25E52D96EB2FBA13A96BE84C42FFEE23CD88FB9DEFA1E2` |
-| [`Padawan-Projet.zip`](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.13.1/Padawan-Projet.zip) | 2,59 MiB (2 716 074 octets) | `A73BAE67A86A880D53A5438E4A084A4332E59515BA53C0331E6B91BD2588B5BF` |
+| [`Padawan-Setup.exe`](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.14.0/Padawan-Setup.exe) | 4,57 MiB (4 793 267 octets) | `44365EB7C0D96FDFFEB171A685F5DB324EA5C20212C4F3B1C109D2A045DF6A09` |
+| [`Padawan-Projet.zip`](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.14.0/Padawan-Projet.zip) | 2,64 MiB (2 768 206 octets) | `77772478091FB0399A79F3239E9FD4AEBD4CCC74CDB68C57203E26B5E9F54ABE` |
 
 1. Télécharge **`Padawan-Setup.exe`** et double-clique dessus.
 2. Si Windows affiche « Windows a protégé votre ordinateur », c'est normal : l'installateur n'est pas signé. Clique **« Informations complémentaires »**, puis **« Exécuter quand même »**. Pour vérifier le fichier, compare son empreinte avec `Get-FileHash .\Padawan-Setup.exe` dans PowerShell.
@@ -27,7 +27,22 @@ Aucun compte, aucun abonnement, aucun droit d'administrateur.
 - Windows 10 ou 11. L'IA locale (Ollama) est facultative : tous les autres outils fonctionnent sans elle.
 - Première fois ? Le guide **Premiers pas** s'ouvre tout seul et te montre la suite en 5 minutes.
 
-## 🆕 Nouveautés de la v1.13.1 (22 décembre 2026)
+## 🆕 Nouveautés de la v1.14.0 (24 décembre 2026)
+
+### 🧑‍🚀 L'Apprenti 2.0 : automates plus clairs, atelier Arduino / ESP et exemples prêts
+- **Modifier un automate** : un résumé en haut de la fenêtre montre le vrai dossier surveillé (même quand la règle hérite des dossiers généraux, affiché « ↳ [hérité] »), la condition, l'action et l'état. Plus aucun texte coupé, même à 150 %.
+- **Dossier en pause bien visible** : un badge « ⚠ Dossier en pause » et un bouton « ▶ Activer ce dossier » directement sur la carte. Le bandeau de la veille a aussi son bouton « ▶ Activer / Pause ».
+- **Boutons sur chaque carte** : « Modifier » et « ⋯ Plus » (Dupliquer, Tester à blanc, Supprimer), avec une protection sur les commandes signées `.padawan`.
+- **🧭 Guide « Mon premier automate en 3 clics »** pour démarrer sans se perdre.
+- **🔌 Mes cartes Arduino / ESP (COM et Wi-Fi)** : moniteur en direct des ports USB/COM et des messages Wi-Fi (MQTT), simulateur sans carte, onglet « 📈 Courbe » (les 50 dernières mesures, avec une ligne de seuil), 7 croquis Arduino commentés en français et des schémas de branchement colorés.
+- **✨ Exemples prêts** : 10 exemples qui fonctionnent pour de vrai, tous ajoutés éteints : 🌱 Jardin intelligent (humidité du sol, pompe par relais), alerte de surchauffe (atelier ou serre), classeur PDF, vidéos vers l'Archiveur, tri des Téléchargements par type, alerte porte ou congélateur ouvert, lumière au mouvement ou à la noirceur, gros bouton physique, classement des photos et croquis par année-mois, et ménage doux des vieux installateurs (30 jours et plus, déplacés dans « À trier », jamais supprimés).
+- **Correctifs trouvés en testant chaque règle pour de vrai** : une vidéo est maintenant vraiment importée dans l'Archiveur ; une commande signée `.padawan` s'exécute dès que sa règle est allumée (signature, expiration, anti-rejeu, liste blanche et quarantaine toujours vérifiées) ; un 2e fichier arrivé moins d'une minute après le premier n'est plus oublié ; une règle qui vise un dossier par son chemin fonctionne comme une règle qui le vise par son nom interne.
+- **Dossier Téléchargements trouvé tout seul** : Windows en français, en anglais ou dossier déplacé (autre disque, OneDrive). Si le dossier est introuvable, un avertissement et le bouton « Pointer vers le vrai dossier Téléchargements » apparaissent.
+
+### 🖱️ Menu de l'icône Padawan réorganisé
+- « Journal de bord » revient en premier. Gestionnaire de fichiers, Arsenal, Messager et Rétro sont de retour dans le menu principal. Les raccourcis « Coller dans le journal » (`Ctrl+Alt+K`) et « Recherche Padawan » (`Ctrl+Alt+R`) sont regroupés juste avant « Autres outils ».
+
+## 🆕 Avant : la v1.13.1 (22 décembre 2026)
 
 ### 🎨 Studio d'images réparé
 - Le Studio d'images (`Ctrl+G`) ne plante plus au démarrage avec « ComfyUI ne répond pas : délai dépassé ». L'arrêt automatique au repos n'arrête plus le moteur d'images pendant qu'il démarre.
@@ -37,7 +52,7 @@ Aucun compte, aucun abonnement, aucun droit d'administrateur.
 - Qualité par défaut : 4 pas au lieu de 2, pour des images plus détaillées.
 - Le reste de la suite (L'Apprenti 2.0, Grimoire, La Régie 2.1, etc.) est inchangé.
 
-## 🆕 Aussi dans la v1.13.0 (22 décembre 2026)
+## Aussi dans la v1.13.0 (22 décembre 2026)
 
 ### 🤖 L'Apprenti 2.0 — « One with everything »
 Facteur et L'Apprenti sont maintenant **un seul outil**, dans une seule fenêtre et une seule entrée du menu :
@@ -65,7 +80,7 @@ Historique complet : [CHANGELOG.md](CHANGELOG.md) · [Toutes les versions publi�
 | Outil | À quoi il sert |
 |---|---|
 | 🤖 **Padawan (IA locale et recherche sur Internet)** | Discuter avec une IA qui tourne sur ton PC (Ollama). Faire des recherches sur Internet (multi-chasse : Web, Québec, Tech, Nouvelles, Arduino, Nature) : Padawan lit les pages trouvées et cite ses sources avec leurs liens. Briefings de nouvelles sourcés, lecture à voix haute, rôles (Capitaine, Chercheur, Contre), prompts favoris, historique et export des conversations. Gestionnaire de modèles inclus. |
-| 🧑‍🚀 **L'Apprenti 2.0 (routines, IA locale et automates)** | Faire faire des tâches répétitives à ton PC, avec ton accord, et ranger tes fichiers tout seul selon tes règles (heure, fichier, carte Arduino / ESP). Réunit l'ancien Facteur et ses cartes Arduino / ESP. |
+| 🧑‍🚀 **L'Apprenti 2.0 (routines, IA locale et automates)** | Faire faire des tâches répétitives à ton PC, avec ton accord, et ranger tes fichiers tout seul selon tes règles (heure, fichier, carte Arduino / ESP). Réunit l'ancien Facteur et ses cartes Arduino / ESP. Atelier « Mes cartes » (moniteur USB/COM et Wi-Fi en direct, simulateur sans carte, courbe des mesures, croquis commentés et schémas de branchement), 10 exemples prêts dont un Jardin intelligent, guide en 3 clics, et détection automatique du dossier Téléchargements (Windows en français ou en anglais). |
 | 🎬 **La Régie 2.1 (studio vidéo)** | Monter ou créer une vidéo éducative ou explicative : clips ou diaporama, voix écrite fr-CA hors ligne, titres, bulles et bandeaux animés, cartes de liens publics. Chaque élément se déplace et se redimensionne directement sur l'écran. Miniature 1280×720 et nettoyage du son. |
 | 🎞️ **Archiveur** | Sauvegarder sur ton PC des vidéos, des publications (X, Facebook, YouTube) et des pages web complètes : colle un lien avec `Ctrl+V`. Lecteur intégré, transcription, extraits (vidéo, MP3, GIF, captures), favoris, collections, export et vérification des liens. Formats ouverts (MP4, HTML). |
 | 📚 **Grimoire** | Carnet de notes et de recherches classé par sujets : textes enrichis, liens, images, documents, sons et mémos vocaux, avec lecture intégrée des vidéos archivées, recherche plein texte et traduction locale des fiches. |

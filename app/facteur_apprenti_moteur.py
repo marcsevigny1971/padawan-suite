@@ -227,24 +227,69 @@ def history_log_path() -> str:
     return os.path.join(apprenti_data_dir(), "apprenti.log")
 
 
+def _known_folder_registry(*names: str) -> str:
+    """FOR-48 : repli registre HKCU\\...\\Explorer\\User Shell Folders."""
+    if not IS_WIN:
+        return ""
+    try:
+        import winreg  # type: ignore
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER,
+                            r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders") as k:
+            for name in names:
+                try:
+                    val, _t = winreg.QueryValueEx(k, name)
+                except OSError:
+                    continue
+                val = os.path.expandvars(str(val or "")).strip()
+                if val and "%" not in val:
+                    return val
+    except Exception:
+        pass
+    return ""
+
+
+def _known_folder_api(guid: Tuple[int, int, int, Tuple[int, ...]]) -> str:
+    if not IS_WIN:
+        return ""
+    try:
+        class GUID(ctypes.Structure):
+            _fields_ = [("D1", ctypes.c_uint32), ("D2", ctypes.c_uint16),
+                        ("D3", ctypes.c_uint16), ("D4", ctypes.c_ubyte * 8)]
+        fid = GUID(guid[0], guid[1], guid[2], (ctypes.c_ubyte * 8)(*guid[3]))
+        p = ctypes.c_wchar_p()
+        fn = ctypes.windll.shell32.SHGetKnownFolderPath
+        fn.argtypes = [ctypes.POINTER(GUID), ctypes.c_uint32, ctypes.c_void_p, ctypes.POINTER(ctypes.c_wchar_p)]
+        fn.restype = ctypes.c_long
+        if fn(ctypes.byref(fid), 0, None, ctypes.byref(p)) == 0 and p.value:
+            val = os.path.expandvars(p.value)
+            ctypes.windll.ole32.CoTaskMemFree(p)
+            return val or ""
+    except Exception:
+        pass
+    return ""
+
+
 def known_folder(kind: str) -> str:
+    """FOR-48 : vrais dossiers Windows, quelle que soit la langue (Téléchargements / Downloads)
+    et même s'ils ont été déplacés (D:, OneDrive...)."""
     home = os.path.expanduser("~")
     if kind == "__DOWNLOADS__":
-        if IS_WIN:
-            try:
-                class GUID(ctypes.Structure):
-                    _fields_ = [("D1", ctypes.c_uint32), ("D2", ctypes.c_uint16),
-                                ("D3", ctypes.c_uint16), ("D4", ctypes.c_ubyte * 8)]
-                fid = GUID(0x374DE290, 0x123F, 0x4565, (ctypes.c_ubyte * 8)(0x91, 0x64, 0x39, 0xC4, 0x92, 0x5E, 0x46, 0x7B))
-                p = ctypes.c_wchar_p()
-                if ctypes.windll.shell32.SHGetKnownFolderPath(ctypes.byref(fid), 0, None, ctypes.byref(p)) == 0 and p.value:
-                    val = p.value
-                    ctypes.windll.ole32.CoTaskMemFree(p)
-                    return val
-            except Exception:
-                pass
+        v = _known_folder_api((0x374DE290, 0x123F, 0x4565, (0x91, 0x64, 0x39, 0xC4, 0x92, 0x5E, 0x46, 0x7B)))
+        v = v or _known_folder_registry("{374DE290-123F-4565-9164-39C4925E467B}")
+        if v:
+            return v
+        for n in ("Téléchargements", "Telechargements"):
+            if os.path.isdir(os.path.join(home, n)):
+                return os.path.join(home, n)
         return os.path.join(home, "Downloads")
     if kind == "__DOCUMENTS__":
+        v = _known_folder_api((0xFDD39AD0, 0x238F, 0x46AF, (0xAD, 0xB4, 0x6C, 0x85, 0x48, 0x03, 0x69, 0xC7)))
+        v = v or _known_folder_registry("Personal", "{FDD39AD0-238F-46AF-ADB4-6C85480369C7}")
+        if v:
+            return v
+        for n in ("Documents", "Mes documents"):
+            if os.path.isdir(os.path.join(home, n)):
+                return os.path.join(home, n)
         return os.path.join(home, "Documents")
     if kind == "__DESKTOP__":
         od = os.path.join(home, "OneDrive", "Desktop")

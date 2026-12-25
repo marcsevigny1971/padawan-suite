@@ -2,7 +2,8 @@ PROJET PADAWAN - INSTALLATION
 =============================
 
 Ce paquet installe toute la famille Padawan sur un PC Windows 10 ou 11 :
-  - Padawan : l'assistant de recherche (IA locale avec Ollama), icône tray
+  - Padawan : l'assistant IA locale (Ollama) qui fait aussi des recherches
+    sur Internet et cite ses sources, icône tray
   - Gestionnaire de fichiers
   - Archiveur : vidéos et pages web en MP4 lisibles partout
   - Arsenal : lanceur de favoris, programmes, commandes et outils
@@ -16,6 +17,32 @@ Ce paquet installe toute la famille Padawan sur un PC Windows 10 ou 11 :
     modifiable dans ses Réglages
 
 Aucun droit administrateur n'est nécessaire.
+
+NOUVEAU DANS LA VERSION 1.14.0 (24 décembre 2026)
+-------------------------------------------------
+  - L'Apprenti 2.0 : la fenêtre « Modifier » d'un automate montre
+    en clair le dossier surveillé (même hérité), la condition et
+    l'action. Badge « Dossier en pause » avec bouton pour l'activer,
+    boutons Modifier et Plus (Dupliquer, Tester à blanc, Supprimer),
+    et guide « Mon premier automate en 3 clics ».
+  - Atelier « Mes cartes Arduino / ESP » : moniteur USB/COM et Wi-Fi
+    en direct, simulateur sans carte, courbe des dernières mesures,
+    7 croquis Arduino commentés en français et schémas de branchement.
+  - 10 exemples prêts (ajoutés éteints), dont le Jardin intelligent,
+    l'alerte de surchauffe, le classeur PDF, l'alerte porte ou
+    congélateur, la lumière au mouvement, le gros bouton, le
+    classement par année-mois et le ménage doux (rien n'est effacé).
+  - Correctifs : import réel des vidéos dans l'Archiveur, commandes
+    signées .padawan exécutées dès que la règle est allumée,
+    2e fichier plus oublié pendant le délai, règles par chemin.
+  - Dossier Téléchargements détecté tout seul (Windows en français
+    ou en anglais, ou dossier déplacé, par exemple OneDrive).
+  - Menu de l'icône Padawan : Journal de bord en premier ;
+    Gestionnaire de fichiers, Arsenal, Messager et Rétro dans le
+    menu principal.
+  - Padawan fait toujours des recherches sur Internet, avec ses
+    sources citées.
+  - Tableau de bord 1.14.0.
 
 NOUVEAU DANS LA VERSION 1.13.1 (22 décembre 2026)
 -------------------------------------------------

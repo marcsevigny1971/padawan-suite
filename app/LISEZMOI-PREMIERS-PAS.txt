@@ -1,4 +1,4 @@
-PADAWAN SUITE 1.13.1 - PREMIERS PAS EN 5 MINUTES
+PADAWAN SUITE 1.14.0 - PREMIERS PAS EN 5 MINUTES
 ================================================
 
 Le guide s'ouvre tout seul au premier demarrage (case "Ne plus afficher" en bas).
@@ -7,8 +7,9 @@ Pour le revoir : clic droit sur l'icone Padawan (pres de l'horloge) > "Premiers 
 LES 8 ETAPES
 ------------
 1. L'icone Padawan : clic droit = tous les outils de la suite. Une seule icone.
-   Les outils vedettes sont en haut ; Retro, Arsenal, Messager, Coffre,
-   Gestionnaire de fichiers et Chantier sont dans le sous-menu "Autres outils".
+   Le Journal de bord est en premier ; Gestionnaire de fichiers, Arsenal,
+   Messager et Retro sont dans le menu principal. Coffre et Chantier sont
+   dans le sous-menu "Autres outils".
 2. Tableau de bord : ce qui tourne, tes serveurs, mises a jour, "Rapport de probleme".
 3. Recherche Padawan (Ctrl+Alt+R) : UNE recherche dans Grimoire + archives video
    + Arsenal + tes dossiers. Double-clic = ouvre au bon endroit.

@@ -10,9 +10,9 @@ import os, sys, re, json, time, zipfile, threading, queue, subprocess, webbrowse
 import urllib.request
 
 APP = "Tableau de bord"
-VERSION = "1.13.1"
-SUITE_VERSION = "2026.12.22"   # comparaison texte avec padawan_version.json (toujours AAAA.MM.JJ)
-SUITE_LABEL = "1.13.1"
+VERSION = "1.14.0"
+SUITE_VERSION = "2026.12.24"   # comparaison texte avec padawan_version.json (toujours AAAA.MM.JJ)
+SUITE_LABEL = "1.14.0"
 SUITE_AFFICHE = f"{SUITE_LABEL} ({SUITE_VERSION})"
 HERE = os.path.dirname(os.path.abspath(__file__))
 IS_WIN = os.name == "nt"
@@ -30,7 +30,7 @@ PROGS = [  # (fichier, nom, description)
     ("padawan39.py", "Padawan", "Assistant IA local (Ollama) + icône du tray"),
     ("recherche_padawan.py", "Recherche Padawan", "Une recherche pour toute la suite (Ctrl+Alt+R)"),
     ("retro1.py", "Rétro", "C64 · DOS · Win98, jeux et atelier BASIC"),
-    ("facteur_apprenti.py", "L'Apprenti 2.0", "Routines, IA locale et automates (ancien Facteur) — tout-en-un : Montre-moi, déclencheurs heure/fichier/cartes Arduino-ESP, commandes signées"),
+    ("facteur_apprenti.py", "L'Apprenti 2.0", "Routines, IA locale et automates (ancien Facteur) — tout-en-un : Montre-moi, déclencheurs heure/fichier/cartes Arduino-ESP, commandes signées, atelier Mes cartes (moniteur, simulateur, courbe, croquis, schémas), 10 exemples prêts dont le Jardin intelligent"),
     ("coffre_padawan.py", "Coffre Padawan", "Sauvegarde / restauration de toutes tes donn\u00e9es"),
     ("gestionnaire_fichiers5.py", "Gestionnaire de fichiers", "Fichiers à deux panneaux, style Norton Commander (clavier + souris)"),
     ("premiers_pas.py", "Premiers pas", "Guide de d\u00e9marrage en 5 minutes (sc\u00e9narios pas \u00e0 pas)"),

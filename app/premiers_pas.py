@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Premiers pas 1.1 - Projet Padawan (guide a jour pour la suite 1.13.1)
+Premiers pas 1.1 - Projet Padawan (guide a jour pour la suite 1.14.0)
 Guide « Premiers pas en 5 minutes » : la suite en 7 etapes et 6 scenarios concrets, chacun avec
 un bouton qui ouvre le bon outil. S'affiche au premier lancement (case « Ne plus afficher au demarrage »),
 toujours accessible depuis l'icone Padawan > Premiers pas.
@@ -190,7 +190,7 @@ def run_gui():
     top = tk.Frame(root, bg=C["PANEL"]); top.pack(fill="x")
     tk.Label(top, text="\u2728 Bienvenue dans la Padawan Suite", bg=C["PANEL"], fg=C["ACC"],
              font=("Segoe UI", 18, "bold")).pack(anchor="w", padx=18, pady=(12, 0))
-    tk.Label(top, text="Premiers pas en 5 minutes \u2014 Padawan Suite 1.13.1 \u2014 clique les boutons, tout s'ouvre au bon endroit.",
+    tk.Label(top, text="Premiers pas en 5 minutes \u2014 Padawan Suite 1.14.0 \u2014 clique les boutons, tout s'ouvre au bon endroit.",
              bg=C["PANEL"], fg=C["DIM"], font=("Segoe UI", 11)).pack(anchor="w", padx=18, pady=(0, 12))
 
     outer = tk.Frame(root, bg=C["BG"]); outer.pack(fill="both", expand=True)
