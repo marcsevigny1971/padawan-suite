@@ -1,4 +1,4 @@
-PADAWAN SUITE 1.14.0 - PREMIERS PAS EN 5 MINUTES
+PADAWAN SUITE 1.15.0 - PREMIERS PAS EN 5 MINUTES
 ================================================
 
 Le guide s'ouvre tout seul au premier demarrage (case "Ne plus afficher" en bas).

@@ -1,5 +1,15 @@
 # Journal des versions — Padawan Suite
 
+## v1.15.0 — 2026.12.25 — 📡 Radar Wi-Fi Padawan v2.0
+- **📡 Radar Wi-Fi Padawan v2.0** : nouvel outil visuel, 100 % local et gratuit, ouvert depuis **Autres outils → 📡 Radar Wi-Fi…**.
+- Affiche tous les réseaux Wi-Fi visibles, réseaux masqués compris, avec signal, bande, canal, sécurité et BSSID.
+- Regroupe les bornes d'un même boîtier et les relie sur le radar animé.
+- Bandeau de connexion, ping du routeur et d'Internet, onglets Radar, Canaux, Signal en direct et Réseau LAN.
+- Connexion et déconnexion via Windows, sans lire ni enregistrer de mot de passe.
+- Infobulles au survol, animations utiles, colonnes du tableau lisibles à 150 % DPI, mode Démo étiqueté EXEMPLE.
+- **`scanner_wifi.py`** : scanner Wi-Fi en console (SSID, signal, canal, sécurité).
+- Capacités conservées : recherches sur Internet de Padawan (repli hors ligne, sources citées), Studio d'images, L'Apprenti 2.0, atelier Arduino / ESP et 10 exemples prêts.
+
 ## v1.14.0 — 2026.12.24 — 🧑‍🚀 L'Apprenti 2.0 : atelier Arduino / ESP, exemples prêts et menu Padawan réorganisé
 - **Modifier un automate** : résumé clair en haut de la fenêtre (vrai dossier surveillé, condition, action, état). Les dossiers hérités des dossiers généraux sont affichés (« ↳ [hérité] ») au lieu d'une liste vide. Fenêtre agrandie : plus de texte coupé, même à 150 %.
 - **Dossier en pause** : badge « ⚠ Dossier en pause » et bouton « ▶ Activer ce dossier » sur la carte ; bouton « ▶ Activer / Pause » dans le bandeau de la veille.

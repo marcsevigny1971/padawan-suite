@@ -12,11 +12,30 @@ Ce paquet installe toute la famille Padawan sur un PC Windows 10 ou 11 :
     textes, cartes de lien, export)
   - L'Apprenti 2.0 (routines et ancien Facteur) : surveillant de dossiers, Boîte SQL, notifications, voix Windows,
     démarrage automatique (pastille verte/jaune dans le tray Padawan)
+  - Radar Wi-Fi Padawan v2.0 : réseaux Wi-Fi visibles, signal,
+    canaux et appareils du réseau local (Autres outils)
   - Messager : clavardage entre utilisateurs Padawan (Salon public, privés,
     réactions, liens, images, vocaux) ; serveur marcsevigny.ca par défaut,
     modifiable dans ses Réglages
 
 Aucun droit administrateur n'est nécessaire.
+
+NOUVEAU DANS LA VERSION 1.15.0 (25 décembre 2026)
+-------------------------------------------------
+  - Radar Wi-Fi Padawan v2.0 : nouvel outil visuel, ouvert depuis
+    l'icône Padawan > Autres outils > Radar Wi-Fi.
+    Il montre tous les réseaux Wi-Fi visibles, réseaux masqués
+    compris, avec le signal, la bande, le canal et la sécurité.
+    Il relie les bornes d'un même boîtier, suit le signal en direct
+    et liste les appareils du réseau local.
+    Colonnes du tableau lisibles à 150 %. Mode Démo étiqueté EXEMPLE.
+    Connexion via Windows, sans lire ni enregistrer de mot de passe.
+  - scanner_wifi.py : scanner Wi-Fi en console (SSID, signal,
+    canal, sécurité), sans dépendance externe.
+  - Toujours inclus : Padawan et ses recherches sur Internet,
+    le Studio d'images, L'Apprenti 2.0, l'atelier Arduino / ESP
+    et ses 10 exemples prêts.
+  - Tableau de bord 1.15.0.
 
 NOUVEAU DANS LA VERSION 1.14.0 (24 décembre 2026)
 -------------------------------------------------

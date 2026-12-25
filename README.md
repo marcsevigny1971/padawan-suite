@@ -4,19 +4,19 @@
 
 **Une trousse d'outils pour Windows, 100 % locale, gratuite et en français.**
 
-Padawan Suite réunit derrière une seule icône, près de l'horloge, une IA qui tourne sur ton PC et peut faire des recherches sur Internet, **L'Apprenti 2.0** (routines, IA locale et automates), un studio vidéo, un archiveur, des carnets de notes et un journal privé, plus des outils pour Arduino / ESP.
+Padawan Suite réunit derrière une seule icône, près de l'horloge, une IA qui tourne sur ton PC et peut faire des recherches sur Internet, **L'Apprenti 2.0** (routines, IA locale et automates), un studio vidéo, un archiveur, des carnets de notes et un journal privé, plus des outils pour Arduino / ESP et **Radar Wi-Fi Padawan v2.0** (avec le scanner console `scanner_wifi.py`).
 Aucun compte, aucun abonnement, aucun droit d'administrateur.
 
-**[⬇️ Télécharger Padawan-Setup.exe (v1.14.0)](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.14.0/Padawan-Setup.exe)** · [Version zip](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.14.0/Padawan-Projet.zip) · [Présentation en ligne](https://marcsevigny1971.github.io/padawan-suite/) · [Page sur marcsevigny.ca](https://marcsevigny.ca/padawan/)
+**[⬇️ Télécharger Padawan-Setup.exe (v1.15.0)](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.15.0/Padawan-Setup.exe)** · [Version zip](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.15.0/Padawan-Projet.zip) · [Présentation en ligne](https://marcsevigny1971.github.io/padawan-suite/) · [Page sur marcsevigny.ca](https://marcsevigny.ca/padawan/)
 
 </div>
 
 ## ⬇️ Télécharger et installer
 
-| Fichier (version 1.14.0) | Taille | SHA256 |
+| Fichier (version 1.15.0) | Taille | SHA256 |
 |---|---|---|
-| [`Padawan-Setup.exe`](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.14.0/Padawan-Setup.exe) | 4,57 MiB (4 793 267 octets) | `44365EB7C0D96FDFFEB171A685F5DB324EA5C20212C4F3B1C109D2A045DF6A09` |
-| [`Padawan-Projet.zip`](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.14.0/Padawan-Projet.zip) | 2,64 MiB (2 768 206 octets) | `77772478091FB0399A79F3239E9FD4AEBD4CCC74CDB68C57203E26B5E9F54ABE` |
+| [`Padawan-Setup.exe`](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.15.0/Padawan-Setup.exe) | 4,61 MiB (4 833 848 octets) | `24D1B494202AF2F782E3E609B1737F8EBF11CEF32CABF6E885817D6C9AF9CDC6` |
+| [`Padawan-Projet.zip`](https://github.com/marcsevigny1971/padawan-suite/releases/download/v1.15.0/Padawan-Projet.zip) | 2,68 MiB (2 809 295 octets) | `F248C9CA9A9B7D210414DF28B31E34A5FA3CD5B227225B325FA83637AFF424DE` |
 
 1. Télécharge **`Padawan-Setup.exe`** et double-clique dessus.
 2. Si Windows affiche « Windows a protégé votre ordinateur », c'est normal : l'installateur n'est pas signé. Clique **« Informations complémentaires »**, puis **« Exécuter quand même »**. Pour vérifier le fichier, compare son empreinte avec `Get-FileHash .\Padawan-Setup.exe` dans PowerShell.
@@ -27,7 +27,20 @@ Aucun compte, aucun abonnement, aucun droit d'administrateur.
 - Windows 10 ou 11. L'IA locale (Ollama) est facultative : tous les autres outils fonctionnent sans elle.
 - Première fois ? Le guide **Premiers pas** s'ouvre tout seul et te montre la suite en 5 minutes.
 
-## 🆕 Nouveautés de la v1.14.0 (24 décembre 2026)
+## 🆕 Nouveautés de la v1.15.0 (25 décembre 2026)
+
+### 📡 Radar Wi-Fi Padawan v2.0
+- **Nouvel outil visuel**, ouvert depuis l'icône Padawan : **Autres outils → 📡 Radar Wi-Fi…**.
+- Montre **tous** les réseaux Wi-Fi captés, y compris les réseaux masqués, avec le signal (barre, % et dBm), la bande, le canal, la sécurité et le BSSID.
+- Relie les bornes d'un même boîtier (familles d'adresses et fabricants reconnus hors ligne) et les surligne dans le tableau et sur le radar animé.
+- Bandeau de la connexion actuelle, **Ping routeur** et **Ping Internet**, onglets **Radar**, **Canaux**, **Signal** en direct et **Réseau LAN** (appareils du réseau local).
+- **Se connecter** et **Déconnecter** passent par Windows. Aucun mot de passe Wi-Fi n'est lu, affiché ni enregistré.
+- Infobulles au survol, colonnes lisibles à 150 %, et un **mode Démo** étiqueté EXEMPLE, avec des données fictives.
+- Le scanner console **`scanner_wifi.py`** liste aussi les réseaux visibles (SSID, signal, canal, sécurité), sans dépendance externe.
+- Colonnes du tableau ajustées pour un écran 1920×1080 à 150 %.
+- La suite garde ses capacités : Padawan et ses recherches sur Internet (avec repli hors ligne et sources citées), le Studio d'images, et L'Apprenti 2.0 avec l'atelier Arduino / ESP (COM et Wi-Fi) et ses 10 exemples prêts.
+
+## 🆕 Avant : la v1.14.0 (24 décembre 2026)
 
 ### 🧑‍🚀 L'Apprenti 2.0 : automates plus clairs, atelier Arduino / ESP et exemples prêts
 - **Modifier un automate** : un résumé en haut de la fenêtre montre le vrai dossier surveillé (même quand la règle hérite des dossiers généraux, affiché « ↳ [hérité] »), la condition, l'action et l'état. Plus aucun texte coupé, même à 150 %.

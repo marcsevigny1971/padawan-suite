@@ -1023,6 +1023,7 @@ def setup_tray(
         on_premiers = _suite_app("premiers_pas.py", "Premiers pas")
         on_recherche = _suite_app("recherche_padawan.py", "Recherche Padawan")
         on_coffre = _suite_app("coffre_padawan.py", "Coffre Padawan")
+        on_radar_wifi = _suite_app("radar_wifi.py", "Radar Wi-Fi")
         on_journal = _suite_app("journal_bord.py", "Journal de bord")
         on_capture = _suite_app("capturescreen1.py", "CaptureScreen")
         on_regie = _suite_app("padawan_regie.py", "La Régie")
@@ -1070,6 +1071,7 @@ def setup_tray(
         autres_menu = pystray.Menu(
             TrayMenuItem("\U0001f5c4 Coffre Padawan (sauvegarde)\u2026", on_coffre),
             TrayMenuItem("Chantier (serveurs)\u2026", on_chantier),
+            TrayMenuItem("\U0001f4e1 Radar Wi-Fi\u2026", on_radar_wifi),
         )
         menu = pystray.Menu(
             TrayMenuItem("Padawan — Ouvrir / Afficher", on_show),
